@@ -1,4 +1,5 @@
 import { X } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -25,8 +26,9 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
       
       {/* Menu content */}
       <div className="relative h-full flex">
-        {/* Diagonal red section */}
+        {/* Diagonal blue section */}
         <div className="diagonal-menu bg-primary w-[45%] h-full flex flex-col pt-24 pl-8">
+          <img src={logo} alt="RST Performance" className="h-6 mb-8" />
           <nav className="space-y-2">
             {menuItems.map((item, index) => (
               <div key={item.title} className="animate-slide-in-left" style={{ animationDelay: `${index * 0.1}s` }}>

@@ -1,22 +1,22 @@
 const products = [
   {
     id: 1,
-    title: "APEX POWER",
+    title: "RST POWER",
     image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80",
   },
   {
     id: 2,
-    title: "APEX SPORT WHEELS",
+    title: "RST SPORT WHEELS",
     image: "https://images.unsplash.com/photo-1611566026373-c6c8da0ea861?w=800&q=80",
   },
   {
     id: 3,
-    title: "APEX INDIVIDUAL INTERIOR",
+    title: "RST INDIVIDUAL INTERIOR",
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80",
   },
   {
     id: 4,
-    title: "APEX AERODYNAMICS",
+    title: "RST AERODYNAMICS",
     image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80",
   },
 ];
@@ -27,20 +27,21 @@ const ProductsSection = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold italic uppercase text-foreground mb-4">
-            APEX Products
+          <h2 className="animate-on-scroll font-heading text-3xl md:text-4xl font-bold italic uppercase text-foreground mb-4">
+            RST Products
           </h2>
-          <p className="text-muted-foreground text-sm uppercase tracking-widest">
+          <p className="animate-on-scroll text-muted-foreground text-sm uppercase tracking-widest">
             Technology: Race Track, Licence: Road
           </p>
         </div>
 
         {/* Products grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {products.map((product) => (
+          {products.map((product, index) => (
             <div
               key={product.id}
-              className="relative h-72 group overflow-hidden cursor-pointer"
+              className="animate-scale relative h-72 group overflow-hidden cursor-pointer"
+              style={{ transitionDelay: `${index * 0.1}s` }}
             >
               <img
                 src={product.image}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X, Search, Globe, Send, ShoppingBag } from "lucide-react";
 import MobileMenu from "./MobileMenu";
+import logo from "@/assets/logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -24,9 +25,7 @@ const Header = () => {
 
           {/* Center - Logo */}
           <div className="absolute left-1/2 -translate-x-1/2">
-            <h1 className="font-heading text-2xl font-bold italic tracking-wider text-foreground">
-              APEX
-            </h1>
+            <img src={logo} alt="RST Performance" className="h-7" />
           </div>
 
           {/* Right side - Icons */}

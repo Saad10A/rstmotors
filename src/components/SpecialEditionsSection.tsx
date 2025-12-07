@@ -10,9 +10,9 @@ const SpecialEditionsSection = () => {
       
       {/* Label */}
       <div className="absolute bottom-1/4 left-8 md:left-16">
-        <div className="bg-background/90 px-6 py-4">
+        <div className="animate-slide-left bg-background/90 px-6 py-4">
           <h3 className="font-heading text-xl md:text-2xl font-bold italic text-foreground">
-            APEX SPECIAL EDITIONS
+            RST SPECIAL EDITIONS
           </h3>
           <p className="text-primary text-sm uppercase tracking-wider mt-1">
             The Top Level

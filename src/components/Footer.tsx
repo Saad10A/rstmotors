@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Youtube, Twitter } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const Footer = () => {
   return (
@@ -6,10 +7,8 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto">
         {/* Logo */}
         <div className="text-center mb-12">
-          <h2 className="font-heading text-3xl font-bold italic text-foreground">
-            APEX
-          </h2>
-          <p className="text-muted-foreground text-sm mt-2 uppercase tracking-wider">
+          <img src={logo} alt="RST Performance" className="h-10 mx-auto" />
+          <p className="text-muted-foreground text-sm mt-4 uppercase tracking-wider">
             Performance Tuning
           </p>
         </div>
@@ -77,7 +76,7 @@ const Footer = () => {
         {/* Copyright */}
         <div className="text-center border-t border-border pt-8">
           <p className="text-muted-foreground text-xs">
-            © 2024 APEX Performance Tuning. All rights reserved.
+            © 2024 RST Performance Tuning. All rights reserved.
           </p>
         </div>
       </div>
