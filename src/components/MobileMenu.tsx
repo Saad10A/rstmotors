@@ -59,9 +59,9 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
     : menuItems[0]?.image;
 
   return (
-    <div className="fixed inset-0 z-40 flex">
+    <div className="fixed inset-0 z-40 flex animate-fade-in">
       {/* Left side - Menu */}
-      <div className="w-full md:w-[40%] h-full bg-card flex flex-col">
+      <div className="w-full md:w-[40%] h-full bg-card flex flex-col animate-slide-in-left">
         {/* Category tabs */}
         <div className="flex flex-wrap gap-4 px-8 pt-20 pb-6 border-b border-border">
           {categories.map((cat) => (
