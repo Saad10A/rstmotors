@@ -8,36 +8,24 @@ interface MobileMenuProps {
 
 const menuItems = [
   {
-    title: "RS6 AVANT",
+    title: "RST7 Edition",
     image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=1920&q=80",
   },
   {
-    title: "RSQ8",
+    title: "RSTQ8 Edition",
     image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1920&q=80",
   },
   {
-    title: "RS7 SPORTBACK",
+    title: "M4 RST Edition",
     image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1920&q=80",
   },
   {
-    title: "S3 SEDAN",
+    title: "M5 RST Edition",
     image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1920&q=80",
-  },
-  {
-    title: "RS5 COUPE",
-    image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=80",
-  },
-  {
-    title: "A5 CABRIO",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80",
-  },
-  {
-    title: "Q8 E-TRON",
-    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80",
   },
 ];
 
-const categories = ["VIEW ALL", "PERFORMANCE", "SPORT", "ELECTRIC"];
+const categories = ["CARS", "WHEELS", "INFOTAINMENT", "HEADLIGHTS"];
 
 const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const [hoveredItem, setHoveredItem] = useState<number | null>(0);
@@ -88,10 +76,14 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           </ul>
         </nav>
 
-        {/* Bottom bar */}
+        {/* Bottom bar with close button */}
         <div className="flex border-t border-border">
-          <button className="flex-1 py-4 px-6 text-sm font-semibold text-foreground bg-primary hover:bg-primary/90 transition-colors">
-            STAY IN TOUCH
+          <button 
+            onClick={onClose}
+            className="flex-1 py-4 px-6 text-sm font-semibold text-primary-foreground bg-primary hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
+          >
+            <X size={18} />
+            CLOSE MENU
           </button>
           <button className="flex-1 py-4 px-6 text-sm font-semibold text-foreground bg-secondary hover:bg-secondary/80 transition-colors flex items-center justify-center gap-2">
             SHOPPING TOOLS
@@ -108,14 +100,6 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           className="absolute inset-0 bg-cover bg-center transition-all duration-500"
           style={{ backgroundImage: `url(${currentImage})` }}
         />
-        
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-6 right-6 w-10 h-10 bg-foreground rounded-full flex items-center justify-center hover:bg-foreground/80 transition-colors z-10"
-        >
-          <X size={20} className="text-background" />
-        </button>
 
         {/* Car info overlay */}
         {hoveredItem !== null && (
@@ -147,9 +131,9 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
       {/* Mobile close button */}
       <button
         onClick={onClose}
-        className="md:hidden absolute top-4 right-4 w-10 h-10 bg-foreground rounded-full flex items-center justify-center z-50"
+        className="md:hidden absolute top-4 right-4 w-10 h-10 bg-primary rounded-full flex items-center justify-center z-50"
       >
-        <X size={20} className="text-background" />
+        <X size={20} className="text-primary-foreground" />
       </button>
     </div>
   );
