@@ -9,38 +9,38 @@ const Header = () => {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50">
-        <div className="flex items-center justify-between h-14">
+        <div className="flex items-center justify-between h-12 md:h-14">
           {/* Left side - Menu button with diagonal accent */}
           <div className="relative">
-            <div className="diagonal-accent bg-primary w-24 h-14 flex items-center justify-start pl-4">
+            <div className="diagonal-accent bg-primary w-16 md:w-24 h-12 md:h-14 flex items-center justify-start pl-3 md:pl-4">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="text-primary-foreground hover:opacity-80 transition-opacity"
                 aria-label="Toggle menu"
               >
-                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {isMenuOpen ? <X size={20} className="md:w-6 md:h-6" /> : <Menu size={20} className="md:w-6 md:h-6" />}
               </button>
             </div>
           </div>
 
           {/* Center - Logo */}
           <div className="absolute left-1/2 -translate-x-1/2">
-            <img src={logo} alt="RST Performance" className="h-7" />
+            <img src={logo} alt="RST Performance" className="h-5 md:h-7" />
           </div>
 
           {/* Right side - Icons */}
-          <div className="flex items-center gap-4 pr-6">
+          <div className="flex items-center gap-2 md:gap-4 pr-3 md:pr-6">
             <button className="text-foreground hover:text-primary transition-colors">
-              <Search size={20} />
+              <Search size={16} className="md:w-5 md:h-5" />
+            </button>
+            <button className="hidden sm:block text-foreground hover:text-primary transition-colors">
+              <Globe size={16} className="md:w-5 md:h-5" />
+            </button>
+            <button className="hidden sm:block text-foreground hover:text-primary transition-colors">
+              <Send size={16} className="md:w-5 md:h-5" />
             </button>
             <button className="text-foreground hover:text-primary transition-colors">
-              <Globe size={20} />
-            </button>
-            <button className="text-foreground hover:text-primary transition-colors">
-              <Send size={20} />
-            </button>
-            <button className="text-foreground hover:text-primary transition-colors">
-              <ShoppingBag size={20} />
+              <ShoppingBag size={16} className="md:w-5 md:h-5" />
             </button>
           </div>
         </div>
