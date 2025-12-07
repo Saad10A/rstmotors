@@ -7,10 +7,13 @@ import FeaturedCarsSection from "@/components/FeaturedCarsSection";
 import ProductsSection from "@/components/ProductsSection";
 import NewsSection from "@/components/NewsSection";
 import Footer from "@/components/Footer";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const Index = () => {
+  const scrollRef = useScrollAnimation();
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background" ref={scrollRef}>
       <Header />
       <main>
         <HeroSection />
