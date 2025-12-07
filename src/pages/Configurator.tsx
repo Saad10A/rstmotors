@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import rstCar from "@/assets/rst7.jpg";
+import logo from "@/assets/logo.png";
 
 const Configurator = () => {
   const [selectedColor, setSelectedColor] = useState("black");
@@ -22,23 +23,23 @@ const Configurator = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="h-screen bg-background flex flex-col overflow-hidden">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-4 bg-background/80 backdrop-blur-md border-b border-border/20">
+      <header className="flex-shrink-0 flex items-center justify-between px-6 md:px-12 py-4 bg-background border-b border-border/20">
         <Link to="/" className="flex items-center gap-3 text-foreground hover:text-primary transition-colors">
           <ArrowLeft className="w-5 h-5" />
-          <span className="font-heading text-sm tracking-wider">BACK</span>
+          <span className="font-heading text-sm tracking-wider hidden md:inline">BACK</span>
         </Link>
-        <h1 className="font-heading text-lg md:text-xl font-bold tracking-wider text-foreground">
-          RST CONFIGURATOR
-        </h1>
+        <Link to="/">
+          <img src={logo} alt="RST Performance" className="h-8 md:h-10" />
+        </Link>
         <div className="w-20" />
       </header>
 
       {/* Main Content */}
-      <main className="pt-20 flex flex-col lg:flex-row min-h-screen">
+      <main className="flex-1 flex flex-col lg:flex-row overflow-hidden">
         {/* Car Display - Left Side */}
-        <div className="lg:w-[60%] relative flex items-center justify-center p-8 lg:p-16">
+        <div className="lg:w-[60%] relative flex items-center justify-center p-8 lg:p-16 flex-shrink-0 h-[40vh] lg:h-full">
           {/* Diagonal accent line */}
           <div className="absolute top-0 right-0 w-1 h-full bg-gradient-to-b from-primary via-primary/50 to-transparent hidden lg:block" />
           
@@ -53,7 +54,7 @@ const Configurator = () => {
           </div>
 
           {/* Specs Bar */}
-          <div className="absolute bottom-8 left-8 right-8 lg:left-16 lg:right-auto flex gap-8 md:gap-12">
+          <div className="absolute bottom-4 lg:bottom-8 left-8 right-8 lg:left-16 lg:right-auto flex gap-8 md:gap-12">
             <div className="text-center">
               <p className="font-heading text-2xl md:text-3xl font-bold text-foreground">750</p>
               <p className="text-xs text-muted-foreground tracking-wider">HP</p>
@@ -70,7 +71,8 @@ const Configurator = () => {
         </div>
 
         {/* Configuration Panel - Right Side */}
-        <div className="lg:w-[40%] bg-card/50 backdrop-blur-sm p-8 lg:p-12 flex flex-col">
+        {/* Configuration Panel - Right Side */}
+        <div className="lg:w-[40%] bg-card/50 backdrop-blur-sm p-8 lg:p-12 flex flex-col overflow-y-auto flex-1 lg:flex-none lg:h-full">
           {/* Model Title */}
           <div className="mb-8">
             <p className="text-primary text-sm tracking-widest mb-2">CONFIGURE YOUR</p>
