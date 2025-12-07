@@ -1,50 +1,76 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import rst7Image from "@/assets/rst7.jpg";
+import headlightImage from "@/assets/headlight.jpg";
+import interiorImage from "@/assets/interior.jpg";
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const menuItems = [
-  {
-    title: "RST7 Edition",
-    image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=1920&q=80",
-  },
-  {
-    title: "RSTQ8 Edition",
-    image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1920&q=80",
-  },
-  {
-    title: "M4 RST Edition",
-    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1920&q=80",
-  },
-  {
-    title: "M5 RST Edition",
-    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1920&q=80",
-  },
-];
+interface MenuItem {
+  title: string;
+  image: string;
+}
 
-const categories = ["CARS", "WHEELS", "INFOTAINMENT", "HEADLIGHTS"];
+interface CategoryData {
+  [key: string]: MenuItem[];
+}
+
+const categoryItems: CategoryData = {
+  CARS: [
+    { title: "RST7 Edition", image: rst7Image },
+    { title: "RSTQ8 Edition", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1920&q=80" },
+    { title: "M4 RST Edition", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1920&q=80" },
+    { title: "M5 RST Edition", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1920&q=80" },
+  ],
+  WHEELS: [
+    { title: "Forged Wheels", image: "https://images.unsplash.com/photo-1611821064430-0d40291d0f0b?w=1920&q=80" },
+    { title: "Alloy Wheels", image: "https://images.unsplash.com/photo-1600706432502-77a0e2e32431?w=1920&q=80" },
+  ],
+  INFOTAINMENT: [
+    { title: "CarPlay for BMW", image: interiorImage },
+    { title: "CarPlay for Mercedes Benz", image: interiorImage },
+    { title: "CarPlay for Audi", image: interiorImage },
+    { title: "CarPlay for Alfa Romeo", image: interiorImage },
+  ],
+  HEADLIGHTS: [
+    { title: "Custom Headlights", image: headlightImage },
+  ],
+  ACCESSORIES: [
+    { title: "Ambient Light", image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1920&q=80" },
+    { title: "Custom Steering Wheel", image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1920&q=80" },
+    { title: "Body Kit", image: "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=1920&q=80" },
+  ],
+};
+
+const categories = ["CARS", "WHEELS", "INFOTAINMENT", "HEADLIGHTS", "ACCESSORIES"];
 
 const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const [hoveredItem, setHoveredItem] = useState<number | null>(0);
-  const [activeCategory, setActiveCategory] = useState("VIEW ALL");
+  const [activeCategory, setActiveCategory] = useState("CARS");
 
   if (!isOpen) return null;
 
-  const currentImage = hoveredItem !== null ? menuItems[hoveredItem]?.image : menuItems[0]?.image;
+  const menuItems = categoryItems[activeCategory] || [];
+  const currentImage = hoveredItem !== null && menuItems[hoveredItem] 
+    ? menuItems[hoveredItem].image 
+    : menuItems[0]?.image;
 
   return (
     <div className="fixed inset-0 z-40 flex">
       {/* Left side - Menu */}
       <div className="w-full md:w-[40%] h-full bg-card flex flex-col">
         {/* Category tabs */}
-        <div className="flex gap-6 px-8 pt-20 pb-6 border-b border-border">
+        <div className="flex flex-wrap gap-4 px-8 pt-20 pb-6 border-b border-border">
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => {
+                setActiveCategory(cat);
+                setHoveredItem(0);
+              }}
               className={`text-xs font-semibold tracking-wider transition-colors ${
                 activeCategory === cat
                   ? "text-primary"
@@ -102,7 +128,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         />
 
         {/* Car info overlay */}
-        {hoveredItem !== null && (
+        {hoveredItem !== null && activeCategory === "CARS" && (
           <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-background/80 to-transparent">
             <p className="font-heading text-3xl italic text-foreground mb-4">
               Everyday Exceptional

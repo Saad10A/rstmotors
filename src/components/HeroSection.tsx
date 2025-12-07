@@ -1,21 +1,22 @@
 import { useState, useEffect } from "react";
+import rst7Image from "@/assets/rst7.jpg";
 
 const slides = [
   {
     id: 1,
-    title: "APEX RS7",
+    title: "RST7 Edition",
     subtitle: "The top level in its class",
-    image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=80",
+    image: rst7Image,
   },
   {
     id: 2,
-    title: "APEX Q8",
+    title: "RSTQ8 Edition",
     subtitle: "The allrounder",
     image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1920&q=80",
   },
   {
     id: 3,
-    title: "APEX RS6",
+    title: "M4 RST Edition",
     subtitle: "Pure performance",
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80",
   },
