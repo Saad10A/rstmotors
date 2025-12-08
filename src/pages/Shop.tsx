@@ -41,35 +41,37 @@ const Shop = () => {
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-12 md:pt-14">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[90vh]">
-          {/* Left - Text Content */}
-          <div className="bg-background flex flex-col justify-center px-8 md:px-16 lg:px-20 py-16 lg:py-0">
-            <p className="text-primary text-sm tracking-widest mb-6">RST PERFORMANCE®</p>
-            <p className="text-muted-foreground text-sm md:text-base mb-4 max-w-md">
-              The world's leading
-            </p>
-            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold italic uppercase text-foreground leading-none mb-8">
-              PERFORMANCE
-              <br />
-              <span className="text-primary">TUNING HOUSE</span>
-            </h1>
-            <div className="mt-8">
-              <p className="text-muted-foreground text-sm italic mb-2">
-                Presented by RST Performance
-              </p>
-              <div className="w-32 h-px bg-primary" />
-            </div>
-          </div>
+      <section className="relative min-h-screen">
+        {/* Full background image */}
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=1920&q=80"
+            alt="RST Performance Vehicle"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+        </div>
 
-          {/* Right - Hero Image */}
-          <div className="relative h-[50vh] lg:h-auto">
-            <img
-              src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=1200&q=80"
-              alt="RST Performance Vehicle"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent to-background/30" />
+        {/* Content overlay */}
+        <div className="relative z-10 min-h-screen flex items-center">
+          <div className="max-w-7xl mx-auto px-8 md:px-16 w-full">
+            <div className="max-w-2xl">
+              <p className="text-primary text-sm tracking-widest mb-4 uppercase">RST Performance®</p>
+              <p className="text-muted-foreground text-base mb-2">
+                The world's leading
+              </p>
+              <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold italic uppercase text-foreground leading-[0.9] mb-8">
+                PERFORMANCE
+                <br />
+                <span className="text-primary">TUNING HOUSE</span>
+              </h1>
+              <div className="mt-12">
+                <p className="text-muted-foreground text-sm italic mb-3">
+                  Presented by RST Performance
+                </p>
+                <div className="w-24 h-px bg-primary" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
