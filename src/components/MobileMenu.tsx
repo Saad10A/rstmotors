@@ -36,7 +36,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
 
   return (
     <div 
-      className={`fixed inset-0 z-50 bg-white flex flex-col transition-transform duration-300 ease-out md:hidden ${
+      className={`fixed inset-0 md:inset-y-0 md:left-0 md:right-auto md:w-[400px] z-50 bg-white flex flex-col transition-transform duration-300 ease-out ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >
