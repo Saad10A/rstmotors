@@ -56,8 +56,8 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         </div>
 
         {/* Menu items */}
-        <nav className="flex-1 overflow-y-auto">
-          <ul>
+        <nav className="flex-1 overflow-y-auto px-3 py-2">
+          <ul className="space-y-2">
             {menuItems.map((item, index) => (
               <li key={item.title}>
                 <Link
@@ -65,19 +65,19 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                   onClick={onClose}
                   onMouseEnter={() => setHoveredItem(index)}
                   onMouseLeave={() => setHoveredItem(null)}
-                  className={`flex items-center justify-between border-l-4 transition-all duration-200 ${
+                  className={`flex items-center justify-between border-l-4 bg-gray-100 transition-all duration-200 ${
                     hoveredItem === index
-                      ? "border-primary bg-gray-50"
-                      : "border-transparent hover:border-primary/50 hover:bg-gray-50"
+                      ? "border-primary bg-gray-200"
+                      : "border-primary/70 hover:border-primary hover:bg-gray-200"
                   }`}
                 >
                   {/* Text */}
-                  <span className="py-4 px-4 font-semibold text-sm text-gray-900 tracking-wide">
+                  <span className="py-3 px-4 font-semibold text-sm text-gray-900 tracking-wide">
                     {item.title}
                   </span>
                   
                   {/* Preview Image */}
-                  <div className="w-20 h-14 flex-shrink-0 overflow-hidden">
+                  <div className="w-24 h-16 flex-shrink-0 overflow-hidden">
                     <img
                       src={item.image}
                       alt={item.title}
