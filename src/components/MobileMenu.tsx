@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { X, Search } from "lucide-react";
 import { Link } from "react-router-dom";
-import rst7Image from "@/assets/rst7.jpg";
-import headlightImage from "@/assets/headlight.jpg";
-import interiorImage from "@/assets/interior.jpg";
+import rs7Image from "@/assets/rs7.png";
+import wheelsImage from "@/assets/wheels.png";
+import carplayImage from "@/assets/carplay.png";
+import headlightsImage from "@/assets/headlights.png";
+import exhaustImage from "@/assets/exhaust.png";
+import steeringwheelImage from "@/assets/steeringwheel.png";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -17,15 +20,14 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { title: "VEHICLES FOR SALE", image: rst7Image, link: "/shop" },
-  { title: "LATEST", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=400&q=80", link: "/shop" },
-  { title: "PREVIOUS BUILDS", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=400&q=80", link: "/" },
-  { title: "SHOP BY MODEL", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&q=80", link: "/shop" },
-  { title: "WHEELS", image: "https://images.unsplash.com/photo-1611566026373-c6c8da0ea861?w=400&q=80", link: "/shop" },
-  { title: "INTERIOR", image: interiorImage, link: "/configurator" },
-  { title: "HEADLIGHTS", image: headlightImage, link: "/shop" },
-  { title: "GALLERY", image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&q=80", link: "/" },
-  { title: "ABOUT US", image: "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=400&q=80", link: "/" },
+  { title: "VEHICLES FOR SALE", image: rs7Image, link: "/shop" },
+  { title: "WHEELS", image: wheelsImage, link: "/shop" },
+  { title: "CARPLAY", image: carplayImage, link: "/shop" },
+  { title: "HEADLIGHTS", image: headlightsImage, link: "/shop" },
+  { title: "EXHAUST", image: exhaustImage, link: "/shop" },
+  { title: "STEERING WHEEL", image: steeringwheelImage, link: "/shop" },
+  { title: "ABOUT US", image: rs7Image, link: "/" },
+  { title: "CONFIGURATOR", image: rs7Image, link: "/configurator" },
 ];
 
 const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
