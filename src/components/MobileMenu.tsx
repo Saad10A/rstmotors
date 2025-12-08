@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { X } from "lucide-react";
+import { X, Search } from "lucide-react";
+import { Link } from "react-router-dom";
 import rst7Image from "@/assets/rst7.jpg";
 import headlightImage from "@/assets/headlight.jpg";
 import interiorImage from "@/assets/interior.jpg";
@@ -12,154 +13,107 @@ interface MobileMenuProps {
 interface MenuItem {
   title: string;
   image: string;
+  link: string;
 }
 
-interface CategoryData {
-  [key: string]: MenuItem[];
-}
-
-const categoryItems: CategoryData = {
-  CARS: [
-    { title: "RST7 Edition", image: rst7Image },
-    { title: "RSTQ8 Edition", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1920&q=80" },
-    { title: "M4 RST Edition", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1920&q=80" },
-    { title: "M5 RST Edition", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1920&q=80" },
-  ],
-  WHEELS: [
-    { title: "Forged Wheels", image: "https://images.unsplash.com/photo-1611821064430-0d40291d0f0b?w=1920&q=80" },
-    { title: "Alloy Wheels", image: "https://images.unsplash.com/photo-1600706432502-77a0e2e32431?w=1920&q=80" },
-  ],
-  INFOTAINMENT: [
-    { title: "CarPlay for BMW", image: interiorImage },
-    { title: "CarPlay for Mercedes Benz", image: interiorImage },
-    { title: "CarPlay for Audi", image: interiorImage },
-    { title: "CarPlay for Alfa Romeo", image: interiorImage },
-  ],
-  HEADLIGHTS: [
-    { title: "Custom Headlights", image: headlightImage },
-  ],
-  ACCESSORIES: [
-    { title: "Ambient Light", image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1920&q=80" },
-    { title: "Custom Steering Wheel", image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1920&q=80" },
-    { title: "Body Kit", image: "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=1920&q=80" },
-  ],
-};
-
-const categories = ["CARS", "WHEELS", "INFOTAINMENT", "HEADLIGHTS", "ACCESSORIES"];
+const menuItems: MenuItem[] = [
+  { title: "VEHICLES FOR SALE", image: rst7Image, link: "/shop" },
+  { title: "LATEST", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=400&q=80", link: "/shop" },
+  { title: "PREVIOUS BUILDS", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=400&q=80", link: "/" },
+  { title: "SHOP BY MODEL", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&q=80", link: "/shop" },
+  { title: "WHEELS", image: "https://images.unsplash.com/photo-1611566026373-c6c8da0ea861?w=400&q=80", link: "/shop" },
+  { title: "INTERIOR", image: interiorImage, link: "/configurator" },
+  { title: "HEADLIGHTS", image: headlightImage, link: "/shop" },
+  { title: "GALLERY", image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&q=80", link: "/" },
+  { title: "ABOUT US", image: "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=400&q=80", link: "/" },
+];
 
 const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
-  const [hoveredItem, setHoveredItem] = useState<number | null>(0);
-  const [activeCategory, setActiveCategory] = useState("CARS");
+  const [hoveredItem, setHoveredItem] = useState<number | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   if (!isOpen) return null;
 
-  const menuItems = categoryItems[activeCategory] || [];
-  const currentImage = hoveredItem !== null && menuItems[hoveredItem] 
-    ? menuItems[hoveredItem].image 
-    : menuItems[0]?.image;
-
   return (
-    <div className="fixed inset-0 z-40 flex animate-fade-in">
-      {/* Left side - Menu */}
-      <div className="w-full md:w-[40%] h-full bg-card flex flex-col animate-slide-in-left">
-        {/* Category tabs */}
-        <div className="flex flex-wrap gap-4 px-8 pt-20 pb-6 border-b border-border">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => {
-                setActiveCategory(cat);
-                setHoveredItem(0);
-              }}
-              className={`text-xs font-semibold tracking-wider transition-colors ${
-                activeCategory === cat
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+    <div className="fixed inset-0 z-40 flex">
+      {/* Left side - Menu Panel */}
+      <div 
+        className="w-[300px] md:w-[320px] h-full bg-white flex flex-col animate-slide-in-left shadow-2xl"
+        style={{ animationDuration: "0.3s" }}
+      >
+        {/* Header with close and search */}
+        <div className="pt-16 pb-4 px-4">
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="Search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-gray-100 text-gray-900 placeholder-gray-500 py-3 px-4 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+          </div>
         </div>
 
         {/* Menu items */}
-        <nav className="flex-1 px-8 py-8 overflow-y-auto">
-          <ul className="space-y-2">
+        <nav className="flex-1 overflow-y-auto">
+          <ul>
             {menuItems.map((item, index) => (
               <li key={item.title}>
-                <button
+                <Link
+                  to={item.link}
+                  onClick={onClose}
                   onMouseEnter={() => setHoveredItem(index)}
-                  className={`font-heading text-2xl md:text-3xl font-bold tracking-wide transition-colors ${
+                  onMouseLeave={() => setHoveredItem(null)}
+                  className={`flex items-center justify-between border-l-4 transition-all duration-200 ${
                     hoveredItem === index
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "border-primary bg-gray-50"
+                      : "border-transparent hover:border-primary/50 hover:bg-gray-50"
                   }`}
                 >
-                  {item.title}
-                </button>
+                  {/* Text */}
+                  <span className="py-4 px-4 font-semibold text-sm text-gray-900 tracking-wide">
+                    {item.title}
+                  </span>
+                  
+                  {/* Preview Image */}
+                  <div className="w-20 h-14 flex-shrink-0 overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                    />
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Bottom bar with close button */}
-        <div className="flex border-t border-border">
-          <button 
+        {/* Bottom bar */}
+        <div className="border-t border-gray-200">
+          <Link
+            to="/shop"
             onClick={onClose}
-            className="flex-1 py-4 px-6 text-sm font-semibold text-primary-foreground bg-primary hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
+            className="block w-full py-4 px-4 text-sm font-semibold text-white bg-primary hover:bg-primary/90 transition-colors text-center tracking-wider"
           >
-            <X size={18} />
-            CLOSE MENU
-          </button>
-          <button className="flex-1 py-4 px-6 text-sm font-semibold text-foreground bg-secondary hover:bg-secondary/80 transition-colors flex items-center justify-center gap-2">
-            SHOPPING TOOLS
-            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-            </svg>
-          </button>
+            RST® SHOP
+          </Link>
         </div>
       </div>
 
-      {/* Right side - Image */}
-      <div className="hidden md:block w-[60%] h-full relative">
-        <div
-          className="absolute inset-0 bg-cover bg-center transition-all duration-500"
-          style={{ backgroundImage: `url(${currentImage})` }}
-        />
+      {/* Right side - Overlay to close */}
+      <div 
+        className="flex-1 bg-background/80 backdrop-blur-sm"
+        onClick={onClose}
+      />
 
-        {/* Car info overlay */}
-        {hoveredItem !== null && activeCategory === "CARS" && (
-          <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-background/80 to-transparent">
-            <p className="font-heading text-3xl italic text-foreground mb-4">
-              Everyday Exceptional
-            </p>
-            <div className="flex items-center gap-8">
-              <div>
-                <p className="text-muted-foreground text-sm">Max Speed</p>
-                <p className="text-foreground text-2xl font-bold">280 <span className="text-sm font-normal">km/h</span></p>
-              </div>
-              <div>
-                <p className="text-muted-foreground text-sm">Acceleration</p>
-                <p className="text-foreground text-2xl font-bold">3.6 <span className="text-sm font-normal">sec</span></p>
-              </div>
-              <div>
-                <p className="text-muted-foreground text-sm">Power</p>
-                <p className="text-foreground text-2xl font-bold">600 <span className="text-sm font-normal">HP</span></p>
-              </div>
-              <button className="ml-auto border border-primary bg-primary/10 text-foreground px-6 py-3 font-heading text-sm tracking-wider hover:bg-primary hover:text-primary-foreground transition-colors">
-                CONFIGURE →
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Mobile close button */}
+      {/* Close button in header area */}
       <button
         onClick={onClose}
-        className="md:hidden absolute top-4 right-4 w-10 h-10 bg-primary rounded-full flex items-center justify-center z-50"
+        className="absolute top-3 left-3 w-10 h-10 flex items-center justify-center z-50 text-gray-900 hover:text-primary transition-colors"
       >
-        <X size={20} className="text-primary-foreground" />
+        <X size={24} />
       </button>
     </div>
   );
