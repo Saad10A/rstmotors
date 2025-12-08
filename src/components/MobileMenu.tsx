@@ -35,12 +35,11 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-40 flex">
-      {/* Left side - Menu Panel */}
-      <div 
-        className="w-[300px] md:w-[320px] h-full bg-white flex flex-col animate-slide-in-left shadow-2xl"
-        style={{ animationDuration: "0.3s" }}
-      >
+    <div 
+      className={`fixed inset-0 z-50 bg-white flex flex-col transition-transform duration-300 ease-out ${
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
+    >
         {/* Header with close and search */}
         <div className="pt-16 pb-4 px-4">
           <div className="relative">
@@ -100,21 +99,14 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
             RST® SHOP
           </Link>
         </div>
-      </div>
 
-      {/* Right side - Overlay to close */}
-      <div 
-        className="flex-1 bg-background/80 backdrop-blur-sm"
-        onClick={onClose}
-      />
-
-      {/* Close button in header area */}
-      <button
-        onClick={onClose}
-        className="absolute top-3 left-3 w-10 h-10 flex items-center justify-center z-50 text-gray-900 hover:text-primary transition-colors"
-      >
-        <X size={24} />
-      </button>
+        {/* Close button in header area */}
+        <button
+          onClick={onClose}
+          className="absolute top-3 left-3 w-10 h-10 flex items-center justify-center z-50 text-gray-900 hover:text-primary transition-colors"
+        >
+          <X size={24} />
+        </button>
     </div>
   );
 };
