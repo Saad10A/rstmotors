@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Search, Globe, Send, ShoppingBag } from "lucide-react";
+import { Menu, X, Search, Globe, Send } from "lucide-react";
 import MobileMenu from "./MobileMenu";
+import CartDrawer from "./CartDrawer";
 import logo from "@/assets/logo.png";
 
 const Header = () => {
@@ -48,9 +49,7 @@ const Header = () => {
             <button className="hidden sm:block text-foreground hover:text-primary transition-colors">
               <Send size={16} className="md:w-5 md:h-5" />
             </button>
-            <button className="text-foreground hover:text-primary transition-colors">
-              <ShoppingBag size={16} className="md:w-5 md:h-5" />
-            </button>
+            <CartDrawer />
           </div>
         </div>
       </header>
