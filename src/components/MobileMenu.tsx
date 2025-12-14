@@ -60,20 +60,24 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         <nav className="flex-1 overflow-y-auto px-3 py-2">
           <ul className="space-y-2">
             {menuItems.map((item, index) => (
-              <li key={item.title}>
+              <li key={item.title} className="overflow-hidden">
                 <Link
                   to={item.link}
                   onClick={onClose}
                   onMouseEnter={() => setHoveredItem(index)}
                   onMouseLeave={() => setHoveredItem(null)}
-                  className={`flex items-center justify-between border-l-4 bg-gray-100 transition-all duration-200 ${
+                  className={`group flex items-center justify-between border-l-4 bg-gray-100 transition-all duration-300 ease-out ${
                     hoveredItem === index
-                      ? "border-primary bg-gray-200"
-                      : "border-primary/70 hover:border-primary hover:bg-gray-200"
+                      ? "border-primary bg-gray-200 translate-x-1"
+                      : "border-primary/50 hover:border-primary hover:bg-gray-200 hover:translate-x-1"
                   }`}
                 >
                   {/* Text */}
-                  <span className="py-3 px-4 font-semibold text-sm text-gray-900 tracking-wide">
+                  <span className={`py-3 px-4 font-semibold text-sm tracking-wide transition-all duration-300 ${
+                    hoveredItem === index
+                      ? "text-primary translate-x-1"
+                      : "text-gray-900 group-hover:text-primary group-hover:translate-x-1"
+                  }`}>
                     {item.title}
                   </span>
                   
@@ -82,7 +86,11 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                      className={`w-full h-full object-cover transition-all duration-500 ease-out ${
+                        hoveredItem === index
+                          ? "scale-110 brightness-110"
+                          : "scale-100 brightness-100 group-hover:scale-110 group-hover:brightness-110"
+                      }`}
                     />
                   </div>
                 </Link>
