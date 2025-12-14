@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import rst7Image from "@/assets/rst7.jpg";
+import carplayInteriorImage from "@/assets/carplay-interior.png";
+import customHeadlightsImage from "@/assets/custom-headlights.jpg";
 
 const slides = [
   {
@@ -10,15 +12,15 @@ const slides = [
   },
   {
     id: 2,
-    title: "RSTQ8 Edition",
-    subtitle: "The allrounder",
-    image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1920&q=80",
+    title: "Carplay Installation",
+    subtitle: "Seamless integration for your vehicle",
+    image: carplayInteriorImage,
   },
   {
     id: 3,
-    title: "M4 RST Edition",
-    subtitle: "Pure performance",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80",
+    title: "Custom Headlights",
+    subtitle: "Illuminate your style",
+    image: customHeadlightsImage,
   },
 ];
 
