@@ -40,7 +40,7 @@ const Footer = () => {
               Support
             </h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-muted-foreground text-sm hover:text-foreground transition-colors">Contact</a></li>
+              <li><a href="/contact" className="text-muted-foreground text-sm hover:text-foreground transition-colors">Contact</a></li>
               <li><a href="#" className="text-muted-foreground text-sm hover:text-foreground transition-colors">FAQ</a></li>
               <li><a href="#" className="text-muted-foreground text-sm hover:text-foreground transition-colors">Dealers</a></li>
             </ul>
