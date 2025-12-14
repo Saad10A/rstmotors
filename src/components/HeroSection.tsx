@@ -51,7 +51,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
+    <section className="relative h-[70vh] md:h-screen w-full overflow-hidden">
       {/* Background images with fade and scale transitions */}
       {slides.map((slide, index) => (
         <div
@@ -73,41 +73,57 @@ const HeroSection = () => {
         </div>
       ))}
 
-      {/* Navigation Arrows - Rhombus style */}
+      {/* Navigation Arrows - Hidden on mobile, visible on desktop */}
       <button
         onClick={goToPrevious}
-        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center bg-background/20 backdrop-blur-sm border border-foreground/20 hover:bg-primary hover:border-primary transition-all duration-300 group -skew-x-12"
+        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 hidden md:flex items-center justify-center bg-background/20 backdrop-blur-sm border border-foreground/20 hover:bg-primary hover:border-primary transition-all duration-300 group -skew-x-12"
         aria-label="Previous slide"
       >
         <ChevronLeft className="w-6 h-6 text-foreground group-hover:text-primary-foreground transition-colors skew-x-12" />
       </button>
       <button
         onClick={goToNext}
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center bg-background/20 backdrop-blur-sm border border-foreground/20 hover:bg-primary hover:border-primary transition-all duration-300 group -skew-x-12"
+        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 hidden md:flex items-center justify-center bg-background/20 backdrop-blur-sm border border-foreground/20 hover:bg-primary hover:border-primary transition-all duration-300 group -skew-x-12"
         aria-label="Next slide"
       >
         <ChevronRight className="w-6 h-6 text-foreground group-hover:text-primary-foreground transition-colors skew-x-12" />
       </button>
 
-      {/* Content */}
-      <div className="absolute bottom-24 left-0 right-0 text-center">
+      {/* Content - Mobile: overlaid on image, Desktop: bottom positioned */}
+      <div className="absolute bottom-16 md:bottom-24 left-0 right-0 text-center px-4">
         <h2 
           key={`title-${currentSlide}`}
-          className="font-heading text-5xl md:text-6xl font-bold italic text-foreground mb-2 animate-fade-in"
+          className="font-heading text-3xl md:text-5xl lg:text-6xl font-bold italic text-foreground mb-1 md:mb-2 animate-fade-in drop-shadow-lg"
         >
           {slides[currentSlide].title}
         </h2>
         <p 
           key={`subtitle-${currentSlide}`}
-          className="text-muted-foreground text-lg mb-6 animate-fade-in"
+          className="text-muted-foreground text-sm md:text-lg mb-4 md:mb-6 animate-fade-in drop-shadow-md"
           style={{ animationDelay: '0.1s' }}
         >
           {slides[currentSlide].subtitle}
         </p>
-        {/* Rhombus/Oblique Button */}
+        
+        {/* Slide indicators - Simple lines on mobile */}
+        <div className="flex justify-center gap-2 md:hidden mb-4">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`h-0.5 transition-all duration-300 ${
+                index === currentSlide
+                  ? "w-8 bg-primary"
+                  : "w-6 bg-muted-foreground/50"
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* CTA Button - Hidden on mobile, visible on desktop */}
         <Link
           to={slides[currentSlide].buttonLink}
-          className="inline-block -skew-x-12 bg-primary hover:bg-primary/90 transition-all duration-300 hover:scale-105"
+          className="hidden md:inline-block -skew-x-12 bg-primary hover:bg-primary/90 transition-all duration-300 hover:scale-105"
         >
           <span className="inline-block skew-x-12 px-10 py-3 text-primary-foreground font-semibold tracking-wider">
             {slides[currentSlide].buttonText}
@@ -115,8 +131,8 @@ const HeroSection = () => {
         </Link>
       </div>
 
-      {/* Slide indicators - Rhombus style */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-3">
+      {/* Slide indicators - Desktop only, Rhombus style */}
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 hidden md:flex gap-3">
         {slides.map((_, index) => (
           <button
             key={index}
