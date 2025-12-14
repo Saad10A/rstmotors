@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+
 const SpecialEditionsSection = () => {
   return (
     <section className="relative h-[80vh] w-full overflow-hidden">
@@ -10,7 +13,7 @@ const SpecialEditionsSection = () => {
       
       {/* Label */}
       <div className="absolute bottom-1/4 left-8 md:left-16">
-        <div className="animate-slide-left bg-background/90 px-6 py-4">
+        <div className="animate-slide-left bg-background/90 px-6 py-4 mb-4">
           <h3 className="font-heading text-xl md:text-2xl font-bold italic text-foreground">
             RST SPECIAL EDITIONS
           </h3>
@@ -18,6 +21,9 @@ const SpecialEditionsSection = () => {
             The Top Level
           </p>
         </div>
+        <Button variant="rhombus" size="lg" className="animate-slide-left" asChild>
+          <Link to="/collections">Explore</Link>
+        </Button>
       </div>
     </section>
   );

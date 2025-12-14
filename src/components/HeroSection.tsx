@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import rst7Image from "@/assets/rst7.jpg";
 import carplayInteriorImage from "@/assets/carplay-interior.png";
 import customHeadlightsImage from "@/assets/custom-headlights.jpg";
@@ -34,12 +35,28 @@ const slides = [
 
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (sectionRef.current) {
+        const rect = sectionRef.current.getBoundingClientRect();
+        if (rect.bottom > 0) {
+          setScrollY(window.scrollY);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const goToPrevious = () => {
@@ -51,8 +68,8 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
-      {/* Background images with fade and scale transitions */}
+    <section ref={sectionRef} className="relative h-screen w-full overflow-hidden">
+      {/* Background images with fade, scale, and parallax */}
       {slides.map((slide, index) => (
         <div
           key={slide.id}
@@ -61,6 +78,9 @@ const HeroSection = () => {
               ? "opacity-100 scale-100" 
               : "opacity-0 scale-105"
           }`}
+          style={{
+            transform: `translateY(${scrollY * 0.4}px) ${index === currentSlide ? 'scale(1)' : 'scale(1.05)'}`,
+          }}
         >
           <img
             src={slide.image}
@@ -89,8 +109,13 @@ const HeroSection = () => {
         <ChevronRight className="w-6 h-6 text-foreground group-hover:text-primary-foreground transition-colors skew-x-12" />
       </button>
 
-      {/* Content */}
-      <div className="absolute bottom-24 left-0 right-0 text-center">
+      {/* Content with parallax */}
+      <div 
+        className="absolute bottom-24 left-0 right-0 text-center"
+        style={{
+          transform: `translateY(${scrollY * 0.2}px)`,
+        }}
+      >
         <h2 
           key={`title-${currentSlide}`}
           className="font-heading text-5xl md:text-6xl font-bold italic text-foreground mb-2 animate-fade-in"
@@ -104,15 +129,11 @@ const HeroSection = () => {
         >
           {slides[currentSlide].subtitle}
         </p>
-        {/* Rhombus/Oblique Button */}
-        <Link
-          to={slides[currentSlide].buttonLink}
-          className="inline-block -skew-x-12 bg-primary hover:bg-primary/90 transition-all duration-300 hover:scale-105"
-        >
-          <span className="inline-block skew-x-12 px-10 py-3 text-primary-foreground font-semibold tracking-wider">
+        <Button variant="rhombus" size="lg" asChild>
+          <Link to={slides[currentSlide].buttonLink}>
             {slides[currentSlide].buttonText}
-          </span>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       {/* Slide indicators - Rhombus style */}
