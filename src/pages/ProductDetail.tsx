@@ -1,0 +1,269 @@
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
+import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { fetchProductByHandle, ShopifyProduct } from "@/lib/shopify";
+import { useCartStore } from "@/stores/cartStore";
+import { toast } from "sonner";
+
+const ProductDetail = () => {
+  const { handle } = useParams<{ handle: string }>();
+  const [product, setProduct] = useState<ShopifyProduct['node'] | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedVariant, setSelectedVariant] = useState<ShopifyProduct['node']['variants']['edges'][0]['node'] | null>(null);
+  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
+  const [quantity, setQuantity] = useState(1);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  
+  const addItem = useCartStore(state => state.addItem);
+
+  useEffect(() => {
+    const loadProduct = async () => {
+      if (!handle) return;
+      
+      setIsLoading(true);
+      try {
+        const data = await fetchProductByHandle(handle);
+        setProduct(data);
+        
+        if (data?.variants.edges[0]) {
+          const firstVariant = data.variants.edges[0].node;
+          setSelectedVariant(firstVariant);
+          
+          const options: Record<string, string> = {};
+          firstVariant.selectedOptions.forEach(opt => {
+            options[opt.name] = opt.value;
+          });
+          setSelectedOptions(options);
+        }
+      } catch (err) {
+        console.error("Failed to fetch product:", err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadProduct();
+  }, [handle]);
+
+  const handleOptionChange = (optionName: string, value: string) => {
+    const newOptions = { ...selectedOptions, [optionName]: value };
+    setSelectedOptions(newOptions);
+
+    // Find matching variant
+    const matchingVariant = product?.variants.edges.find(({ node }) => {
+      return node.selectedOptions.every(
+        opt => newOptions[opt.name] === opt.value
+      );
+    });
+
+    if (matchingVariant) {
+      setSelectedVariant(matchingVariant.node);
+    }
+  };
+
+  const handleAddToCart = () => {
+    if (!product || !selectedVariant) return;
+
+    const productWrapper: ShopifyProduct = {
+      node: product
+    };
+
+    addItem({
+      product: productWrapper,
+      variantId: selectedVariant.id,
+      variantTitle: selectedVariant.title,
+      price: selectedVariant.price,
+      quantity,
+      selectedOptions: selectedVariant.selectedOptions
+    });
+
+    toast.success("Added to cart", {
+      description: `${product.title}${selectedVariant.title !== "Default Title" ? ` - ${selectedVariant.title}` : ""}`,
+      position: "top-center"
+    });
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="flex items-center justify-center py-40">
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="max-w-7xl mx-auto px-6 py-20 text-center">
+          <h1 className="font-heading text-4xl font-bold text-foreground mb-4">Product Not Found</h1>
+          <p className="text-muted-foreground mb-8">The product you're looking for doesn't exist.</p>
+          <Link to="/shop">
+            <Button variant="outline">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Shop
+            </Button>
+          </Link>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  const images = product.images.edges;
+  const currentImage = images[selectedImageIndex]?.node;
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <main className="pt-24 pb-20">
+        <div className="max-w-7xl mx-auto px-6">
+          {/* Breadcrumb */}
+          <Link 
+            to="/shop" 
+            className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors mb-8"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Shop
+          </Link>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Images */}
+            <div className="space-y-4">
+              {/* Main Image */}
+              <div className="aspect-square bg-card border border-border rounded-lg overflow-hidden">
+                {currentImage ? (
+                  <img
+                    src={currentImage.url}
+                    alt={currentImage.altText || product.title}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                    <ShoppingCart className="w-20 h-20" />
+                  </div>
+                )}
+              </div>
+
+              {/* Thumbnails */}
+              {images.length > 1 && (
+                <div className="flex gap-3 overflow-x-auto pb-2">
+                  {images.map((img, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setSelectedImageIndex(index)}
+                      className={`w-20 h-20 flex-shrink-0 rounded-md overflow-hidden border-2 transition-colors ${
+                        selectedImageIndex === index 
+                          ? "border-primary" 
+                          : "border-border hover:border-primary/50"
+                      }`}
+                    >
+                      <img
+                        src={img.node.url}
+                        alt={img.node.altText || `${product.title} ${index + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Product Info */}
+            <div className="space-y-6">
+              <div>
+                <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-2">
+                  {product.title}
+                </h1>
+                <p className="text-3xl font-bold text-primary">
+                  {selectedVariant?.price.currencyCode || 'EUR'} {parseFloat(selectedVariant?.price.amount || '0').toFixed(2)}
+                </p>
+              </div>
+
+              {/* Options */}
+              {product.options.filter(opt => opt.name !== "Title" || opt.values[0] !== "Default Title").map((option) => (
+                <div key={option.name}>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    {option.name}
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {option.values.map((value) => (
+                      <button
+                        key={value}
+                        onClick={() => handleOptionChange(option.name, value)}
+                        className={`px-4 py-2 border rounded-md text-sm transition-colors ${
+                          selectedOptions[option.name] === value
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border text-foreground hover:border-primary"
+                        }`}
+                      >
+                        {value}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+              {/* Quantity */}
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Quantity
+                </label>
+                <div className="flex items-center gap-3">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  >
+                    <Minus className="w-4 h-4" />
+                  </Button>
+                  <span className="w-12 text-center text-lg font-medium text-foreground">{quantity}</span>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => setQuantity(quantity + 1)}
+                  >
+                    <Plus className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+
+              {/* Add to Cart Button */}
+              <Button
+                onClick={handleAddToCart}
+                size="lg"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+                disabled={!selectedVariant?.availableForSale}
+              >
+                <ShoppingCart className="w-5 h-5 mr-2" />
+                {selectedVariant?.availableForSale ? "Add to Cart" : "Out of Stock"}
+              </Button>
+
+              {/* Description */}
+              {product.description && (
+                <div className="pt-6 border-t border-border">
+                  <h3 className="font-medium text-foreground mb-2">Description</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {product.description}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default ProductDetail;

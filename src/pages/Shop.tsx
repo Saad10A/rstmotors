@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ProductGrid from "@/components/ProductGrid";
 
 const carModels = [
   { id: 1, name: "AUDI RS7", subtitle: "2020-PRESENT", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80" },
@@ -20,13 +21,6 @@ const wheels = [
   { id: 5, brand: "LAMBORGHINI", subtitle: "SHOP WHEELS", image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" },
 ];
 
-const reviews = [
-  { id: 1, rating: 5, title: "Exceptional quality and service", text: "The RST package transformed my car completely. Incredible attention to detail.", author: "Marcus Weber", date: "5 days ago" },
-  { id: 2, rating: 5, title: "Worth every penny", text: "Fast shipping and the products exceeded my expectations. Highly recommended!", author: "Sophie Chen", date: "1 week ago" },
-  { id: 3, rating: 5, title: "True performance upgrade", text: "The power increase is noticeable immediately. Professional installation support.", author: "James Mitchell", date: "2 weeks ago" },
-  { id: 4, rating: 5, title: "Premium craftsmanship", text: "RST delivers what they promise. The interior package is stunning.", author: "Elena Rossi", date: "3 weeks ago" },
-];
-
 const Shop = () => {
   const [modelIndex, setModelIndex] = useState(0);
   const [wheelIndex, setWheelIndex] = useState(0);
@@ -41,7 +35,7 @@ const Shop = () => {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative min-h-screen">
+      <section className="relative min-h-[70vh] md:min-h-screen">
         {/* Full background image */}
         <div className="absolute inset-0">
           <img
@@ -53,7 +47,7 @@ const Shop = () => {
         </div>
 
         {/* Content overlay */}
-        <div className="relative z-10 min-h-screen flex items-center">
+        <div className="relative z-10 min-h-[70vh] md:min-h-screen flex items-center">
           <div className="max-w-7xl mx-auto px-8 md:px-16 w-full">
             <div className="max-w-2xl">
               <p className="text-primary text-sm tracking-widest mb-4 uppercase">RST Performance®</p>
@@ -76,33 +70,19 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* Reviews Bar */}
-      <section className="bg-card border-y border-border/20 py-6">
-        <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <span className="text-foreground font-medium text-lg">Excellent</span>
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <div key={i} className="w-6 h-6 bg-primary flex items-center justify-center">
-                  <Star className="w-4 h-4 text-primary-foreground fill-primary-foreground" />
-                </div>
-              ))}
-            </div>
-            <span className="text-muted-foreground text-sm">Based on 127 reviews</span>
+      {/* Products Section */}
+      <section className="py-20 bg-background">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-12">
+            <h2 className="font-heading text-4xl md:text-5xl font-bold italic text-foreground mb-4">
+              Shop Products
+            </h2>
+            <p className="text-muted-foreground max-w-2xl">
+              Premium performance parts and accessories for your vehicle. All products ship worldwide with our quality guarantee.
+            </p>
           </div>
-          <div className="hidden lg:flex gap-8 overflow-hidden">
-            {reviews.slice(0, 3).map((review) => (
-              <div key={review.id} className="flex flex-col max-w-xs">
-                <div className="flex gap-0.5 mb-1">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} className="w-3 h-3 text-primary fill-primary" />
-                  ))}
-                </div>
-                <p className="text-foreground text-sm font-medium truncate">{review.title}</p>
-                <p className="text-muted-foreground text-xs">{review.author}, {review.date}</p>
-              </div>
-            ))}
-          </div>
+          
+          <ProductGrid limit={12} />
         </div>
       </section>
 
