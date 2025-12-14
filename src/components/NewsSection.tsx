@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+
 const newsItems = [
   {
     id: 1,
@@ -61,9 +64,9 @@ const NewsSection = () => {
 
         {/* CTA button */}
         <div className="text-center mt-16">
-          <button className="animate-on-scroll bg-primary text-primary-foreground px-8 py-3 font-heading text-sm font-semibold tracking-wider hover:bg-primary/90 transition-colors">
-            View all tuning news
-          </button>
+          <Button variant="rhombus" size="lg" className="animate-on-scroll" asChild>
+            <Link to="/blog">View all tuning news</Link>
+          </Button>
         </div>
       </div>
     </section>

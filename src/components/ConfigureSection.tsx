@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+
 const ConfigureSection = () => {
   return (
     <section className="relative min-h-[80vh] flex flex-col lg:flex-row">
@@ -21,9 +24,9 @@ const ConfigureSection = () => {
             Performance upgrades, sports suspension, interior, rims and more - find the right RST products 
             for your standard vehicle here and configure your individual appearance!
           </p>
-          <button className="animate-slide-right border border-foreground px-8 py-3 font-heading text-sm font-semibold tracking-wider text-foreground hover:bg-foreground hover:text-background transition-colors">
-            To the models
-          </button>
+          <Button variant="rhombus-outline" size="lg" className="animate-slide-right" asChild>
+            <Link to="/configurator">To the models</Link>
+          </Button>
         </div>
       </div>
     </section>
