@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import rs7Image from "@/assets/rs7.png";
@@ -33,15 +33,35 @@ const menuItems: MenuItem[] = [
 const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      // Small delay to trigger staggered animations after mount
+      const timer = setTimeout(() => setIsAnimating(true), 50);
+      return () => clearTimeout(timer);
+    } else {
+      setIsAnimating(false);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <div 
-      className={`fixed inset-0 md:inset-y-0 md:left-0 md:right-auto md:w-[400px] z-50 bg-white flex flex-col transition-transform duration-300 ease-out ${
-        isOpen ? "translate-x-0" : "-translate-x-full"
-      }`}
-    >
+    <>
+      {/* Dark overlay - only visible on desktop */}
+      <div 
+        className="hidden md:block fixed inset-0 bg-black/60 z-40 transition-opacity duration-300"
+        onClick={onClose}
+        style={{ opacity: isAnimating ? 1 : 0 }}
+      />
+      
+      {/* Menu panel */}
+      <div 
+        className={`fixed inset-0 md:inset-y-0 md:left-0 md:right-auto md:w-[400px] z-50 bg-white flex flex-col transition-transform duration-300 ease-out ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
         {/* Header with close and search */}
         <div className="pt-16 pb-4 px-4">
           <div className="relative">
@@ -60,7 +80,15 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         <nav className="flex-1 overflow-y-auto px-3 py-2">
           <ul className="space-y-2">
             {menuItems.map((item, index) => (
-              <li key={item.title} className="overflow-hidden">
+              <li 
+                key={item.title} 
+                className="overflow-hidden"
+                style={{
+                  opacity: isAnimating ? 1 : 0,
+                  transform: isAnimating ? 'translateX(0)' : 'translateX(-20px)',
+                  transition: `all 0.4s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.05}s`
+                }}
+              >
                 <Link
                   to={item.link}
                   onClick={onClose}
@@ -100,7 +128,14 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         </nav>
 
         {/* Bottom bar */}
-        <div className="border-t border-gray-200">
+        <div 
+          className="border-t border-gray-200"
+          style={{
+            opacity: isAnimating ? 1 : 0,
+            transform: isAnimating ? 'translateY(0)' : 'translateY(10px)',
+            transition: `all 0.4s cubic-bezier(0.4, 0, 0.2, 1) ${menuItems.length * 0.05 + 0.1}s`
+          }}
+        >
           <Link
             to="/shop"
             onClick={onClose}
@@ -117,7 +152,8 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         >
           <X size={24} />
         </button>
-    </div>
+      </div>
+    </>
   );
 };
 
