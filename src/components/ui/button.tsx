@@ -9,11 +9,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:scale-105",
-        outline: "border-2 border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background hover:scale-105",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:scale-105",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 hover:shadow-[0_0_20px_hsl(var(--primary)/0.6),0_0_40px_hsl(var(--primary)/0.3)]",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:scale-105 hover:shadow-[0_0_20px_hsl(var(--destructive)/0.6),0_0_40px_hsl(var(--destructive)/0.3)]",
+        outline: "border-2 border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background hover:scale-105 hover:shadow-[0_0_20px_hsl(var(--foreground)/0.4),0_0_40px_hsl(var(--foreground)/0.2)]",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:scale-105 hover:shadow-[0_0_20px_hsl(var(--secondary)/0.6)]",
+        ghost: "hover:bg-accent hover:text-accent-foreground skew-x-0 [&>*]:[transform:skewX(0deg)]",
         link: "text-primary underline-offset-4 hover:underline skew-x-0 [&>*]:[transform:skewX(0deg)]",
       },
       size: {
