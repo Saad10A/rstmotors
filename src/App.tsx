@@ -7,6 +7,9 @@ import Index from "./pages/Index";
 import Configurator from "./pages/Configurator";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
+import About from "./pages/About";
+import Collections from "./pages/Collections";
+import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +25,9 @@ const App = () => (
           <Route path="/configurator" element={<Configurator />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:handle" element={<ProductDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/collections" element={<Collections />} />
+          <Route path="/blog" element={<Blog />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
