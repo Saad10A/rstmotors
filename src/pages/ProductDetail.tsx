@@ -246,18 +246,20 @@ const ProductDetail = () => {
                 <ShoppingCart className="w-5 h-5 mr-2" />
                 {selectedVariant?.availableForSale ? "Add to Cart" : "Out of Stock"}
               </Button>
-
-              {/* Description */}
-              {product.description && (
-                <div className="pt-6 border-t border-border">
-                  <h3 className="font-medium text-foreground mb-2">Description</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {product.description}
-                  </p>
-                </div>
-              )}
             </div>
           </div>
+
+          {/* Description Section - Moved Below */}
+          {product.description && (
+            <div className="mt-16 pt-12 border-t border-border">
+              <h2 className="font-heading text-2xl font-bold text-foreground mb-6">
+                Product Description
+              </h2>
+              <p className="text-muted-foreground leading-relaxed max-w-4xl">
+                {product.description}
+              </p>
+            </div>
+          )}
         </div>
       </main>
 

@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Search, Globe, Send } from "lucide-react";
+import { Menu, X, Globe, Send } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDrawer from "./CartDrawer";
+import SearchDialog from "./SearchDialog";
 import logo from "@/assets/logo.png";
 
 const Header = () => {
@@ -40,9 +41,7 @@ const Header = () => {
 
           {/* Right side - Icons */}
           <div className="flex items-center gap-2 md:gap-4 pr-3 md:pr-6">
-            <button className="text-foreground hover:text-primary transition-colors">
-              <Search size={16} className="md:w-5 md:h-5" />
-            </button>
+            <SearchDialog />
             <button className="hidden sm:block text-foreground hover:text-primary transition-colors">
               <Globe size={16} className="md:w-5 md:h-5" />
             </button>
