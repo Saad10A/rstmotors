@@ -51,34 +51,34 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
     <>
       {/* Dark overlay - only visible on desktop */}
       <div 
-        className="hidden md:block fixed inset-0 bg-black/60 z-40 transition-opacity duration-300"
+        className="hidden md:block fixed inset-0 bg-black/70 z-40 transition-opacity duration-300"
         onClick={onClose}
         style={{ opacity: isAnimating ? 1 : 0 }}
       />
       
-      {/* Menu panel */}
+      {/* Menu panel - Dark theme */}
       <div 
-        className={`fixed inset-0 md:inset-y-0 md:left-0 md:right-auto md:w-[400px] z-50 bg-white flex flex-col transition-transform duration-300 ease-out ${
+        className={`fixed inset-0 md:inset-y-0 md:left-0 md:right-auto md:w-[420px] z-50 bg-background flex flex-col transition-transform duration-300 ease-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Header with close and search */}
-        <div className="pt-16 pb-4 px-4">
+        <div className="pt-16 pb-6 px-6">
           <div className="relative">
             <input
               type="text"
-              placeholder="Search"
+              placeholder="Search products..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-gray-100 text-gray-900 placeholder-gray-500 py-3 px-4 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full bg-muted/50 text-foreground placeholder-muted-foreground py-3 px-4 pr-10 text-sm border border-border/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
             />
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           </div>
         </div>
 
         {/* Menu items */}
-        <nav className="flex-1 overflow-y-auto px-3 py-2">
-          <ul className="space-y-2">
+        <nav className="flex-1 overflow-y-auto px-4 py-2">
+          <ul className="space-y-1">
             {menuItems.map((item, index) => (
               <li 
                 key={item.title} 
@@ -94,30 +94,30 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                   onClick={onClose}
                   onMouseEnter={() => setHoveredItem(index)}
                   onMouseLeave={() => setHoveredItem(null)}
-                  className={`group flex items-center justify-between border-l-4 bg-gray-100 transition-all duration-300 ease-out ${
+                  className={`group flex items-center justify-between border-l-2 bg-muted/30 transition-all duration-300 ease-out ${
                     hoveredItem === index
-                      ? "border-primary bg-gray-200 translate-x-1"
-                      : "border-primary/50 hover:border-primary hover:bg-gray-200 hover:translate-x-1"
+                      ? "border-primary bg-muted/60 translate-x-2"
+                      : "border-muted-foreground/30 hover:border-primary hover:bg-muted/60 hover:translate-x-2"
                   }`}
                 >
                   {/* Text */}
-                  <span className={`py-3 px-4 font-semibold text-sm tracking-wide transition-all duration-300 ${
+                  <span className={`py-4 px-5 font-semibold text-sm tracking-widest transition-all duration-300 ${
                     hoveredItem === index
-                      ? "text-primary translate-x-1"
-                      : "text-gray-900 group-hover:text-primary group-hover:translate-x-1"
+                      ? "text-primary"
+                      : "text-foreground group-hover:text-primary"
                   }`}>
                     {item.title}
                   </span>
                   
                   {/* Preview Image */}
-                  <div className="w-24 h-16 flex-shrink-0 overflow-hidden">
+                  <div className="w-28 h-20 flex-shrink-0 overflow-hidden">
                     <img
                       src={item.image}
                       alt={item.title}
                       className={`w-full h-full object-cover transition-all duration-500 ease-out ${
                         hoveredItem === index
-                          ? "scale-110 brightness-110"
-                          : "scale-100 brightness-100 group-hover:scale-110 group-hover:brightness-110"
+                          ? "scale-110 brightness-125"
+                          : "scale-100 brightness-90 group-hover:scale-110 group-hover:brightness-125"
                       }`}
                     />
                   </div>
@@ -129,7 +129,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
 
         {/* Bottom bar */}
         <div 
-          className="border-t border-gray-200"
+          className="border-t border-border/50 p-4"
           style={{
             opacity: isAnimating ? 1 : 0,
             transform: isAnimating ? 'translateY(0)' : 'translateY(10px)',
@@ -139,7 +139,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           <Link
             to="/shop"
             onClick={onClose}
-            className="block w-full py-4 px-4 text-sm font-semibold text-white bg-primary hover:bg-primary/90 transition-colors text-center tracking-wider"
+            className="block w-full py-4 px-4 text-sm font-bold text-primary-foreground bg-primary hover:bg-primary/90 transition-colors text-center tracking-widest"
           >
             RST® SHOP
           </Link>
@@ -148,7 +148,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         {/* Close button in header area */}
         <button
           onClick={onClose}
-          className="absolute top-3 left-3 w-10 h-10 flex items-center justify-center z-50 text-gray-900 hover:text-primary transition-colors"
+          className="absolute top-4 left-4 w-10 h-10 flex items-center justify-center z-50 text-foreground hover:text-primary transition-colors"
         >
           <X size={24} />
         </button>
