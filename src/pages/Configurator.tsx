@@ -70,7 +70,7 @@ const Configurator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="h-screen overflow-hidden bg-background flex flex-col">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-4 bg-background/80 backdrop-blur-md border-b border-border/20">
         <Link to="/" className="flex items-center gap-3 text-foreground hover:text-primary transition-colors">
@@ -87,285 +87,278 @@ const Configurator = () => {
         <div className="w-24" />
       </header>
 
-      {/* Hero Image - Full Width */}
-      <div className="w-full pt-16">
-        <img
-          src={rstCar}
-          alt="RST7 Edition"
-          className="w-full h-auto object-cover"
-        />
-      </div>
-
-      {/* Blue Section with Configuration */}
-      <div className="bg-[#0066ff] w-full">
-        {/* Specs Bar */}
-        <div className="container mx-auto px-6 py-8">
-          <div className="flex flex-wrap justify-center gap-8 md:gap-16 lg:gap-24">
-            <div className="text-center">
-              <p className="font-heading text-4xl md:text-5xl font-bold text-white">{packages.find(p => p.id === selectedPackage)?.hp}</p>
-              <p className="text-xs text-white/70 tracking-wider mt-1">HORSEPOWER</p>
-            </div>
-            <div className="text-center">
-              <p className="font-heading text-4xl md:text-5xl font-bold text-white">3.2</p>
-              <p className="text-xs text-white/70 tracking-wider mt-1">0-100 KM/H</p>
-            </div>
-            <div className="text-center">
-              <p className="font-heading text-4xl md:text-5xl font-bold text-white">320</p>
-              <p className="text-xs text-white/70 tracking-wider mt-1">TOP SPEED KM/H</p>
-            </div>
-            <div className="text-center">
-              <p className="font-heading text-4xl md:text-5xl font-bold text-white">V8</p>
-              <p className="text-xs text-white/70 tracking-wider mt-1">TWIN TURBO</p>
+      {/* Main Content */}
+      <div className="flex-1 pt-16 flex flex-col lg:flex-row">
+        {/* Left Side - Car Image */}
+        <div className="lg:flex-1 relative flex flex-col">
+          <div className="flex-1 relative">
+            <img
+              src={rstCar}
+              alt="RST7 Edition"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          {/* Blue Section under image */}
+          <div className="bg-[#0066ff] py-6 px-8">
+            <div className="flex flex-wrap justify-center gap-6 lg:gap-12">
+              <div className="text-center">
+                <p className="font-heading text-2xl lg:text-3xl font-bold text-white">{packages.find(p => p.id === selectedPackage)?.hp}</p>
+                <p className="text-[10px] text-white/70 tracking-wider">HORSEPOWER</p>
+              </div>
+              <div className="text-center">
+                <p className="font-heading text-2xl lg:text-3xl font-bold text-white">3.2</p>
+                <p className="text-[10px] text-white/70 tracking-wider">0-100 KM/H</p>
+              </div>
+              <div className="text-center">
+                <p className="font-heading text-2xl lg:text-3xl font-bold text-white">320</p>
+                <p className="text-[10px] text-white/70 tracking-wider">TOP SPEED</p>
+              </div>
+              <div className="text-center">
+                <p className="font-heading text-2xl lg:text-3xl font-bold text-white">V8</p>
+                <p className="text-[10px] text-white/70 tracking-wider">TWIN TURBO</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Configuration Sections */}
-      <div className="bg-background py-16">
-        <div className="container mx-auto px-6">
-          {/* Section Title */}
-          <div className="text-center mb-12">
-            <p className="text-primary text-sm tracking-widest mb-2">CONFIGURE YOUR</p>
-            <h2 className="font-heading text-4xl md:text-6xl font-bold italic text-foreground">
-              RST7 EDITION
-            </h2>
-          </div>
+        {/* Right Side - Configuration Panel */}
+        <div className="lg:w-[35%] xl:w-[30%] bg-card/50 border-l border-border/20 overflow-y-auto">
+          <div className="p-6 space-y-6">
+            {/* Title */}
+            <div>
+              <p className="text-primary text-xs tracking-widest mb-1">CONFIGURE YOUR</p>
+              <h2 className="font-heading text-2xl font-bold italic text-foreground">RST7 EDITION</h2>
+            </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Performance Package */}
-            <div className="bg-card/30 border border-border p-6">
-              <h3 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <span className="w-1 h-6 bg-primary"></span>
+            <div>
+              <h3 className="font-heading text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                <span className="w-1 h-4 bg-primary"></span>
                 PERFORMANCE PACKAGE
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {packages.map((pkg) => (
                   <button
                     key={pkg.id}
                     onClick={() => setSelectedPackage(pkg.id)}
-                    className={`w-full flex items-center justify-between px-4 py-4 transform -skew-x-6 transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-3 transform -skew-x-6 transition-all text-sm ${
                       selectedPackage === pkg.id
                         ? "bg-primary text-white"
                         : "bg-muted/30 hover:bg-muted/50 text-foreground"
                     }`}
                   >
-                    <div className="transform skew-x-6 flex items-center gap-3">
-                      <div className={`w-5 h-5 border-2 flex items-center justify-center ${
+                    <div className="transform skew-x-6 flex items-center gap-2">
+                      <div className={`w-4 h-4 border-2 flex items-center justify-center ${
                         selectedPackage === pkg.id ? "border-white bg-white" : "border-current"
                       }`}>
-                        {selectedPackage === pkg.id && <Check className="w-3 h-3 text-primary" />}
+                        {selectedPackage === pkg.id && <Check className="w-2.5 h-2.5 text-primary" />}
                       </div>
                       <div className="text-left">
-                        <p className="font-heading font-bold">{pkg.name}</p>
-                        <p className="text-xs opacity-70">{pkg.description}</p>
+                        <p className="font-heading font-bold text-xs">{pkg.name}</p>
+                        <p className="text-[10px] opacity-70">{pkg.hp} HP</p>
                       </div>
                     </div>
-                    <span className="transform skew-x-6 font-bold">€{pkg.price}</span>
+                    <span className="transform skew-x-6 font-bold text-xs">€{pkg.price}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Wheels */}
-            <div className="bg-card/30 border border-border p-6">
-              <h3 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <span className="w-1 h-6 bg-primary"></span>
+            <div>
+              <h3 className="font-heading text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                <span className="w-1 h-4 bg-primary"></span>
                 WHEELS
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {wheels.map((wheel) => (
                   <button
                     key={wheel.id}
                     onClick={() => setSelectedWheels(wheel.id)}
-                    className={`w-full flex items-center justify-between px-4 py-4 transform -skew-x-6 transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-3 transform -skew-x-6 transition-all text-sm ${
                       selectedWheels === wheel.id
                         ? "bg-primary text-white"
                         : "bg-muted/30 hover:bg-muted/50 text-foreground"
                     }`}
                   >
-                    <div className="transform skew-x-6 flex items-center gap-3">
-                      <div className={`w-5 h-5 border-2 flex items-center justify-center ${
+                    <div className="transform skew-x-6 flex items-center gap-2">
+                      <div className={`w-4 h-4 border-2 flex items-center justify-center ${
                         selectedWheels === wheel.id ? "border-white bg-white" : "border-current"
                       }`}>
-                        {selectedWheels === wheel.id && <Check className="w-3 h-3 text-primary" />}
+                        {selectedWheels === wheel.id && <Check className="w-2.5 h-2.5 text-primary" />}
                       </div>
-                      <span className="font-heading font-bold">{wheel.name}</span>
+                      <span className="font-heading font-bold text-xs">{wheel.name}</span>
                     </div>
-                    <span className="transform skew-x-6 font-bold">€{wheel.price}</span>
+                    <span className="transform skew-x-6 font-bold text-xs">€{wheel.price}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Exhaust */}
-            <div className="bg-card/30 border border-border p-6">
-              <h3 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <span className="w-1 h-6 bg-primary"></span>
+            <div>
+              <h3 className="font-heading text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                <span className="w-1 h-4 bg-primary"></span>
                 EXHAUST SYSTEM
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {exhausts.map((exhaust) => (
                   <button
                     key={exhaust.id}
                     onClick={() => setSelectedExhaust(exhaust.id)}
-                    className={`w-full flex items-center justify-between px-4 py-4 transform -skew-x-6 transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-3 transform -skew-x-6 transition-all text-sm ${
                       selectedExhaust === exhaust.id
                         ? "bg-primary text-white"
                         : "bg-muted/30 hover:bg-muted/50 text-foreground"
                     }`}
                   >
-                    <div className="transform skew-x-6 flex items-center gap-3">
-                      <div className={`w-5 h-5 border-2 flex items-center justify-center ${
+                    <div className="transform skew-x-6 flex items-center gap-2">
+                      <div className={`w-4 h-4 border-2 flex items-center justify-center ${
                         selectedExhaust === exhaust.id ? "border-white bg-white" : "border-current"
                       }`}>
-                        {selectedExhaust === exhaust.id && <Check className="w-3 h-3 text-primary" />}
+                        {selectedExhaust === exhaust.id && <Check className="w-2.5 h-2.5 text-primary" />}
                       </div>
-                      <span className="font-heading font-bold">{exhaust.name}</span>
+                      <span className="font-heading font-bold text-xs">{exhaust.name}</span>
                     </div>
-                    <span className="transform skew-x-6 font-bold">€{exhaust.price}</span>
+                    <span className="transform skew-x-6 font-bold text-xs">€{exhaust.price}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Suspension */}
-            <div className="bg-card/30 border border-border p-6">
-              <h3 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <span className="w-1 h-6 bg-primary"></span>
+            <div>
+              <h3 className="font-heading text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                <span className="w-1 h-4 bg-primary"></span>
                 SUSPENSION
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {suspensions.map((suspension) => (
                   <button
                     key={suspension.id}
                     onClick={() => setSelectedSuspension(suspension.id)}
-                    className={`w-full flex items-center justify-between px-4 py-4 transform -skew-x-6 transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-3 transform -skew-x-6 transition-all text-sm ${
                       selectedSuspension === suspension.id
                         ? "bg-primary text-white"
                         : "bg-muted/30 hover:bg-muted/50 text-foreground"
                     }`}
                   >
-                    <div className="transform skew-x-6 flex items-center gap-3">
-                      <div className={`w-5 h-5 border-2 flex items-center justify-center ${
+                    <div className="transform skew-x-6 flex items-center gap-2">
+                      <div className={`w-4 h-4 border-2 flex items-center justify-center ${
                         selectedSuspension === suspension.id ? "border-white bg-white" : "border-current"
                       }`}>
-                        {selectedSuspension === suspension.id && <Check className="w-3 h-3 text-primary" />}
+                        {selectedSuspension === suspension.id && <Check className="w-2.5 h-2.5 text-primary" />}
                       </div>
-                      <span className="font-heading font-bold">{suspension.name}</span>
+                      <span className="font-heading font-bold text-xs">{suspension.name}</span>
                     </div>
-                    <span className="transform skew-x-6 font-bold">€{suspension.price}</span>
+                    <span className="transform skew-x-6 font-bold text-xs">€{suspension.price}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Interior */}
-            <div className="bg-card/30 border border-border p-6">
-              <h3 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <span className="w-1 h-6 bg-primary"></span>
+            <div>
+              <h3 className="font-heading text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                <span className="w-1 h-4 bg-primary"></span>
                 INTERIOR
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {interiors.map((interior) => (
                   <button
                     key={interior.id}
                     onClick={() => setSelectedInterior(interior.id)}
-                    className={`w-full flex items-center justify-between px-4 py-4 transform -skew-x-6 transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-3 transform -skew-x-6 transition-all text-sm ${
                       selectedInterior === interior.id
                         ? "bg-primary text-white"
                         : "bg-muted/30 hover:bg-muted/50 text-foreground"
                     }`}
                   >
-                    <div className="transform skew-x-6 flex items-center gap-3">
-                      <div className={`w-5 h-5 border-2 flex items-center justify-center ${
+                    <div className="transform skew-x-6 flex items-center gap-2">
+                      <div className={`w-4 h-4 border-2 flex items-center justify-center ${
                         selectedInterior === interior.id ? "border-white bg-white" : "border-current"
                       }`}>
-                        {selectedInterior === interior.id && <Check className="w-3 h-3 text-primary" />}
+                        {selectedInterior === interior.id && <Check className="w-2.5 h-2.5 text-primary" />}
                       </div>
-                      <span className="font-heading font-bold">{interior.name}</span>
+                      <span className="font-heading font-bold text-xs">{interior.name}</span>
                     </div>
-                    <span className="transform skew-x-6 font-bold">{interior.price === "0" ? "Included" : `€${interior.price}`}</span>
+                    <span className="transform skew-x-6 font-bold text-xs">{interior.price === "0" ? "Included" : `€${interior.price}`}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Brakes */}
-            <div className="bg-card/30 border border-border p-6">
-              <h3 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <span className="w-1 h-6 bg-primary"></span>
+            <div>
+              <h3 className="font-heading text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                <span className="w-1 h-4 bg-primary"></span>
                 BRAKE SYSTEM
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {brakes.map((brake) => (
                   <button
                     key={brake.id}
                     onClick={() => setSelectedBrakes(brake.id)}
-                    className={`w-full flex items-center justify-between px-4 py-4 transform -skew-x-6 transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-3 transform -skew-x-6 transition-all text-sm ${
                       selectedBrakes === brake.id
                         ? "bg-primary text-white"
                         : "bg-muted/30 hover:bg-muted/50 text-foreground"
                     }`}
                   >
-                    <div className="transform skew-x-6 flex items-center gap-3">
-                      <div className={`w-5 h-5 border-2 flex items-center justify-center ${
+                    <div className="transform skew-x-6 flex items-center gap-2">
+                      <div className={`w-4 h-4 border-2 flex items-center justify-center ${
                         selectedBrakes === brake.id ? "border-white bg-white" : "border-current"
                       }`}>
-                        {selectedBrakes === brake.id && <Check className="w-3 h-3 text-primary" />}
+                        {selectedBrakes === brake.id && <Check className="w-2.5 h-2.5 text-primary" />}
                       </div>
-                      <span className="font-heading font-bold">{brake.name}</span>
+                      <span className="font-heading font-bold text-xs">{brake.name}</span>
                     </div>
-                    <span className="transform skew-x-6 font-bold">€{brake.price}</span>
+                    <span className="transform skew-x-6 font-bold text-xs">€{brake.price}</span>
                   </button>
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* Color Selection - Full Width */}
-          <div className="max-w-6xl mx-auto mt-8 bg-card/30 border border-border p-6">
-            <h3 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <span className="w-1 h-6 bg-primary"></span>
-              EXTERIOR COLOR
-            </h3>
-            <div className="flex flex-wrap gap-4 items-center">
-              {colors.map((color) => (
-                <button
-                  key={color.id}
-                  onClick={() => setSelectedColor(color.id)}
-                  className={`w-12 h-12 transform -skew-x-6 transition-all ${
-                    selectedColor === color.id
-                      ? "ring-2 ring-primary ring-offset-2 ring-offset-background scale-110"
-                      : "hover:scale-105"
-                  }`}
-                  style={{ backgroundColor: color.hex }}
-                  title={color.name}
-                />
-              ))}
-              <span className="ml-4 font-heading text-foreground">
-                {colors.find((c) => c.id === selectedColor)?.name}
-              </span>
-            </div>
-          </div>
-
-          {/* Summary & CTA */}
-          <div className="max-w-6xl mx-auto mt-12 bg-[#0066ff] p-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div>
-                <p className="text-white/70 text-sm tracking-wider">TOTAL CONFIGURATION PRICE</p>
-                <p className="font-heading text-4xl md:text-5xl font-bold text-white">
-                  €{calculateTotal()}
-                </p>
-                <p className="text-white/70 text-sm mt-1">*Excludes base vehicle price</p>
+            {/* Exterior Color */}
+            <div>
+              <h3 className="font-heading text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                <span className="w-1 h-4 bg-primary"></span>
+                EXTERIOR COLOR
+              </h3>
+              <div className="flex flex-wrap gap-3 items-center">
+                {colors.map((color) => (
+                  <button
+                    key={color.id}
+                    onClick={() => setSelectedColor(color.id)}
+                    className={`w-8 h-8 transform -skew-x-6 transition-all ${
+                      selectedColor === color.id
+                        ? "ring-2 ring-primary ring-offset-2 ring-offset-background scale-110"
+                        : "hover:scale-105"
+                    }`}
+                    style={{ backgroundColor: color.hex }}
+                    title={color.name}
+                  />
+                ))}
               </div>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button className="transform -skew-x-6 bg-white hover:bg-white/90 text-[#0066ff] font-heading text-sm tracking-wider px-8 py-4 transition-colors">
-                  <span className="transform skew-x-6 inline-block">REQUEST A QUOTE</span>
-                </button>
-                <button className="transform -skew-x-6 border-2 border-white text-white font-heading text-sm tracking-wider px-8 py-4 hover:bg-white hover:text-[#0066ff] transition-colors">
-                  <span className="transform skew-x-6 inline-block">SCHEDULE TEST DRIVE</span>
-                </button>
+              <p className="text-xs text-muted-foreground mt-2">
+                {colors.find((c) => c.id === selectedColor)?.name}
+              </p>
+            </div>
+
+            {/* Summary & CTA */}
+            <div className="bg-[#0066ff] p-4 -mx-6 mt-6">
+              <div className="px-6">
+                <p className="text-white/70 text-xs tracking-wider">TOTAL CONFIGURATION</p>
+                <p className="font-heading text-3xl font-bold text-white">€{calculateTotal()}</p>
+                <p className="text-white/70 text-[10px] mb-4">*Excludes base vehicle price</p>
+                <div className="space-y-2">
+                  <button className="w-full transform -skew-x-6 bg-white hover:bg-white/90 text-[#0066ff] font-heading font-bold py-3 px-4 transition-all">
+                    <span className="transform skew-x-6 block text-sm">REQUEST A QUOTE</span>
+                  </button>
+                  <button className="w-full transform -skew-x-6 bg-transparent border-2 border-white hover:bg-white/10 text-white font-heading font-bold py-3 px-4 transition-all">
+                    <span className="transform skew-x-6 block text-sm">SCHEDULE TEST DRIVE</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
