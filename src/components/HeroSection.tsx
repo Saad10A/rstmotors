@@ -1,41 +1,43 @@
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "@/i18n/LanguageContext";
 import rst7Image from "@/assets/rst7.jpg";
 import carplayInteriorImage from "@/assets/carplay-interior.png";
 import customHeadlightsImage from "@/assets/custom-headlights.jpg";
 
-const slides = [
-  {
-    id: 1,
-    title: "RST7 Edition",
-    subtitle: "The top level in its class",
-    image: rst7Image,
-    buttonText: "Learn More",
-    buttonLink: "/configurator",
-  },
-  {
-    id: 2,
-    title: "Carplay Installation",
-    subtitle: "Seamless integration for your vehicle",
-    image: carplayInteriorImage,
-    buttonText: "Shop Now",
-    buttonLink: "/shop",
-  },
-  {
-    id: 3,
-    title: "Custom Headlights",
-    subtitle: "Illuminate your style",
-    image: customHeadlightsImage,
-    buttonText: "Shop Now",
-    buttonLink: "/shop",
-  },
-];
-
 const HeroSection = () => {
+  const { t } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
+
+  const slides = [
+    {
+      id: 1,
+      title: t.hero.slide1Title,
+      subtitle: t.hero.slide1Subtitle,
+      image: rst7Image,
+      buttonText: t.hero.slide1Button,
+      buttonLink: "/configurator",
+    },
+    {
+      id: 2,
+      title: t.hero.slide2Title,
+      subtitle: t.hero.slide2Subtitle,
+      image: carplayInteriorImage,
+      buttonText: t.hero.slide2Button,
+      buttonLink: "/shop",
+    },
+    {
+      id: 3,
+      title: t.hero.slide3Title,
+      subtitle: t.hero.slide3Subtitle,
+      image: customHeadlightsImage,
+      buttonText: t.hero.slide3Button,
+      buttonLink: "/shop",
+    },
+  ];
 
   useEffect(() => {
     const timer = setInterval(() => {
