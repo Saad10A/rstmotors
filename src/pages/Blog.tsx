@@ -3,60 +3,76 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Calendar, ArrowRight } from "lucide-react";
-
-const blogPosts = [
-  {
-    id: 1,
-    title: "The Future of Electric Performance Tuning",
-    excerpt: "As electric vehicles become more prevalent, we explore the exciting new frontiers of EV performance modification and what it means for enthusiasts.",
-    image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80",
-    date: "2024-12-10",
-    category: "Technology",
-  },
-  {
-    id: 2,
-    title: "5 Essential Upgrades for Your Audi RS",
-    excerpt: "Discover the top modifications that will transform your Audi RS into an even more formidable machine on both road and track.",
-    image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80",
-    date: "2024-12-05",
-    category: "Guides",
-  },
-  {
-    id: 3,
-    title: "Behind the Scenes: Our Latest RS7 Build",
-    excerpt: "Take an exclusive look at our recent RS7 project, featuring custom bodywork, performance upgrades, and bespoke interior refinements.",
-    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80",
-    date: "2024-11-28",
-    category: "Builds",
-  },
-  {
-    id: 4,
-    title: "Carbon Fiber: Why Weight Matters",
-    excerpt: "An in-depth look at how carbon fiber components can improve your vehicle's performance, handling, and efficiency.",
-    image: "https://images.unsplash.com/photo-1547038577-da80abbc4f19?w=800&q=80",
-    date: "2024-11-20",
-    category: "Technology",
-  },
-  {
-    id: 5,
-    title: "Track Day Preparation Guide",
-    excerpt: "Everything you need to know before taking your tuned vehicle to the track, from safety checks to performance optimization.",
-    image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80",
-    date: "2024-11-15",
-    category: "Guides",
-  },
-  {
-    id: 6,
-    title: "The Art of Exhaust Tuning",
-    excerpt: "How a properly designed exhaust system can unlock hidden power while delivering the perfect acoustic experience.",
-    image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80",
-    date: "2024-11-08",
-    category: "Technology",
-  },
-];
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const Blog = () => {
   const scrollRef = useScrollAnimation();
+  const { t, language } = useLanguage();
+
+  const blogPosts = [
+    {
+      id: 1,
+      title: language === 'it' ? "Il Futuro del Tuning per Veicoli Elettrici" : "The Future of Electric Performance Tuning",
+      excerpt: language === 'it' 
+        ? "Con la crescente diffusione dei veicoli elettrici, esploriamo le nuove ed entusiasmanti frontiere della modifica prestazionale degli EV."
+        : "As electric vehicles become more prevalent, we explore the exciting new frontiers of EV performance modification and what it means for enthusiasts.",
+      image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80",
+      date: "2024-12-10",
+      category: t.blog.categoryTechnology,
+    },
+    {
+      id: 2,
+      title: language === 'it' ? "5 Upgrade Essenziali per la Tua Audi RS" : "5 Essential Upgrades for Your Audi RS",
+      excerpt: language === 'it'
+        ? "Scopri le migliori modifiche che trasformeranno la tua Audi RS in una macchina ancora più formidabile su strada e in pista."
+        : "Discover the top modifications that will transform your Audi RS into an even more formidable machine on both road and track.",
+      image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80",
+      date: "2024-12-05",
+      category: t.blog.categoryGuides,
+    },
+    {
+      id: 3,
+      title: language === 'it' ? "Dietro le Quinte: Il Nostro Ultimo Build RS7" : "Behind the Scenes: Our Latest RS7 Build",
+      excerpt: language === 'it'
+        ? "Uno sguardo esclusivo al nostro recente progetto RS7, con carrozzeria personalizzata, upgrade prestazionali e rifiniture interne su misura."
+        : "Take an exclusive look at our recent RS7 project, featuring custom bodywork, performance upgrades, and bespoke interior refinements.",
+      image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80",
+      date: "2024-11-28",
+      category: t.blog.categoryBuilds,
+    },
+    {
+      id: 4,
+      title: language === 'it' ? "Fibra di Carbonio: Perché il Peso Conta" : "Carbon Fiber: Why Weight Matters",
+      excerpt: language === 'it'
+        ? "Un'analisi approfondita su come i componenti in fibra di carbonio possono migliorare prestazioni, maneggevolezza ed efficienza del veicolo."
+        : "An in-depth look at how carbon fiber components can improve your vehicle's performance, handling, and efficiency.",
+      image: "https://images.unsplash.com/photo-1547038577-da80abbc4f19?w=800&q=80",
+      date: "2024-11-20",
+      category: t.blog.categoryTechnology,
+    },
+    {
+      id: 5,
+      title: language === 'it' ? "Guida alla Preparazione per il Track Day" : "Track Day Preparation Guide",
+      excerpt: language === 'it'
+        ? "Tutto quello che devi sapere prima di portare il tuo veicolo elaborato in pista, dai controlli di sicurezza all'ottimizzazione delle prestazioni."
+        : "Everything you need to know before taking your tuned vehicle to the track, from safety checks to performance optimization.",
+      image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80",
+      date: "2024-11-15",
+      category: t.blog.categoryGuides,
+    },
+    {
+      id: 6,
+      title: language === 'it' ? "L'Arte del Tuning dello Scarico" : "The Art of Exhaust Tuning",
+      excerpt: language === 'it'
+        ? "Come un sistema di scarico progettato correttamente può liberare potenza nascosta offrendo al contempo l'esperienza acustica perfetta."
+        : "How a properly designed exhaust system can unlock hidden power while delivering the perfect acoustic experience.",
+      image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80",
+      date: "2024-11-08",
+      category: t.blog.categoryTechnology,
+    },
+  ];
+
+  const dateLocale = language === 'it' ? 'it-IT' : 'en-US';
 
   return (
     <div className="min-h-screen bg-background" ref={scrollRef}>
@@ -66,10 +82,10 @@ const Blog = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12 animate-fade-in">
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">
-              RST BLOG
+              {t.blog.title}
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              News, guides, and behind-the-scenes looks at our latest projects
+              {t.blog.subtitle}
             </p>
           </div>
 
@@ -97,7 +113,7 @@ const Blog = () => {
                 </p>
                 <div className="flex items-center text-muted-foreground text-sm">
                   <Calendar className="w-4 h-4 mr-2" />
-                  {new Date(blogPosts[0].date).toLocaleDateString('en-US', { 
+                  {new Date(blogPosts[0].date).toLocaleDateString(dateLocale, { 
                     year: 'numeric', 
                     month: 'long', 
                     day: 'numeric' 
@@ -135,13 +151,13 @@ const Blog = () => {
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground flex items-center">
                     <Calendar className="w-4 h-4 mr-2" />
-                    {new Date(post.date).toLocaleDateString('en-US', { 
+                    {new Date(post.date).toLocaleDateString(dateLocale, { 
                       month: 'short', 
                       day: 'numeric' 
                     })}
                   </span>
                   <span className="text-primary flex items-center group-hover:gap-2 transition-all">
-                    Read More <ArrowRight className="w-4 h-4 ml-1" />
+                    {t.blog.readMore} <ArrowRight className="w-4 h-4 ml-1" />
                   </span>
                 </div>
               </Link>

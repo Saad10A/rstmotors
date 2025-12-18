@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductGrid from "@/components/ProductGrid";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const carModels = [
   { id: 1, name: "AUDI RS7", subtitle: "2020-PRESENT", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80" },
@@ -13,17 +14,18 @@ const carModels = [
   { id: 5, name: "LAMBORGHINI URUS", subtitle: "2018-PRESENT", image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80" },
 ];
 
-const wheels = [
-  { id: 1, brand: "AUDI", subtitle: "SHOP WHEELS", image: "https://images.unsplash.com/photo-1611566026373-c6c8da0ea861?w=600&q=80" },
-  { id: 2, brand: "BMW", subtitle: "SHOP WHEELS", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" },
-  { id: 3, brand: "MERCEDES", subtitle: "SHOP WHEELS", image: "https://images.unsplash.com/photo-1600712242805-5f78671b24da?w=600&q=80" },
-  { id: 4, brand: "PORSCHE", subtitle: "SHOP WHEELS", image: "https://images.unsplash.com/photo-1626668893632-6f3a4466d22f?w=600&q=80" },
-  { id: 5, brand: "LAMBORGHINI", subtitle: "SHOP WHEELS", image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" },
-];
-
 const Shop = () => {
   const [modelIndex, setModelIndex] = useState(0);
   const [wheelIndex, setWheelIndex] = useState(0);
+  const { t } = useLanguage();
+
+  const wheels = [
+    { id: 1, brand: "AUDI", subtitle: t.shop.shopWheels, image: "https://images.unsplash.com/photo-1611566026373-c6c8da0ea861?w=600&q=80" },
+    { id: 2, brand: "BMW", subtitle: t.shop.shopWheels, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" },
+    { id: 3, brand: "MERCEDES", subtitle: t.shop.shopWheels, image: "https://images.unsplash.com/photo-1600712242805-5f78671b24da?w=600&q=80" },
+    { id: 4, brand: "PORSCHE", subtitle: t.shop.shopWheels, image: "https://images.unsplash.com/photo-1626668893632-6f3a4466d22f?w=600&q=80" },
+    { id: 5, brand: "LAMBORGHINI", subtitle: t.shop.shopWheels, image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" },
+  ];
 
   const nextModels = () => setModelIndex((prev) => Math.min(prev + 1, carModels.length - 4));
   const prevModels = () => setModelIndex((prev) => Math.max(prev - 1, 0));
@@ -52,16 +54,16 @@ const Shop = () => {
             <div className="max-w-2xl">
               <p className="text-primary text-sm tracking-widest mb-4 uppercase">RST Performance®</p>
               <p className="text-muted-foreground text-base mb-2">
-                The world's leading
+                {t.shop.heroSubtitle}
               </p>
               <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold italic uppercase text-foreground leading-[0.9] mb-8">
-                PERFORMANCE
+                {t.shop.heroTitle1}
                 <br />
-                <span className="text-primary">TUNING HOUSE</span>
+                <span className="text-primary">{t.shop.heroTitle2}</span>
               </h1>
               <div className="mt-12">
                 <p className="text-muted-foreground text-sm italic mb-3">
-                  Presented by RST Performance
+                  {t.shop.heroPresented}
                 </p>
                 <div className="w-24 h-px bg-primary" />
               </div>
@@ -75,10 +77,10 @@ const Shop = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-12">
             <h2 className="font-heading text-4xl md:text-5xl font-bold italic text-foreground mb-4">
-              Shop Products
+              {t.shop.productsTitle}
             </h2>
             <p className="text-muted-foreground max-w-2xl">
-              Premium performance parts and accessories for your vehicle. All products ship worldwide with our quality guarantee.
+              {t.shop.productsSubtitle}
             </p>
           </div>
           
@@ -92,10 +94,10 @@ const Shop = () => {
           <div className="flex justify-between items-start mb-12">
             <div>
               <h2 className="font-heading text-4xl md:text-5xl font-bold italic text-foreground mb-4">
-                Shop by model.
+                {t.shop.shopByModel}
               </h2>
               <p className="text-muted-foreground max-w-md">
-                Explore our collection of exterior and interior parts and accessories, organised by vehicle type.
+                {t.shop.shopByModelDesc}
               </p>
             </div>
             <div className="hidden md:flex gap-2">
@@ -146,17 +148,17 @@ const Shop = () => {
         <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="bg-card flex flex-col justify-center p-12 md:p-16">
             <p className="text-muted-foreground text-sm mb-4 max-w-xs">
-              Exclusively tuned vehicles for those who demand peak performance and style.
+              {t.shop.vehiclesDesc}
             </p>
             <h3 className="font-heading text-3xl md:text-4xl font-bold italic uppercase text-foreground leading-tight">
               RST®
               <br />
-              VEHICLES
+              {t.menu.vehiclesForSale.split(' ').slice(0, 1).join(' ')}
               <br />
-              FOR SALE
+              {t.menu.vehiclesForSale.split(' ').slice(1).join(' ')}
             </h3>
             <Link to="/configurator" className="mt-8 text-primary text-sm tracking-wider hover:underline inline-flex items-center gap-2">
-              EXPLORE <ArrowRight className="w-4 h-4" />
+              {t.shop.explore} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
           <div className="h-64 md:h-auto">
@@ -173,15 +175,15 @@ const Shop = () => {
           <div className="bg-background flex flex-col justify-center p-12 md:p-16 order-2 md:order-1">
             <div className="w-12 h-px bg-primary mb-6" />
             <p className="text-muted-foreground text-sm mb-4 max-w-xs">
-              Every build stands as a testament to our expertise and passion for automotive excellence.
+              {t.shop.buildsDesc}
             </p>
             <h3 className="font-heading text-3xl md:text-4xl font-bold italic uppercase text-foreground leading-tight">
-              PREVIOUS
+              {t.shop.previousBuilds.split(' ')[0]}
               <br />
-              <span className="text-primary">BUILDS</span>
+              <span className="text-primary">{t.shop.previousBuilds.split(' ').slice(1).join(' ')}</span>
             </h3>
             <Link to="/" className="mt-8 text-primary text-sm tracking-wider hover:underline inline-flex items-center gap-2">
-              VIEW GALLERY <ArrowRight className="w-4 h-4" />
+              {t.shop.viewGallery} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
           <div className="h-64 md:h-auto order-1 md:order-2">
@@ -199,7 +201,7 @@ const Shop = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl font-bold italic text-foreground">
-              RST Sport Wheels
+              {t.shop.wheelsTitle}
             </h2>
             <div className="flex gap-2">
               <button
@@ -246,14 +248,14 @@ const Shop = () => {
       {/* Clothing Collection Banner */}
       <section className="grid grid-cols-1 lg:grid-cols-2 bg-background">
         <div className="bg-card/50 flex flex-col justify-center items-center p-16 text-center">
-          <p className="text-muted-foreground text-sm mb-4">RST Performance Co. Apparel</p>
+          <p className="text-muted-foreground text-sm mb-4">{t.shop.clothingSubtitle}</p>
           <h2 className="font-heading text-4xl md:text-5xl font-bold italic uppercase text-foreground">
-            CLOTHING
+            {t.shop.clothingTitle.split(' ')[0]}
             <br />
-            COLLECTION
+            {t.shop.clothingTitle.split(' ').slice(1).join(' ')}
           </h2>
           <Link to="/" className="mt-8 px-8 py-3 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors text-sm tracking-wider">
-            SHOP NOW
+            {t.common.shopNow.toUpperCase()}
           </Link>
         </div>
         <div className="grid grid-cols-3 h-64 lg:h-auto">
