@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { X, Search } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "@/i18n/LanguageContext";
 import rs7Image from "@/assets/rs7.png";
 import wheelsImage from "@/assets/wheels.png";
 import carplayImage from "@/assets/carplay.png";
@@ -13,31 +14,25 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
-interface MenuItem {
-  title: string;
-  image: string;
-  link: string;
-}
-
-const menuItems: MenuItem[] = [
-  { title: "VEHICLES FOR SALE", image: rs7Image, link: "/shop" },
-  { title: "WHEELS", image: wheelsImage, link: "/shop" },
-  { title: "CARPLAY", image: carplayImage, link: "/shop" },
-  { title: "HEADLIGHTS", image: headlightsImage, link: "/shop" },
-  { title: "EXHAUST", image: exhaustImage, link: "/shop" },
-  { title: "STEERING WHEEL", image: steeringwheelImage, link: "/shop" },
-  { title: "ABOUT US", image: rs7Image, link: "/" },
-  { title: "CONFIGURATOR", image: rs7Image, link: "/configurator" },
-];
-
 const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
+  const { t } = useLanguage();
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [isAnimating, setIsAnimating] = useState(false);
 
+  const menuItems = [
+    { title: t.menu.vehiclesForSale, image: rs7Image, link: "/shop" },
+    { title: t.menu.wheels, image: wheelsImage, link: "/shop" },
+    { title: t.menu.carplay, image: carplayImage, link: "/shop" },
+    { title: t.menu.headlights, image: headlightsImage, link: "/shop" },
+    { title: t.menu.exhaust, image: exhaustImage, link: "/shop" },
+    { title: t.menu.steeringWheel, image: steeringwheelImage, link: "/shop" },
+    { title: t.menu.aboutUs, image: rs7Image, link: "/" },
+    { title: t.menu.configurator, image: rs7Image, link: "/configurator" },
+  ];
+
   useEffect(() => {
     if (isOpen) {
-      // Small delay to trigger staggered animations after mount
       const timer = setTimeout(() => setIsAnimating(true), 50);
       return () => clearTimeout(timer);
     } else {
@@ -67,7 +62,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           <div className="relative">
             <input
               type="text"
-              placeholder="Search products..."
+              placeholder={t.menu.searchProducts}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-muted/50 text-foreground placeholder-muted-foreground py-3 px-4 pr-10 text-sm border border-border/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
@@ -81,7 +76,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           <ul className="space-y-1">
             {menuItems.map((item, index) => (
               <li 
-                key={item.title} 
+                key={index} 
                 className="overflow-hidden"
                 style={{
                   opacity: isAnimating ? 1 : 0,
@@ -141,7 +136,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
             onClick={onClose}
             className="block w-full py-4 px-4 text-sm font-bold text-primary-foreground bg-primary hover:bg-primary/90 transition-colors text-center tracking-widest"
           >
-            RST® SHOP
+            {t.menu.shop}
           </Link>
         </div>
 
