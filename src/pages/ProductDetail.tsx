@@ -7,9 +7,11 @@ import Footer from "@/components/Footer";
 import { fetchProductByHandle, ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
+  const { t } = useLanguage();
   const [product, setProduct] = useState<ShopifyProduct['node'] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedVariant, setSelectedVariant] = useState<ShopifyProduct['node']['variants']['edges'][0]['node'] | null>(null);
@@ -80,7 +82,7 @@ const ProductDetail = () => {
       selectedOptions: selectedVariant.selectedOptions
     });
 
-    toast.success("Added to cart", {
+    toast.success(t.productDetail.addedToCart, {
       description: `${product.title}${selectedVariant.title !== "Default Title" ? ` - ${selectedVariant.title}` : ""}`,
       position: "top-center"
     });
@@ -103,12 +105,12 @@ const ProductDetail = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <div className="max-w-7xl mx-auto px-6 py-20 text-center">
-          <h1 className="font-heading text-4xl font-bold text-foreground mb-4">Product Not Found</h1>
-          <p className="text-muted-foreground mb-8">The product you're looking for doesn't exist.</p>
+          <h1 className="font-heading text-4xl font-bold text-foreground mb-4">{t.productDetail.productNotFound}</h1>
+          <p className="text-muted-foreground mb-8">{t.productDetail.productNotFoundDesc}</p>
           <Link to="/shop">
             <Button variant="outline">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Shop
+              {t.productDetail.backToShop}
             </Button>
           </Link>
         </div>
@@ -132,7 +134,7 @@ const ProductDetail = () => {
             className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Shop
+            {t.productDetail.backToShop}
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -212,10 +214,9 @@ const ProductDetail = () => {
                 </div>
               ))}
 
-              {/* Quantity */}
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Quantity
+                  {t.productDetail.quantity}
                 </label>
                 <div className="flex items-center gap-3">
                   <Button
@@ -236,7 +237,6 @@ const ProductDetail = () => {
                 </div>
               </div>
 
-              {/* Add to Cart Button */}
               <Button
                 onClick={handleAddToCart}
                 size="lg"
@@ -244,16 +244,15 @@ const ProductDetail = () => {
                 disabled={!selectedVariant?.availableForSale}
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
-                {selectedVariant?.availableForSale ? "Add to Cart" : "Out of Stock"}
+                {selectedVariant?.availableForSale ? t.productDetail.addToCart : t.productDetail.outOfStock}
               </Button>
             </div>
           </div>
 
-          {/* Description Section - Moved Below */}
           {product.description && (
             <div className="mt-16 pt-12 border-t border-border">
               <h2 className="font-heading text-2xl font-bold text-foreground mb-6">
-                Product Description
+                {t.productDetail.productDescription}
               </h2>
               <p className="text-muted-foreground leading-relaxed max-w-4xl">
                 {product.description}
