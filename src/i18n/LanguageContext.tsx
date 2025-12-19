@@ -9,10 +9,23 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+const detectLanguageFromBrowser = (): Language => {
+  const browserLang = navigator.language || (navigator as any).userLanguage || "en";
+  // Check if browser language starts with "it" for Italian
+  if (browserLang.toLowerCase().startsWith("it")) {
+    return "it";
+  }
+  return "en";
+};
+
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     const saved = localStorage.getItem("language");
-    return (saved as Language) || "en";
+    if (saved) {
+      return saved as Language;
+    }
+    // Auto-detect from browser locale
+    return detectLanguageFromBrowser();
   });
 
   const setLanguage = (lang: Language) => {
