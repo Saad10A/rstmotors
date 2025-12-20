@@ -3,16 +3,19 @@ import { ArrowRight, Settings2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/i18n/LanguageContext";
+import rs7Image from "@/assets/rs7.png";
+import urusImage from "@/assets/urus-front.jpg";
+import m8Image from "@/assets/m8-rst.jpg";
 
 const Models = () => {
   const { t } = useLanguage();
 
   const models = [
     {
-      id: "rst7-edition",
-      name: "RST7 Edition",
+      id: "rs7-edition",
+      name: "RS7 Edition",
       subtitle: t.modelsPage.rst7Subtitle,
-      image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80",
+      image: rs7Image,
       specs: {
         power: "720 HP",
         acceleration: "3.2s",
@@ -21,40 +24,28 @@ const Models = () => {
       startingPrice: "€89,900",
     },
     {
-      id: "rs6-le",
-      name: "RST RS6-LE",
-      subtitle: t.modelsPage.rs6Subtitle,
-      image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80",
-      specs: {
-        power: "680 HP",
-        acceleration: "3.4s",
-        topSpeed: "300 km/h",
-      },
-      startingPrice: "€79,900",
-    },
-    {
-      id: "rsq8-le",
-      name: "RST RSQ8-LE",
+      id: "urus-rst",
+      name: "URUS RST",
       subtitle: t.modelsPage.rsq8Subtitle,
-      image: "https://images.unsplash.com/photo-1619682817481-e994891cd1f5?w=800&q=80",
+      image: urusImage,
       specs: {
         power: "740 HP",
         acceleration: "3.1s",
         topSpeed: "310 km/h",
       },
-      startingPrice: "€99,900",
+      startingPrice: "€129,900",
     },
     {
-      id: "sq5-performance",
-      name: "RST SQ5",
-      subtitle: t.modelsPage.sq5Subtitle,
-      image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80",
+      id: "m8-rst",
+      name: "M8 RST",
+      subtitle: t.modelsPage.rs6Subtitle,
+      image: m8Image,
       specs: {
-        power: "420 HP",
-        acceleration: "4.2s",
-        topSpeed: "270 km/h",
+        power: "680 HP",
+        acceleration: "3.0s",
+        topSpeed: "320 km/h",
       },
-      startingPrice: "€54,900",
+      startingPrice: "€109,900",
     },
   ];
 
@@ -66,7 +57,7 @@ const Models = () => {
       <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=80"
+            src={urusImage}
             alt="Models Hero"
             className="w-full h-full object-cover"
           />
@@ -85,7 +76,7 @@ const Models = () => {
       {/* Models Grid */}
       <section className="py-16 md:py-24 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {models.map((model, index) => (
               <div
                 key={model.id}
@@ -95,7 +86,7 @@ const Models = () => {
                 }}
               >
                 {/* Image */}
-                <div className="relative h-64 md:h-80 overflow-hidden">
+                <div className="relative h-64 md:h-72 overflow-hidden">
                   <img
                     src={model.image}
                     alt={model.name}
@@ -105,37 +96,39 @@ const Models = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-6 md:p-8">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h3 className="font-heading text-2xl md:text-3xl font-bold italic uppercase text-foreground mb-1">
-                        {model.name}
-                      </h3>
-                      <p className="text-muted-foreground">{model.subtitle}</p>
+                <div className="p-6">
+                  <div className="mb-4">
+                    <h3 className="font-heading text-2xl md:text-3xl font-bold italic uppercase text-foreground mb-1">
+                      {model.name}
+                    </h3>
+                    <p className="text-muted-foreground text-sm">{model.subtitle}</p>
+                  </div>
+
+                  {/* Specs */}
+                  <div className="grid grid-cols-3 gap-2 mb-4 py-4 border-y border-border">
+                    <div className="text-center">
+                      <p className="text-xl font-bold text-foreground">{model.specs.power}</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">{t.modelsPage.power}</p>
                     </div>
+                    <div className="text-center border-x border-border">
+                      <p className="text-xl font-bold text-foreground">{model.specs.acceleration}</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">0-100</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-xl font-bold text-foreground">{model.specs.topSpeed}</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">{t.modelsPage.topSpeed}</p>
+                    </div>
+                  </div>
+
+                  {/* Price */}
+                  <div className="mb-4">
                     <span className="text-primary font-bold text-lg">
                       {t.modelsPage.from} {model.startingPrice}
                     </span>
                   </div>
 
-                  {/* Specs */}
-                  <div className="grid grid-cols-3 gap-4 mb-6 py-4 border-y border-border">
-                    <div className="text-center">
-                      <p className="text-2xl font-bold text-foreground">{model.specs.power}</p>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">{t.modelsPage.power}</p>
-                    </div>
-                    <div className="text-center border-x border-border">
-                      <p className="text-2xl font-bold text-foreground">{model.specs.acceleration}</p>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">0-100 km/h</p>
-                    </div>
-                    <div className="text-center">
-                      <p className="text-2xl font-bold text-foreground">{model.specs.topSpeed}</p>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">{t.modelsPage.topSpeed}</p>
-                    </div>
-                  </div>
-
                   {/* Actions */}
-                  <div className="flex gap-4">
+                  <div className="flex gap-3">
                     <Link
                       to="/configurator"
                       className="flex-1 flex items-center justify-center gap-2 bg-primary text-primary-foreground py-3 px-4 font-semibold text-sm uppercase tracking-wider hover:bg-primary/90 transition-colors"
@@ -147,7 +140,6 @@ const Models = () => {
                       to="/configurator"
                       className="flex items-center justify-center gap-2 border border-foreground text-foreground py-3 px-4 font-semibold text-sm uppercase tracking-wider hover:bg-foreground hover:text-background transition-colors"
                     >
-                      {t.modelsPage.details}
                       <ArrowRight size={16} />
                     </Link>
                   </div>
