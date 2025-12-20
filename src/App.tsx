@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Configurator from "./pages/Configurator";
+import ConfiguratorUrus from "./pages/ConfiguratorUrus";
+import ConfiguratorM8 from "./pages/ConfiguratorM8";
 import Models from "./pages/Models";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
@@ -26,6 +28,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/configurator" element={<Configurator />} />
+          <Route path="/configurator/urus" element={<ConfiguratorUrus />} />
+          <Route path="/configurator/m8" element={<ConfiguratorM8 />} />
           <Route path="/models" element={<Models />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:handle" element={<ProductDetail />} />
