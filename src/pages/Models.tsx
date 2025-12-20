@@ -22,6 +22,7 @@ const Models = () => {
         topSpeed: "305 km/h",
       },
       startingPrice: "€89,900",
+      configuratorLink: "/configurator",
     },
     {
       id: "urus-rst",
@@ -34,6 +35,7 @@ const Models = () => {
         topSpeed: "310 km/h",
       },
       startingPrice: "€129,900",
+      configuratorLink: "/configurator/urus",
     },
     {
       id: "m8-rst",
@@ -46,6 +48,7 @@ const Models = () => {
         topSpeed: "320 km/h",
       },
       startingPrice: "€109,900",
+      configuratorLink: "/configurator/m8",
     },
   ];
 
@@ -130,14 +133,14 @@ const Models = () => {
                   {/* Actions */}
                   <div className="flex gap-3">
                     <Link
-                      to="/configurator"
+                      to={model.configuratorLink}
                       className="flex-1 flex items-center justify-center gap-2 bg-primary text-primary-foreground py-3 px-4 font-semibold text-sm uppercase tracking-wider hover:bg-primary/90 transition-colors"
                     >
                       <Settings2 size={16} />
                       {t.modelsPage.configure}
                     </Link>
                     <Link
-                      to="/configurator"
+                      to={model.configuratorLink}
                       className="flex items-center justify-center gap-2 border border-foreground text-foreground py-3 px-4 font-semibold text-sm uppercase tracking-wider hover:bg-foreground hover:text-background transition-colors"
                     >
                       <ArrowRight size={16} />
