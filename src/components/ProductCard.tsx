@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { ShoppingCart, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface ProductCardProps {
   product: ShopifyProduct;
@@ -11,12 +13,14 @@ interface ProductCardProps {
 
 export const ProductCard = ({ product }: ProductCardProps) => {
   const addItem = useCartStore(state => state.addItem);
+  const { t } = useLanguage();
   const { node } = product;
   
   const firstImage = node.images.edges[0]?.node;
   const firstVariant = node.variants.edges[0]?.node;
   const price = node.priceRange.minVariantPrice;
   const compareAtPrice = firstVariant?.compareAtPrice;
+  const isOnSale = compareAtPrice && parseFloat(compareAtPrice.amount) > parseFloat(price.amount);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -60,6 +64,13 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             <div className="w-full h-full flex items-center justify-center text-muted-foreground">
               <ShoppingCart className="w-12 h-12" />
             </div>
+          )}
+          
+          {/* Sale Badge */}
+          {isOnSale && (
+            <Badge className="absolute top-3 left-3 bg-destructive text-destructive-foreground">
+              {t.productDetail.sale}
+            </Badge>
           )}
           
           {/* Quick Add Button */}
