@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart } from "lucide-react";
+import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart, Shield, Truck, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { fetchProductByHandle, ShopifyProduct } from "@/lib/shopify";
+import { fetchProductByHandle, fetchProducts, ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { useLanguage } from "@/i18n/LanguageContext";
+import ProductCard from "@/components/ProductCard";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
   const { t } = useLanguage();
   const [product, setProduct] = useState<ShopifyProduct['node'] | null>(null);
+  const [relatedProducts, setRelatedProducts] = useState<ShopifyProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedVariant, setSelectedVariant] = useState<ShopifyProduct['node']['variants']['edges'][0]['node'] | null>(null);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
@@ -40,6 +42,11 @@ const ProductDetail = () => {
           });
           setSelectedOptions(options);
         }
+
+        // Fetch related products
+        const allProducts = await fetchProducts(8);
+        const related = allProducts.filter(p => p.node.handle !== handle).slice(0, 4);
+        setRelatedProducts(related);
       } catch (err) {
         console.error("Failed to fetch product:", err);
       } finally {
@@ -185,9 +192,16 @@ const ProductDetail = () => {
                 <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-2">
                   {product.title}
                 </h1>
-                <p className="text-3xl font-bold text-primary">
-                  {selectedVariant?.price.currencyCode || 'EUR'} {parseFloat(selectedVariant?.price.amount || '0').toFixed(2)}
-                </p>
+                <div className="flex items-center gap-3">
+                  <p className="text-3xl font-bold text-primary">
+                    {selectedVariant?.price.currencyCode || 'EUR'} {parseFloat(selectedVariant?.price.amount || '0').toFixed(2)}
+                  </p>
+                  {selectedVariant?.compareAtPrice && parseFloat(selectedVariant.compareAtPrice.amount) > parseFloat(selectedVariant.price.amount) && (
+                    <p className="text-xl text-muted-foreground line-through">
+                      {selectedVariant.compareAtPrice.currencyCode} {parseFloat(selectedVariant.compareAtPrice.amount).toFixed(2)}
+                    </p>
+                  )}
+                </div>
               </div>
 
               {/* Options */}
@@ -246,6 +260,28 @@ const ProductDetail = () => {
                 <ShoppingCart className="w-5 h-5 mr-2" />
                 {selectedVariant?.availableForSale ? t.productDetail.addToCart : t.productDetail.outOfStock}
               </Button>
+
+              {/* Trust Badges */}
+              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border">
+                <div className="flex flex-col items-center text-center gap-2">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Shield className="w-6 h-6 text-primary" />
+                  </div>
+                  <span className="text-sm font-medium text-foreground">Secure Payment</span>
+                </div>
+                <div className="flex flex-col items-center text-center gap-2">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Truck className="w-6 h-6 text-primary" />
+                  </div>
+                  <span className="text-sm font-medium text-foreground">Fast Shipping</span>
+                </div>
+                <div className="flex flex-col items-center text-center gap-2">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Award className="w-6 h-6 text-primary" />
+                  </div>
+                  <span className="text-sm font-medium text-foreground">24 Months Warranty</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -257,6 +293,20 @@ const ProductDetail = () => {
               <p className="text-muted-foreground leading-relaxed max-w-4xl">
                 {product.description}
               </p>
+            </div>
+          )}
+
+          {/* Related Products */}
+          {relatedProducts.length > 0 && (
+            <div className="mt-16 pt-12 border-t border-border">
+              <h2 className="font-heading text-2xl font-bold text-foreground mb-8">
+                Related Products
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {relatedProducts.map((relatedProduct) => (
+                  <ProductCard key={relatedProduct.node.id} product={relatedProduct} />
+                ))}
+              </div>
             </div>
           )}
         </div>
