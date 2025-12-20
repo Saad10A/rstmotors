@@ -74,8 +74,20 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
+
+  // In rare cases (e.g. hot-reload/module duplication), the context can be undefined.
+  // Instead of hard-crashing the whole app, fall back to English and log an error.
   if (!context) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
+    console.error("useLanguage called without LanguageProvider", {
+      href: typeof window !== "undefined" ? window.location.href : "unknown",
+    });
+
+    return {
+      language: "en" as Language,
+      setLanguage: () => {},
+      t: translations.en as unknown as TranslationType,
+    };
   }
+
   return context;
 };
