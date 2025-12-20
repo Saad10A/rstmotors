@@ -267,19 +267,19 @@ const ProductDetail = () => {
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                     <Shield className="w-6 h-6 text-primary" />
                   </div>
-                  <span className="text-sm font-medium text-foreground">Secure Payment</span>
+                  <span className="text-sm font-medium text-foreground">{t.productDetail.securePayment}</span>
                 </div>
                 <div className="flex flex-col items-center text-center gap-2">
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                     <Truck className="w-6 h-6 text-primary" />
                   </div>
-                  <span className="text-sm font-medium text-foreground">Fast Shipping</span>
+                  <span className="text-sm font-medium text-foreground">{t.productDetail.fastShipping}</span>
                 </div>
                 <div className="flex flex-col items-center text-center gap-2">
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                     <Award className="w-6 h-6 text-primary" />
                   </div>
-                  <span className="text-sm font-medium text-foreground">24 Months Warranty</span>
+                  <span className="text-sm font-medium text-foreground">{t.productDetail.warranty}</span>
                 </div>
               </div>
             </div>
@@ -300,7 +300,7 @@ const ProductDetail = () => {
           {relatedProducts.length > 0 && (
             <div className="mt-16 pt-12 border-t border-border">
               <h2 className="font-heading text-2xl font-bold text-foreground mb-8">
-                Related Products
+                {t.productDetail.relatedProducts}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {relatedProducts.map((relatedProduct) => (

@@ -265,6 +265,11 @@ export const translations = {
       outOfStock: "Out of Stock",
       addedToCart: "Added to cart",
       productDescription: "Product Description",
+      relatedProducts: "Related Products",
+      securePayment: "Secure Payment",
+      fastShipping: "Fast Shipping",
+      warranty: "24 Months Warranty",
+      sale: "Sale",
     },
     collections: {
       title: "COLLECTIONS",
@@ -565,6 +570,11 @@ export const translations = {
       outOfStock: "Esaurito",
       addedToCart: "Aggiunto al carrello",
       productDescription: "Descrizione Prodotto",
+      relatedProducts: "Prodotti Correlati",
+      securePayment: "Pagamento Sicuro",
+      fastShipping: "Spedizione Veloce",
+      warranty: "24 Mesi di Garanzia",
+      sale: "Offerta",
     },
     collections: {
       title: "COLLEZIONI",
