@@ -1,37 +1,41 @@
-const products = [
-  {
-    id: 1,
-    title: "RST POWER",
-    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80",
-  },
-  {
-    id: 2,
-    title: "RST SPORT WHEELS",
-    image: "https://images.unsplash.com/photo-1611566026373-c6c8da0ea861?w=800&q=80",
-  },
-  {
-    id: 3,
-    title: "RST INDIVIDUAL INTERIOR",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80",
-  },
-  {
-    id: 4,
-    title: "RST AERODYNAMICS",
-    image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80",
-  },
-];
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const ProductsSection = () => {
+  const { t } = useLanguage();
+
+  const products = [
+    {
+      id: 1,
+      title: t.homepage.productsPower,
+      image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80",
+    },
+    {
+      id: 2,
+      title: t.homepage.productsWheels,
+      image: "https://images.unsplash.com/photo-1611566026373-c6c8da0ea861?w=800&q=80",
+    },
+    {
+      id: 3,
+      title: t.homepage.productsInterior,
+      image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80",
+    },
+    {
+      id: 4,
+      title: t.homepage.productsAero,
+      image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80",
+    },
+  ];
+
   return (
     <section className="py-24 px-6 bg-background">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <h2 className="animate-on-scroll font-heading text-3xl md:text-4xl font-bold italic uppercase text-foreground mb-4">
-            RST Products
+            {t.homepage.productsTitle}
           </h2>
           <p className="animate-on-scroll text-muted-foreground text-sm uppercase tracking-widest">
-            Technology: Race Track, Licence: Road
+            {t.homepage.productsSubtitle}
           </p>
         </div>
 
