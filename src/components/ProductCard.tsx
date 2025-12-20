@@ -16,6 +16,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const firstImage = node.images.edges[0]?.node;
   const firstVariant = node.variants.edges[0]?.node;
   const price = node.priceRange.minVariantPrice;
+  const compareAtPrice = firstVariant?.compareAtPrice;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -81,9 +82,16 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             {node.description || "Premium RST Performance product"}
           </p>
           <div className="mt-3 flex items-center justify-between">
-            <span className="text-primary font-bold text-lg">
-              {price.currencyCode} {parseFloat(price.amount).toFixed(2)}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-primary font-bold text-lg">
+                {price.currencyCode} {parseFloat(price.amount).toFixed(2)}
+              </span>
+              {compareAtPrice && parseFloat(compareAtPrice.amount) > parseFloat(price.amount) && (
+                <span className="text-muted-foreground text-sm line-through">
+                  {compareAtPrice.currencyCode} {parseFloat(compareAtPrice.amount).toFixed(2)}
+                </span>
+              )}
+            </div>
             {firstVariant?.availableForSale === false && (
               <span className="text-xs text-destructive uppercase tracking-wider">Out of Stock</span>
             )}
