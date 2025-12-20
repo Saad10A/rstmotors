@@ -5,13 +5,15 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductGrid from "@/components/ProductGrid";
 import { useLanguage } from "@/i18n/LanguageContext";
+import urusHeroImage from "@/assets/urus-back.jpg";
+import urusFrontImage from "@/assets/urus-front.jpg";
+import m8Image from "@/assets/m8-rst.jpg";
+import rs7Image from "@/assets/rs7.png";
 
 const carModels = [
-  { id: 1, name: "AUDI RS7", subtitle: "2020-PRESENT", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80" },
-  { id: 2, name: "BMW M4", subtitle: "2021-PRESENT", image: "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800&q=80" },
-  { id: 3, name: "MERCEDES AMG GT", subtitle: "2019-PRESENT", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80" },
-  { id: 4, name: "PORSCHE 911", subtitle: "2022-PRESENT", image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f373e?w=800&q=80" },
-  { id: 5, name: "LAMBORGHINI URUS", subtitle: "2018-PRESENT", image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80" },
+  { id: 1, name: "RS7 EDITION", subtitle: "RST PERFORMANCE", image: rs7Image },
+  { id: 2, name: "URUS RST", subtitle: "RST PERFORMANCE", image: urusFrontImage },
+  { id: 3, name: "M8 RST", subtitle: "RST PERFORMANCE", image: m8Image },
 ];
 
 const Shop = () => {
@@ -27,7 +29,7 @@ const Shop = () => {
     { id: 5, brand: "LAMBORGHINI", subtitle: t.shop.shopWheels, image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" },
   ];
 
-  const nextModels = () => setModelIndex((prev) => Math.min(prev + 1, carModels.length - 4));
+  const nextModels = () => setModelIndex((prev) => Math.min(prev + 1, carModels.length - 3));
   const prevModels = () => setModelIndex((prev) => Math.max(prev - 1, 0));
   const nextWheels = () => setWheelIndex((prev) => Math.min(prev + 1, wheels.length - 4));
   const prevWheels = () => setWheelIndex((prev) => Math.max(prev - 1, 0));
@@ -41,7 +43,7 @@ const Shop = () => {
         {/* Full background image */}
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=1920&q=80"
+            src={urusHeroImage}
             alt="RST Performance Vehicle"
             className="w-full h-full object-cover"
           />
@@ -110,7 +112,7 @@ const Shop = () => {
               </button>
               <button
                 onClick={nextModels}
-                disabled={modelIndex >= carModels.length - 4}
+                disabled={modelIndex >= carModels.length - 3}
                 className="w-10 h-10 border border-border flex items-center justify-center hover:bg-card transition-colors disabled:opacity-30"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -163,7 +165,7 @@ const Shop = () => {
           </div>
           <div className="h-64 md:h-auto">
             <img
-              src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80"
+              src={m8Image}
               alt="RST Vehicle"
               className="w-full h-full object-cover"
             />
@@ -188,7 +190,7 @@ const Shop = () => {
           </div>
           <div className="h-64 md:h-auto order-1 md:order-2">
             <img
-              src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80"
+              src={urusFrontImage}
               alt="Previous Build"
               className="w-full h-full object-cover"
             />
