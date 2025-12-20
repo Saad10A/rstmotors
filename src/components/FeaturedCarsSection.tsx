@@ -1,19 +1,23 @@
-const featuredCars = [
-  {
-    id: 1,
-    title: "RST RS6-LE",
-    subtitle: "A Tribute to the V8",
-    image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=1200&q=80",
-  },
-  {
-    id: 2,
-    title: "RST RSQ8-LE",
-    subtitle: "A Masterpiece",
-    image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1200&q=80",
-  },
-];
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const FeaturedCarsSection = () => {
+  const { t } = useLanguage();
+
+  const featuredCars = [
+    {
+      id: 1,
+      title: t.homepage.featuredCar1Title,
+      subtitle: t.homepage.featuredCar1Subtitle,
+      image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=1200&q=80",
+    },
+    {
+      id: 2,
+      title: t.homepage.featuredCar2Title,
+      subtitle: t.homepage.featuredCar2Subtitle,
+      image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1200&q=80",
+    },
+  ];
+
   return (
     <section className="grid grid-cols-1 lg:grid-cols-2">
       {featuredCars.map((car, index) => (
