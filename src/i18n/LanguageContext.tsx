@@ -1,30 +1,49 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, ReactNode, useMemo } from "react";
 import { translations, Language } from "./translations";
+
+// Create a mutable type from the const translations
+type TranslationType = {
+  [K in keyof typeof translations["en"]]: {
+    [J in keyof typeof translations["en"][K]]: string;
+  };
+};
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (typeof translations)["en"];
+  t: TranslationType;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 const detectLanguageFromBrowser = (): Language => {
   const browserLang = navigator.language || (navigator as any).userLanguage || "en";
-  // Check if browser language starts with "it" for Italian
   if (browserLang.toLowerCase().startsWith("it")) {
     return "it";
   }
   return "en";
 };
 
+// Deep merge function to merge translations with fallback to English
+const deepMerge = (target: any, source: any): any => {
+  const output = { ...target };
+  for (const key in target) {
+    if (target[key] && typeof target[key] === "object" && !Array.isArray(target[key])) {
+      output[key] = deepMerge(target[key], source?.[key] || {});
+    } else {
+      // Use source value if it exists and is not empty, otherwise keep target (English)
+      output[key] = source?.[key] !== undefined && source?.[key] !== "" ? source[key] : target[key];
+    }
+  }
+  return output;
+};
+
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     const saved = localStorage.getItem("language");
-    if (saved) {
+    if (saved && (saved === "en" || saved === "it")) {
       return saved as Language;
     }
-    // Auto-detect from browser locale
     return detectLanguageFromBrowser();
   });
 
@@ -37,7 +56,14 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     document.documentElement.lang = language;
   }, [language]);
 
-  const t = translations[language] as (typeof translations)["en"];
+  // Create translations with fallback to English for any missing keys
+  const t = useMemo<TranslationType>(() => {
+    if (language === "en") {
+      return translations.en as unknown as TranslationType;
+    }
+    // Merge current language translations over English defaults
+    return deepMerge(translations.en, translations[language]) as TranslationType;
+  }, [language]);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
