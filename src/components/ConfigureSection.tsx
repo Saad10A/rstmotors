@@ -24,9 +24,9 @@ const ConfigureSection = () => {
           <p className="animate-slide-right text-muted-foreground mb-8 leading-relaxed">
             {t.homepage.configureDesc}
           </p>
-          <button className="animate-slide-right border border-foreground px-8 py-3 font-heading text-sm font-semibold tracking-wider text-foreground hover:bg-foreground hover:text-background transition-colors">
+          <a href="/models" className="animate-slide-right border border-foreground px-8 py-3 font-heading text-sm font-semibold tracking-wider text-foreground hover:bg-foreground hover:text-background transition-colors">
             {t.homepage.configureButton}
-          </button>
+          </a>
         </div>
       </div>
     </section>
