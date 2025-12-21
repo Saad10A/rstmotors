@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { X, Search } from "lucide-react";
-import { Link } from "react-router-dom";
+import { X, Search, Loader2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { fetchProducts, ShopifyProduct } from "@/lib/shopify";
 import rs7Image from "@/assets/rs7.png";
 import wheelsImage from "@/assets/wheels.png";
 import carplayImage from "@/assets/carplay.png";
@@ -16,9 +17,12 @@ interface MobileMenuProps {
 
 const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const { t } = useLanguage();
+  const navigate = useNavigate();
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [isAnimating, setIsAnimating] = useState(false);
+  const [searchResults, setSearchResults] = useState<ShopifyProduct[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
 
   const menuItems = [
     { title: t.menu.vehiclesForSale, image: rs7Image, link: "/shop" },
@@ -38,8 +42,38 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
       return () => clearTimeout(timer);
     } else {
       setIsAnimating(false);
+      setSearchQuery("");
+      setSearchResults([]);
     }
   }, [isOpen]);
+
+  // Search products with debounce
+  useEffect(() => {
+    if (searchQuery.length < 2) {
+      setSearchResults([]);
+      return;
+    }
+
+    const debounceTimer = setTimeout(async () => {
+      setIsSearching(true);
+      try {
+        const products = await fetchProducts(10, `title:${searchQuery}*`);
+        setSearchResults(products);
+      } catch (error) {
+        console.error('Search error:', error);
+        setSearchResults([]);
+      } finally {
+        setIsSearching(false);
+      }
+    }, 300);
+
+    return () => clearTimeout(debounceTimer);
+  }, [searchQuery]);
+
+  const handleProductClick = (handle: string) => {
+    navigate(`/product/${handle}`);
+    onClose();
+  };
 
   if (!isOpen) return null;
 
@@ -68,8 +102,54 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-muted/50 text-foreground placeholder-muted-foreground py-3 px-4 pr-10 text-sm border border-border/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
             />
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            {isSearching ? (
+              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground animate-spin" />
+            ) : (
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            )}
           </div>
+
+          {/* Search Results */}
+          {searchQuery.length >= 2 && (
+            <div className="mt-2 max-h-60 overflow-y-auto bg-card border border-border rounded-md">
+              {isSearching ? (
+                <div className="p-4 text-center text-muted-foreground text-sm">
+                  {t.menu.searching}
+                </div>
+              ) : searchResults.length === 0 ? (
+                <div className="p-4 text-center text-muted-foreground text-sm">
+                  {t.menu.noResults}
+                </div>
+              ) : (
+                <div className="divide-y divide-border">
+                  {searchResults.map((product) => (
+                    <button
+                      key={product.node.id}
+                      onClick={() => handleProductClick(product.node.handle)}
+                      className="w-full flex items-center gap-3 p-3 hover:bg-muted/50 transition-colors text-left"
+                    >
+                      {product.node.images?.edges?.[0]?.node && (
+                        <img
+                          src={product.node.images.edges[0].node.url}
+                          alt={product.node.title}
+                          className="w-12 h-12 object-cover rounded"
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-foreground truncate">
+                          {product.node.title}
+                        </p>
+                        <p className="text-xs text-primary">
+                          {product.node.priceRange?.minVariantPrice?.currencyCode}{" "}
+                          {parseFloat(product.node.priceRange?.minVariantPrice?.amount || "0").toFixed(2)}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Menu items */}

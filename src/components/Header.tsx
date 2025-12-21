@@ -4,7 +4,6 @@ import { Menu, X, Heart } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import MobileMenu from "./MobileMenu";
 import CartDrawer from "./CartDrawer";
-import SearchDialog from "./SearchDialog";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import logo from "@/assets/logo.png";
@@ -46,7 +45,6 @@ const Header = () => {
 
           {/* Right side - Icons */}
           <div className="flex items-center gap-2 md:gap-4 pr-3 md:pr-6">
-            <SearchDialog />
             <LanguageSwitcher />
             <Link 
               to="/wishlist" 
