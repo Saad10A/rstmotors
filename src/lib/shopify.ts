@@ -55,6 +55,18 @@ export interface ShopifyProduct {
       name: string;
       values: string[];
     }>;
+    compatibility?: {
+      value: string;
+    } | null;
+    installation?: {
+      value: string;
+    } | null;
+    materials?: {
+      value: string;
+    } | null;
+    dimensions?: {
+      value: string;
+    } | null;
   };
 }
 
@@ -164,6 +176,18 @@ export const STOREFRONT_PRODUCT_BY_HANDLE_QUERY = `
       options {
         name
         values
+      }
+      compatibility: metafield(namespace: "custom", key: "compatibility") {
+        value
+      }
+      installation: metafield(namespace: "custom", key: "installation") {
+        value
+      }
+      materials: metafield(namespace: "custom", key: "materials") {
+        value
+      }
+      dimensions: metafield(namespace: "custom", key: "dimensions") {
+        value
       }
     }
   }
