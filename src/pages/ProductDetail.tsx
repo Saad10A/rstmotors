@@ -371,50 +371,58 @@ const ProductDetail = () => {
               {t.productDetail.specifications}
             </h2>
             <Accordion type="single" collapsible className="w-full max-w-4xl">
-              <AccordionItem value="compatibility">
-                <AccordionTrigger className="text-foreground">
-                  <div className="flex items-center gap-3">
-                    <Car className="w-5 h-5 text-primary" />
-                    {t.productDetail.specCompatibility}
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Compatible with most European luxury vehicles including Mercedes-Benz, BMW, Audi, and Porsche models from 2015 onwards. Please contact us for specific model compatibility.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="installation">
-                <AccordionTrigger className="text-foreground">
-                  <div className="flex items-center gap-3">
-                    <Wrench className="w-5 h-5 text-primary" />
-                    {t.productDetail.specInstallation}
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Professional installation recommended. Installation time varies between 1-4 hours depending on the product. We offer installation services at our authorized service centers.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="materials">
-                <AccordionTrigger className="text-foreground">
-                  <div className="flex items-center gap-3">
-                    <Box className="w-5 h-5 text-primary" />
-                    {t.productDetail.specMaterials}
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Premium quality materials including aircraft-grade aluminum, carbon fiber composites, and genuine leather. All components are tested to meet OEM standards.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="dimensions">
-                <AccordionTrigger className="text-foreground">
-                  <div className="flex items-center gap-3">
-                    <Ruler className="w-5 h-5 text-primary" />
-                    {t.productDetail.specDimensions}
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Dimensions vary by product. Detailed specifications are included in the product packaging. Weight: Typically 0.5kg - 5kg depending on the product type.
-                </AccordionContent>
-              </AccordionItem>
+              {product.compatibility?.value && (
+                <AccordionItem value="compatibility">
+                  <AccordionTrigger className="text-foreground">
+                    <div className="flex items-center gap-3">
+                      <Car className="w-5 h-5 text-primary" />
+                      {t.productDetail.specCompatibility}
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {product.compatibility.value}
+                  </AccordionContent>
+                </AccordionItem>
+              )}
+              {product.installation?.value && (
+                <AccordionItem value="installation">
+                  <AccordionTrigger className="text-foreground">
+                    <div className="flex items-center gap-3">
+                      <Wrench className="w-5 h-5 text-primary" />
+                      {t.productDetail.specInstallation}
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {product.installation.value}
+                  </AccordionContent>
+                </AccordionItem>
+              )}
+              {product.materials?.value && (
+                <AccordionItem value="materials">
+                  <AccordionTrigger className="text-foreground">
+                    <div className="flex items-center gap-3">
+                      <Box className="w-5 h-5 text-primary" />
+                      {t.productDetail.specMaterials}
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {product.materials.value}
+                  </AccordionContent>
+                </AccordionItem>
+              )}
+              {product.dimensions?.value && (
+                <AccordionItem value="dimensions">
+                  <AccordionTrigger className="text-foreground">
+                    <div className="flex items-center gap-3">
+                      <Ruler className="w-5 h-5 text-primary" />
+                      {t.productDetail.specDimensions}
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {product.dimensions.value}
+                  </AccordionContent>
+                </AccordionItem>
+              )}
             </Accordion>
           </div>
 
