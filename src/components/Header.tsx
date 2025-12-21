@@ -1,14 +1,18 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Send } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Menu, X, Heart } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import MobileMenu from "./MobileMenu";
 import CartDrawer from "./CartDrawer";
 import SearchDialog from "./SearchDialog";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { useWishlistStore } from "@/stores/wishlistStore";
 import logo from "@/assets/logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const wishlistItems = useWishlistStore(state => state.items);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,9 +48,17 @@ const Header = () => {
           <div className="flex items-center gap-2 md:gap-4 pr-3 md:pr-6">
             <SearchDialog />
             <LanguageSwitcher />
-            <button className="hidden sm:block text-foreground hover:text-primary transition-colors">
-              <Send size={16} className="md:w-5 md:h-5" />
-            </button>
+            <Link 
+              to="/wishlist" 
+              className="relative text-foreground hover:text-primary transition-colors"
+            >
+              <Heart size={16} className="md:w-5 md:h-5" />
+              {wishlistItems.length > 0 && (
+                <Badge className="absolute -top-2 -right-2 h-4 w-4 md:h-5 md:w-5 rounded-full p-0 flex items-center justify-center text-[10px] md:text-xs bg-destructive text-destructive-foreground">
+                  {wishlistItems.length}
+                </Badge>
+              )}
+            </Link>
             <CartDrawer />
           </div>
         </div>
