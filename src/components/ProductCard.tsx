@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { ShoppingCart, Plus } from "lucide-react";
+import { ShoppingCart, Plus, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
+import { useWishlistStore } from "@/stores/wishlistStore";
 import { toast } from "sonner";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -13,6 +14,7 @@ interface ProductCardProps {
 
 export const ProductCard = ({ product }: ProductCardProps) => {
   const addItem = useCartStore(state => state.addItem);
+  const { addItem: addToWishlist, removeItem: removeFromWishlist, isInWishlist } = useWishlistStore();
   const { t } = useLanguage();
   const { node } = product;
   
@@ -21,6 +23,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const price = node.priceRange.minVariantPrice;
   const compareAtPrice = firstVariant?.compareAtPrice;
   const isOnSale = compareAtPrice && parseFloat(compareAtPrice.amount) > parseFloat(price.amount);
+  const isWishlisted = isInWishlist(node.id);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -40,10 +43,29 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       selectedOptions: firstVariant.selectedOptions || []
     });
 
-    toast.success("Added to cart", {
+    toast.success(t.productDetail.addedToCart, {
       description: node.title,
       position: "top-center"
     });
+  };
+
+  const handleWishlistToggle = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (isWishlisted) {
+      removeFromWishlist(node.id);
+      toast.success(t.productDetail.removedFromWishlist, {
+        description: node.title,
+        position: "top-center"
+      });
+    } else {
+      addToWishlist(product);
+      toast.success(t.productDetail.addedToWishlist, {
+        description: node.title,
+        position: "top-center"
+      });
+    }
   };
 
   return (
@@ -72,6 +94,18 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               {t.productDetail.sale}
             </Badge>
           )}
+
+          {/* Wishlist Button */}
+          <Button
+            onClick={handleWishlistToggle}
+            size="icon"
+            variant="ghost"
+            className={`absolute top-3 right-3 h-9 w-9 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background ${
+              isWishlisted ? "text-destructive" : "text-muted-foreground hover:text-destructive"
+            }`}
+          >
+            <Heart className={`w-5 h-5 ${isWishlisted ? "fill-current" : ""}`} />
+          </Button>
           
           {/* Quick Add Button */}
           <Button
@@ -80,7 +114,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-primary hover:bg-primary/90"
           >
             <Plus className="w-4 h-4 mr-1" />
-            Add to Cart
+            {t.common.addToCart}
           </Button>
         </div>
 
@@ -104,7 +138,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               )}
             </div>
             {firstVariant?.availableForSale === false && (
-              <span className="text-xs text-destructive uppercase tracking-wider">Out of Stock</span>
+              <span className="text-xs text-destructive uppercase tracking-wider">{t.productDetail.outOfStock}</span>
             )}
           </div>
         </div>
