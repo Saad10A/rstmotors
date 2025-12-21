@@ -52,8 +52,23 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem("language", lang);
   };
 
+  // Map app language to Shopify locale codes
+  const getShopifyLocale = (lang: Language): string => {
+    const localeMap: Record<Language, string> = {
+      en: 'en',
+      it: 'it'
+    };
+    return localeMap[lang] || 'en';
+  };
+
   useEffect(() => {
     document.documentElement.lang = language;
+    
+    // Update Shopify Chat widget locale if it exists
+    const shopifyLocale = getShopifyLocale(language);
+    if (typeof window !== 'undefined' && (window as any).ShopifyChat) {
+      (window as any).ShopifyChat.updateLocale(shopifyLocale);
+    }
   }, [language]);
 
   // Create translations with fallback to English for any missing keys
