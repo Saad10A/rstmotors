@@ -318,6 +318,17 @@ export const translations = {
       ctaSubtitle: "Our team can create a custom build tailored to your exact specifications. Contact us to discuss your dream vehicle.",
       ctaButton: "Contact Us",
     },
+    wishlist: {
+      title: "My Wishlist",
+      emptyMessage: "Your wishlist is empty",
+      item: "item",
+      items: "items",
+      clearAll: "Clear All",
+      emptyTitle: "Your wishlist is empty",
+      emptyDescription: "Save your favorite products by clicking the heart icon on any product.",
+      continueShopping: "Continue Shopping",
+      cleared: "Wishlist cleared",
+    },
   },
   it: {
     menu: {
@@ -637,6 +648,17 @@ export const translations = {
       ctaTitle: "Non Trovi Quello Che Cerchi?",
       ctaSubtitle: "Il nostro team può creare una build personalizzata su misura per le tue specifiche. Contattaci per discutere del tuo veicolo dei sogni.",
       ctaButton: "Contattaci",
+    },
+    wishlist: {
+      title: "I Miei Preferiti",
+      emptyMessage: "La tua lista preferiti è vuota",
+      item: "articolo",
+      items: "articoli",
+      clearAll: "Rimuovi Tutto",
+      emptyTitle: "La tua lista preferiti è vuota",
+      emptyDescription: "Salva i tuoi prodotti preferiti cliccando l'icona del cuore su qualsiasi prodotto.",
+      continueShopping: "Continua lo Shopping",
+      cleared: "Preferiti svuotati",
     },
   },
 } as const;
