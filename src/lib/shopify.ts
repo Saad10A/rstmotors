@@ -13,6 +13,7 @@ export interface ShopifyProduct {
     title: string;
     description: string;
     handle: string;
+    vendor: string;
     priceRange: {
       minVariantPrice: {
         amount: string;
@@ -32,6 +33,8 @@ export interface ShopifyProduct {
         node: {
           id: string;
           title: string;
+          sku: string | null;
+          barcode: string | null;
           price: {
             amount: string;
             currencyCode: string;
@@ -65,6 +68,7 @@ export const STOREFRONT_PRODUCTS_QUERY = `
           title
           description
           handle
+          vendor
           priceRange {
             minVariantPrice {
               amount
@@ -84,6 +88,8 @@ export const STOREFRONT_PRODUCTS_QUERY = `
               node {
                 id
                 title
+                sku
+                barcode
                 price {
                   amount
                   currencyCode
@@ -117,6 +123,7 @@ export const STOREFRONT_PRODUCT_BY_HANDLE_QUERY = `
       title
       description
       handle
+      vendor
       priceRange {
         minVariantPrice {
           amount
@@ -136,6 +143,8 @@ export const STOREFRONT_PRODUCT_BY_HANDLE_QUERY = `
           node {
             id
             title
+            sku
+            barcode
             price {
               amount
               currencyCode

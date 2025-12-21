@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart, Shield, Truck, Award } from "lucide-react";
+import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart, Shield, Truck, Award, Tag, Package, Barcode, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -260,6 +260,40 @@ const ProductDetail = () => {
                 <ShoppingCart className="w-5 h-5 mr-2" />
                 {selectedVariant?.availableForSale ? t.productDetail.addToCart : t.productDetail.outOfStock}
               </Button>
+
+              {/* Product Info Section */}
+              <div className="grid grid-cols-2 gap-4 py-4 border-t border-border">
+                <div className="flex items-center gap-3">
+                  <Tag className="w-5 h-5 text-primary" />
+                  <div>
+                    <span className="text-xs text-muted-foreground">{t.productDetail.brand}</span>
+                    <p className="text-sm font-medium text-foreground">{product.vendor || "RST Performance"}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Package className="w-5 h-5 text-primary" />
+                  <div>
+                    <span className="text-xs text-muted-foreground">{t.productDetail.sku}</span>
+                    <p className="text-sm font-medium text-foreground">{selectedVariant?.sku || "N/A"}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Barcode className="w-5 h-5 text-primary" />
+                  <div>
+                    <span className="text-xs text-muted-foreground">{t.productDetail.ean}</span>
+                    <p className="text-sm font-medium text-foreground">{selectedVariant?.barcode || "N/A"}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <CheckCircle className={`w-5 h-5 ${selectedVariant?.availableForSale ? "text-green-500" : "text-destructive"}`} />
+                  <div>
+                    <span className="text-xs text-muted-foreground">{t.productDetail.availability}</span>
+                    <p className={`text-sm font-medium ${selectedVariant?.availableForSale ? "text-green-500" : "text-destructive"}`}>
+                      {selectedVariant?.availableForSale ? t.productDetail.inStock : t.productDetail.notAvailable}
+                    </p>
+                  </div>
+                </div>
+              </div>
 
               {/* Trust Badges */}
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border">
