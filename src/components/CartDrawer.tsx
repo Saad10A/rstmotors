@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/sheet";
 import { ShoppingCart, Minus, Plus, Trash2, ExternalLink, Loader2 } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { toast } from "sonner";
 
 export const CartDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
   const { 
     items, 
     isLoading, 
@@ -37,7 +39,7 @@ export const CartDrawer = () => {
       }
     } catch (error) {
       console.error('Checkout failed:', error);
-      toast.error("Failed to create checkout. Please try again.");
+      toast.error(t.cart.checkoutFailed);
     }
   };
 
@@ -56,9 +58,9 @@ export const CartDrawer = () => {
       
       <SheetContent className="w-full sm:max-w-lg flex flex-col h-full bg-background border-l border-border">
         <SheetHeader className="flex-shrink-0">
-          <SheetTitle className="text-foreground font-heading text-2xl">Shopping Cart</SheetTitle>
+          <SheetTitle className="text-foreground font-heading text-2xl">{t.cart.title}</SheetTitle>
           <SheetDescription className="text-muted-foreground">
-            {totalItems === 0 ? "Your cart is empty" : `${totalItems} item${totalItems !== 1 ? 's' : ''} in your cart`}
+            {totalItems === 0 ? t.cart.empty : `${totalItems} ${totalItems !== 1 ? t.cart.itemsInCart : t.cart.itemInCart}`}
           </SheetDescription>
         </SheetHeader>
         
@@ -67,7 +69,7 @@ export const CartDrawer = () => {
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center">
                 <ShoppingCart className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                <p className="text-muted-foreground">Your cart is empty</p>
+                <p className="text-muted-foreground">{t.cart.empty}</p>
               </div>
             </div>
           ) : (
@@ -135,7 +137,7 @@ export const CartDrawer = () => {
               {/* Fixed checkout section */}
               <div className="flex-shrink-0 space-y-4 pt-4 border-t border-border bg-background">
                 <div className="flex justify-between items-center">
-                  <span className="text-lg font-semibold text-foreground">Total</span>
+                  <span className="text-lg font-semibold text-foreground">{t.cart.total}</span>
                   <span className="text-xl font-bold text-primary">
                     {items[0]?.price.currencyCode || 'EUR'} {totalPrice.toFixed(2)}
                   </span>
@@ -150,12 +152,12 @@ export const CartDrawer = () => {
                   {isLoading ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Creating Checkout...
+                      {t.cart.creatingCheckout}
                     </>
                   ) : (
                     <>
                       <ExternalLink className="w-4 h-4 mr-2" />
-                      Checkout
+                      {t.cart.checkout}
                     </>
                   )}
                 </Button>
