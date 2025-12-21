@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart, Shield, Truck, Award, Tag, Package, Barcode, CheckCircle } from "lucide-react";
+import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart, Shield, Truck, Award, Tag, Package, Barcode, CheckCircle, Heart, Wrench, Car, Box, Ruler } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { fetchProductByHandle, fetchProducts, ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
+import { useWishlistStore } from "@/stores/wishlistStore";
 import { toast } from "sonner";
 import { useLanguage } from "@/i18n/LanguageContext";
 import ProductCard from "@/components/ProductCard";
@@ -22,6 +29,7 @@ const ProductDetail = () => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   
   const addItem = useCartStore(state => state.addItem);
+  const { addItem: addToWishlist, removeItem: removeFromWishlist, isInWishlist } = useWishlistStore();
 
   useEffect(() => {
     const loadProduct = async () => {
@@ -251,15 +259,42 @@ const ProductDetail = () => {
                 </div>
               </div>
 
-              <Button
-                onClick={handleAddToCart}
-                size="lg"
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-                disabled={!selectedVariant?.availableForSale}
-              >
-                <ShoppingCart className="w-5 h-5 mr-2" />
-                {selectedVariant?.availableForSale ? t.productDetail.addToCart : t.productDetail.outOfStock}
-              </Button>
+              <div className="flex gap-3">
+                <Button
+                  onClick={handleAddToCart}
+                  size="lg"
+                  className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
+                  disabled={!selectedVariant?.availableForSale}
+                >
+                  <ShoppingCart className="w-5 h-5 mr-2" />
+                  {selectedVariant?.availableForSale ? t.productDetail.addToCart : t.productDetail.outOfStock}
+                </Button>
+                <Button
+                  onClick={() => {
+                    if (!product) return;
+                    const productWrapper: ShopifyProduct = { node: product };
+                    const wishlisted = isInWishlist(product.id);
+                    if (wishlisted) {
+                      removeFromWishlist(product.id);
+                      toast.success(t.productDetail.removedFromWishlist, {
+                        description: product.title,
+                        position: "top-center"
+                      });
+                    } else {
+                      addToWishlist(productWrapper);
+                      toast.success(t.productDetail.addedToWishlist, {
+                        description: product.title,
+                        position: "top-center"
+                      });
+                    }
+                  }}
+                  size="lg"
+                  variant="outline"
+                  className={`px-4 ${product && isInWishlist(product.id) ? "text-destructive border-destructive" : ""}`}
+                >
+                  <Heart className={`w-5 h-5 ${product && isInWishlist(product.id) ? "fill-current" : ""}`} />
+                </Button>
+              </div>
 
               {/* Product Info Section */}
               <div className="grid grid-cols-2 gap-4 py-4 border-t border-border">
@@ -329,6 +364,59 @@ const ProductDetail = () => {
               </p>
             </div>
           )}
+
+          {/* Specifications Accordion */}
+          <div className="mt-12 pt-8 border-t border-border">
+            <h2 className="font-heading text-2xl font-bold text-foreground mb-6">
+              {t.productDetail.specifications}
+            </h2>
+            <Accordion type="single" collapsible className="w-full max-w-4xl">
+              <AccordionItem value="compatibility">
+                <AccordionTrigger className="text-foreground">
+                  <div className="flex items-center gap-3">
+                    <Car className="w-5 h-5 text-primary" />
+                    {t.productDetail.specCompatibility}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Compatible with most European luxury vehicles including Mercedes-Benz, BMW, Audi, and Porsche models from 2015 onwards. Please contact us for specific model compatibility.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="installation">
+                <AccordionTrigger className="text-foreground">
+                  <div className="flex items-center gap-3">
+                    <Wrench className="w-5 h-5 text-primary" />
+                    {t.productDetail.specInstallation}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Professional installation recommended. Installation time varies between 1-4 hours depending on the product. We offer installation services at our authorized service centers.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="materials">
+                <AccordionTrigger className="text-foreground">
+                  <div className="flex items-center gap-3">
+                    <Box className="w-5 h-5 text-primary" />
+                    {t.productDetail.specMaterials}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Premium quality materials including aircraft-grade aluminum, carbon fiber composites, and genuine leather. All components are tested to meet OEM standards.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="dimensions">
+                <AccordionTrigger className="text-foreground">
+                  <div className="flex items-center gap-3">
+                    <Ruler className="w-5 h-5 text-primary" />
+                    {t.productDetail.specDimensions}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Dimensions vary by product. Detailed specifications are included in the product packaging. Weight: Typically 0.5kg - 5kg depending on the product type.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
 
           {/* Related Products */}
           {relatedProducts.length > 0 && (
