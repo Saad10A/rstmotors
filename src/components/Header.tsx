@@ -1,17 +1,19 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, Heart } from "lucide-react";
+import { Menu, X, Heart, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import MobileMenu from "./MobileMenu";
 import CartDrawer from "./CartDrawer";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useWishlistStore } from "@/stores/wishlistStore";
+import { useAuth } from "@/hooks/useAuth";
 import logo from "@/assets/logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const wishlistItems = useWishlistStore(state => state.items);
+  const { user } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,6 +48,12 @@ const Header = () => {
           {/* Right side - Icons */}
           <div className="flex items-center gap-2 md:gap-4 pr-3 md:pr-6">
             <LanguageSwitcher />
+            <Link 
+              to={user ? "/account" : "/auth"} 
+              className="relative text-foreground hover:text-primary transition-colors"
+            >
+              <User size={16} className="md:w-5 md:h-5" />
+            </Link>
             <Link 
               to="/wishlist" 
               className="relative text-foreground hover:text-primary transition-colors"
