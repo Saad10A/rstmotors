@@ -1,1 +1,4 @@
 project_id = "nhpqirkpxvsgzufakvds"
+
+[functions.get-shopify-orders]
+verify_jwt = false
