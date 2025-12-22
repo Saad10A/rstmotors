@@ -19,6 +19,8 @@ import Contact from "./pages/Contact";
 import Wishlist from "./pages/Wishlist";
 import Auth from "./pages/Auth";
 import Account from "./pages/Account";
+import AccountProfile from "./pages/AccountProfile";
+import AccountOrders from "./pages/AccountOrders";
 import NotFound from "./pages/NotFound";
 import ShopifyChat from "./components/ShopifyChat";
 
@@ -48,6 +50,8 @@ const App = () => (
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/account/profile" element={<AccountProfile />} />
+            <Route path="/account/orders" element={<AccountOrders />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
