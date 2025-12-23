@@ -14,7 +14,105 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cars: {
+        Row: {
+          acceleration: string | null
+          body_colour: string | null
+          body_type: string | null
+          created_at: string
+          description: string | null
+          doors: number | null
+          emission_class: string | null
+          engine: string | null
+          fuel_type: string | null
+          gearbox: string | null
+          id: string
+          images: string[] | null
+          is_featured: boolean | null
+          is_sold: boolean | null
+          keys: number | null
+          mileage: number | null
+          mot_valid_until: string | null
+          owners: number | null
+          power: string | null
+          price: number
+          registration_plate: string | null
+          registration_year: number | null
+          seats: number | null
+          seller_location: string | null
+          seller_name: string | null
+          seller_phone: string | null
+          service_history: string | null
+          subtitle: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          acceleration?: string | null
+          body_colour?: string | null
+          body_type?: string | null
+          created_at?: string
+          description?: string | null
+          doors?: number | null
+          emission_class?: string | null
+          engine?: string | null
+          fuel_type?: string | null
+          gearbox?: string | null
+          id?: string
+          images?: string[] | null
+          is_featured?: boolean | null
+          is_sold?: boolean | null
+          keys?: number | null
+          mileage?: number | null
+          mot_valid_until?: string | null
+          owners?: number | null
+          power?: string | null
+          price: number
+          registration_plate?: string | null
+          registration_year?: number | null
+          seats?: number | null
+          seller_location?: string | null
+          seller_name?: string | null
+          seller_phone?: string | null
+          service_history?: string | null
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          acceleration?: string | null
+          body_colour?: string | null
+          body_type?: string | null
+          created_at?: string
+          description?: string | null
+          doors?: number | null
+          emission_class?: string | null
+          engine?: string | null
+          fuel_type?: string | null
+          gearbox?: string | null
+          id?: string
+          images?: string[] | null
+          is_featured?: boolean | null
+          is_sold?: boolean | null
+          keys?: number | null
+          mileage?: number | null
+          mot_valid_until?: string | null
+          owners?: number | null
+          power?: string | null
+          price?: number
+          registration_plate?: string | null
+          registration_year?: number | null
+          seats?: number | null
+          seller_location?: string | null
+          seller_name?: string | null
+          seller_phone?: string | null
+          service_history?: string | null
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
