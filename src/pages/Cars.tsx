@@ -137,7 +137,7 @@ const Cars = () => {
       </section>
 
       {/* Search & Filters Bar */}
-      <div className="sticky top-16 z-30 bg-card border-b border-border py-4">
+      <div className="sticky top-[72px] z-30 bg-card border-b border-border py-4">
         <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
           <div className="flex flex-col md:flex-row gap-4">
             {/* Search */}
