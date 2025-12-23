@@ -23,6 +23,8 @@ import AccountProfile from "./pages/AccountProfile";
 import AccountOrders from "./pages/AccountOrders";
 import Cars from "./pages/Cars";
 import CarDetail from "./pages/CarDetail";
+import Admin from "./pages/Admin";
+import AdminCarForm from "./pages/AdminCarForm";
 import NotFound from "./pages/NotFound";
 import ShopifyChat from "./components/ShopifyChat";
 
@@ -56,6 +58,9 @@ const App = () => (
             <Route path="/account/orders" element={<AccountOrders />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/cars/:id" element={<CarDetail />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/cars/new" element={<AdminCarForm />} />
+            <Route path="/admin/cars/:id/edit" element={<AdminCarForm />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
