@@ -1,88 +1,120 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Share2, Heart, Phone, MapPin, Grid, ChevronRight, ChevronLeft, User, Key, FileText, Check, Car, Fuel, Calendar, Settings, DoorOpen, Users, Palette, Gauge, Shield, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-// Sample car data - in a real app this would come from an API
-const sampleCar = {
-  id: "1",
-  title: "BMW M8 Competition",
-  subtitle: "4.4 V8 Twin-Turbo 2dr",
-  price: 89999,
-  images: [
-    "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800&q=80",
-    "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80",
-    "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80",
-    "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=800&q=80",
-    "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80",
-    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80",
-  ],
-  seller: {
-    name: "RST Performance",
-    location: "Manchester",
-    distance: "12 miles away",
-    phone: "+44 161 555 0123",
-  },
-  specs: {
-    mileage: "15,420 miles",
-    registration: "2022 (72 reg)",
-    fuelType: "Petrol",
-    bodyType: "Coupe",
-    engine: "4.4L V8",
-    gearbox: "Automatic",
-    doors: 2,
-    seats: 4,
-    emissionClass: "Euro 6",
-    bodyColour: "Black Sapphire",
-    power: "625 bhp",
-    acceleration: "3.2s 0-62mph",
-  },
-  description: `Here we have an absolutely stunning BMW M8 Competition in pristine condition. This incredible machine produces 625bhp from its 4.4L Twin-Turbo V8 engine, delivering breathtaking performance with a 0-62mph time of just 3.2 seconds.
+interface CarData {
+  id: string;
+  title: string;
+  subtitle: string | null;
+  price: number;
+  mileage: number | null;
+  registration_year: number | null;
+  registration_plate: string | null;
+  fuel_type: string | null;
+  body_type: string | null;
+  engine: string | null;
+  gearbox: string | null;
+  doors: number | null;
+  seats: number | null;
+  emission_class: string | null;
+  body_colour: string | null;
+  power: string | null;
+  acceleration: string | null;
+  description: string | null;
+  images: string[];
+  seller_name: string | null;
+  seller_location: string | null;
+  seller_phone: string | null;
+  owners: number | null;
+  keys: number | null;
+  service_history: string | null;
+  mot_valid_until: string | null;
+}
 
-The car comes with a full BMW service history, has covered only 15,420 miles, and is finished in the gorgeous Black Sapphire metallic paint with a Merino Leather interior.
-
-Features include: M Carbon Exterior Package, Laser Headlights, M Carbon Ceramic Brakes, Head-Up Display, Harman Kardon Surround Sound, 360° Camera System, Comfort Access, and much more.
-
-12 months warranty available. Part exchange welcome. Finance options available.`,
-  history: {
-    owners: 2,
-    keys: 2,
-    serviceHistory: "Full BMW Service History",
-    motValid: "12/2025",
-    checks: [
-      { label: "Not recorded as stolen", passed: true },
-      { label: "Not recorded as scrapped", passed: true },
-      { label: "Not imported from another country", passed: true },
-      { label: "Not exported out of the UK", passed: true },
-      { label: "Never been written off", passed: true },
-    ],
-  },
-  runningCosts: {
-    co2Emissions: "224 g/km",
-    insuranceGroup: "50",
-    taxPerYear: "£580",
-  },
-};
+const historyChecks = [
+  { label: "Not recorded as stolen", passed: true },
+  { label: "Not recorded as scrapped", passed: true },
+  { label: "Not imported from another country", passed: true },
+  { label: "Not exported out of the UK", passed: true },
+  { label: "Never been written off", passed: true },
+];
 
 const CarDetail = () => {
   const { id } = useParams();
-  const { t } = useLanguage();
+  const [car, setCar] = useState<CarData | null>(null);
+  const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
 
-  const car = sampleCar; // In real app, fetch by id
+  useEffect(() => {
+    if (id) fetchCar();
+  }, [id]);
+
+  const fetchCar = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("cars")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+
+      if (error) throw error;
+      setCar(data);
+    } catch (error) {
+      console.error("Error fetching car:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const nextImage = () => {
+    if (!car) return;
     setSelectedImage((prev) => (prev + 1) % car.images.length);
   };
 
   const prevImage = () => {
+    if (!car) return;
     setSelectedImage((prev) => (prev - 1 + car.images.length) % car.images.length);
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="pt-24 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto">
+          <div className="animate-pulse space-y-6">
+            <div className="h-8 bg-muted w-32" />
+            <div className="h-[400px] bg-muted" />
+            <div className="h-32 bg-muted" />
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!car) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="pt-24 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto text-center py-20">
+          <h1 className="font-heading text-3xl font-bold text-foreground mb-4">Vehicle Not Found</h1>
+          <p className="text-muted-foreground mb-6">The vehicle you're looking for doesn't exist or has been removed.</p>
+          <Button asChild>
+            <Link to="/cars">Browse All Vehicles</Link>
+          </Button>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  const images = car.images?.length > 0 ? car.images : ["https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80"];
 
   return (
     <div className="min-h-screen bg-background">
@@ -91,7 +123,7 @@ const CarDetail = () => {
       {/* Back Navigation */}
       <div className="pt-20 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto">
         <div className="flex items-center justify-between py-4">
-          <Link to="/shop" className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium">
+          <Link to="/cars" className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium">
             <ArrowLeft className="w-4 h-4" />
             <span>Back to results</span>
           </Link>
@@ -124,7 +156,7 @@ const CarDetail = () => {
                 onClick={() => setIsGalleryOpen(true)}
               >
                 <img
-                  src={car.images[selectedImage]}
+                  src={images[selectedImage]}
                   alt={car.title}
                   className="w-full h-[300px] md:h-[400px] object-cover"
                 />
@@ -138,7 +170,7 @@ const CarDetail = () => {
               </div>
               
               {/* Thumbnail Grid */}
-              {car.images.slice(1, 5).map((img, idx) => (
+              {images.slice(1, 5).map((img, idx) => (
                 <div 
                   key={idx}
                   className={`relative cursor-pointer ${idx >= 2 ? 'hidden md:block' : ''}`}
@@ -149,11 +181,11 @@ const CarDetail = () => {
                     alt={`${car.title} view ${idx + 2}`}
                     className={`w-full h-[96px] md:h-[196px] object-cover transition-opacity ${selectedImage === idx + 1 ? 'ring-2 ring-primary' : 'hover:opacity-80'}`}
                   />
-                  {idx === 3 && car.images.length > 5 && (
+                  {idx === 3 && images.length > 5 && (
                     <div className="absolute inset-0 bg-background/60 flex items-center justify-center">
                       <div className="flex items-center gap-1 text-foreground">
                         <Grid className="w-4 h-4" />
-                        <span className="font-bold">{car.images.length}</span>
+                        <span className="font-bold">{images.length}</span>
                       </div>
                     </div>
                   )}
@@ -165,8 +197,8 @@ const CarDetail = () => {
             <div className="bg-card border border-border p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-muted-foreground text-sm">From {car.seller.name}</p>
-                  <p className="text-muted-foreground text-sm">{car.seller.location} • {car.seller.distance}</p>
+                  <p className="text-muted-foreground text-sm">From {car.seller_name || "RST Performance"}</p>
+                  <p className="text-muted-foreground text-sm">{car.seller_location || "Manchester"}</p>
                 </div>
                 <Button variant="ghost" className="gap-2 text-muted-foreground hover:text-foreground">
                   <Grid className="w-4 h-4" />
@@ -179,7 +211,7 @@ const CarDetail = () => {
             {/* Title & Price */}
             <div className="bg-card border border-border p-6">
               <h1 className="font-heading text-2xl md:text-3xl font-bold text-foreground">{car.title}</h1>
-              <p className="text-muted-foreground">{car.subtitle}</p>
+              {car.subtitle && <p className="text-muted-foreground">{car.subtitle}</p>}
               <p className="text-3xl font-bold text-primary mt-4">£{car.price.toLocaleString()}</p>
             </div>
 
@@ -188,15 +220,17 @@ const CarDetail = () => {
               <h2 className="font-heading text-xl font-bold text-foreground">Overview</h2>
               
               {/* Highlight */}
-              <div className="flex items-center justify-between p-4 bg-secondary/50 border border-border">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-primary/20 flex items-center justify-center">
-                    <Gauge className="w-4 h-4 text-primary" />
+              {car.power && (
+                <div className="flex items-center justify-between p-4 bg-secondary/50 border border-border">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-primary/20 flex items-center justify-center">
+                      <Gauge className="w-4 h-4 text-primary" />
+                    </div>
+                    <span className="font-medium text-foreground">High Performance: {car.power}</span>
                   </div>
-                  <span className="font-medium text-foreground">High Performance Vehicle</span>
+                  <ChevronRight className="w-5 h-5 text-muted-foreground" />
                 </div>
-                <ChevronRight className="w-5 h-5 text-muted-foreground" />
-              </div>
+              )}
               
               {/* Specs Grid */}
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
@@ -204,63 +238,63 @@ const CarDetail = () => {
                   <Gauge className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Mileage</p>
-                    <p className="font-medium text-foreground">{car.specs.mileage}</p>
+                    <p className="font-medium text-foreground">{car.mileage?.toLocaleString() || "N/A"} miles</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Calendar className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Registration</p>
-                    <p className="font-medium text-foreground">{car.specs.registration}</p>
+                    <p className="font-medium text-foreground">{car.registration_year} ({car.registration_plate})</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Fuel className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Fuel type</p>
-                    <p className="font-medium text-foreground">{car.specs.fuelType}</p>
+                    <p className="font-medium text-foreground">{car.fuel_type || "N/A"}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Car className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Body type</p>
-                    <p className="font-medium text-foreground">{car.specs.bodyType}</p>
+                    <p className="font-medium text-foreground">{car.body_type || "N/A"}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Settings className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Engine</p>
-                    <p className="font-medium text-foreground">{car.specs.engine}</p>
+                    <p className="font-medium text-foreground">{car.engine || "N/A"}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Settings className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Gearbox</p>
-                    <p className="font-medium text-foreground">{car.specs.gearbox}</p>
+                    <p className="font-medium text-foreground">{car.gearbox || "N/A"}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <DoorOpen className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Doors</p>
-                    <p className="font-medium text-foreground">{car.specs.doors}</p>
+                    <p className="font-medium text-foreground">{car.doors || "N/A"}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Users className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Seats</p>
-                    <p className="font-medium text-foreground">{car.specs.seats}</p>
+                    <p className="font-medium text-foreground">{car.seats || "N/A"}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Palette className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Body colour</p>
-                    <p className="font-medium text-foreground">{car.specs.bodyColour}</p>
+                    <p className="font-medium text-foreground">{car.body_colour || "N/A"}</p>
                   </div>
                 </div>
               </div>
@@ -273,17 +307,19 @@ const CarDetail = () => {
             </div>
 
             {/* Description Section */}
-            <div className="bg-card border border-border p-6 space-y-4">
-              <h2 className="font-heading text-xl font-bold text-foreground">Description</h2>
-              <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
-                {car.description}
-              </p>
-              <button className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors w-full pt-4 border-t border-border">
-                <FileText className="w-4 h-4" />
-                <span>Read full description</span>
-                <ChevronRight className="w-4 h-4 ml-auto" />
-              </button>
-            </div>
+            {car.description && (
+              <div className="bg-card border border-border p-6 space-y-4">
+                <h2 className="font-heading text-xl font-bold text-foreground">Description</h2>
+                <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
+                  {car.description}
+                </p>
+                <button className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors w-full pt-4 border-t border-border">
+                  <FileText className="w-4 h-4" />
+                  <span>Read full description</span>
+                  <ChevronRight className="w-4 h-4 ml-auto" />
+                </button>
+              </div>
+            )}
 
             {/* Running Costs Section */}
             <div className="bg-card border border-border p-6 space-y-4">
@@ -301,16 +337,16 @@ const CarDetail = () => {
 
               <div className="grid grid-cols-3 gap-6 pt-4">
                 <div>
-                  <p className="text-sm text-muted-foreground">CO₂ emissions</p>
-                  <p className="font-medium text-foreground">{car.runningCosts.co2Emissions}</p>
+                  <p className="text-sm text-muted-foreground">Emission class</p>
+                  <p className="font-medium text-foreground">{car.emission_class || "N/A"}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Insurance group</p>
-                  <p className="font-medium text-foreground">{car.runningCosts.insuranceGroup}</p>
+                  <p className="font-medium text-foreground">50</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Tax per year</p>
-                  <p className="font-medium text-foreground">{car.runningCosts.taxPerYear}</p>
+                  <p className="font-medium text-foreground">£580</p>
                 </div>
               </div>
             </div>
@@ -325,14 +361,14 @@ const CarDetail = () => {
                   <User className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Owners</p>
-                    <p className="font-medium text-foreground">{car.history.owners}</p>
+                    <p className="font-medium text-foreground">{car.owners || 1}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Key className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Keys</p>
-                    <p className="font-medium text-foreground">{car.history.keys}</p>
+                    <p className="font-medium text-foreground">{car.keys || 2}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -348,17 +384,19 @@ const CarDetail = () => {
               <div className="space-y-2 pt-4 border-t border-border">
                 <div>
                   <p className="text-sm text-muted-foreground">Basic history check</p>
-                  <p className="text-primary font-medium">{car.history.checks.length} checks passed</p>
+                  <p className="text-primary font-medium">5 checks passed</p>
                 </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">MOT Information</p>
-                  <p className="text-primary font-medium">Current MOT valid until {car.history.motValid}</p>
-                </div>
+                {car.mot_valid_until && (
+                  <div>
+                    <p className="text-sm text-muted-foreground">MOT Information</p>
+                    <p className="text-primary font-medium">Current MOT valid until {car.mot_valid_until}</p>
+                  </div>
+                )}
               </div>
 
               {/* History Checks */}
               <div className="space-y-3 pt-4 border-t border-border">
-                {car.history.checks.map((check, idx) => (
+                {historyChecks.map((check, idx) => (
                   <div key={idx} className="flex items-center justify-between py-3 border-b border-border last:border-0">
                     <div className="flex items-center gap-3">
                       <Check className="w-5 h-5 text-green-500" />
@@ -380,8 +418,8 @@ const CarDetail = () => {
             <div className="bg-card border border-border p-6 space-y-4">
               <h2 className="font-heading text-xl font-bold text-foreground">Meet the seller</h2>
               <div>
-                <p className="font-bold text-foreground text-lg">{car.seller.name}</p>
-                <p className="text-muted-foreground">{car.seller.location} • {car.seller.distance}</p>
+                <p className="font-bold text-foreground text-lg">{car.seller_name || "RST Performance"}</p>
+                <p className="text-muted-foreground">{car.seller_location || "Manchester"}</p>
               </div>
             </div>
           </div>
@@ -392,11 +430,11 @@ const CarDetail = () => {
               <h3 className="font-heading text-xl font-bold text-foreground">Contact seller</h3>
               <p className="text-muted-foreground flex items-center gap-2">
                 <MapPin className="w-4 h-4" />
-                {car.seller.location} - {car.seller.distance}
+                {car.seller_location || "Manchester"}
               </p>
               <Button className="w-full gap-2" size="lg">
                 <Phone className="w-4 h-4" />
-                <span>{car.seller.phone}</span>
+                <span>{car.seller_phone || "+44 161 555 0123"}</span>
               </Button>
               <Button variant="outline" className="w-full" size="lg">
                 Request a callback
@@ -427,7 +465,7 @@ const CarDetail = () => {
           </button>
           
           <img
-            src={car.images[selectedImage]}
+            src={images[selectedImage]}
             alt={car.title}
             className="max-w-full max-h-[80vh] object-contain"
           />
@@ -440,7 +478,7 @@ const CarDetail = () => {
           </button>
           
           <div className="absolute bottom-8 flex gap-2">
-            {car.images.map((_, idx) => (
+            {images.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setSelectedImage(idx)}
