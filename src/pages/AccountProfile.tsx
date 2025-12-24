@@ -81,7 +81,7 @@ const AccountProfile = () => {
             <span>{t.profile.backToAccount}</span>
           </Link>
           <Link to="/">
-            <img src={logo} alt="RST" className="h-10" />
+            <img src={logo} alt="RST" className="h-8" />
           </Link>
           <div className="w-24" />
         </div>

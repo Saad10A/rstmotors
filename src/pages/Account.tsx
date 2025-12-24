@@ -111,7 +111,7 @@ const Account = () => {
             <span>{t.account.backToStore}</span>
           </Link>
           <Link to="/">
-            <img src={logo} alt="RST" className="h-10" />
+            <img src={logo} alt="RST" className="h-8" />
           </Link>
           <div className="w-24" /> {/* Spacer for centering */}
         </div>
