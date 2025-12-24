@@ -10,12 +10,13 @@ import {
 } from "@/components/ui/accordion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { fetchProductByHandle, fetchProducts, ShopifyProduct } from "@/lib/shopify";
+import { fetchProductByHandle, fetchProducts, ShopifyProduct, storefrontApiRequest, CART_CREATE_MUTATION } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { useWishlistStore } from "@/stores/wishlistStore";
 import { toast } from "sonner";
 import { useLanguage } from "@/i18n/LanguageContext";
 import ProductCard from "@/components/ProductCard";
+import klarnaLogo from "@/assets/klarna-logo.png";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -101,6 +102,51 @@ const ProductDetail = () => {
       description: `${product.title}${selectedVariant.title !== "Default Title" ? ` - ${selectedVariant.title}` : ""}`,
       position: "top-center"
     });
+  };
+
+  const handleExpressCheckout = async () => {
+    if (!product || !selectedVariant) return;
+
+    try {
+      const lines = [{
+        quantity,
+        merchandiseId: selectedVariant.id,
+      }];
+
+      const cartData = await storefrontApiRequest<{
+        data: {
+          cartCreate: {
+            cart: {
+              id: string;
+              checkoutUrl: string;
+            } | null;
+            userErrors: Array<{ field: string; message: string }>;
+          };
+        };
+      }>(CART_CREATE_MUTATION, {
+        input: { lines },
+      });
+
+      if (cartData.data.cartCreate.userErrors.length > 0) {
+        throw new Error(`Checkout failed: ${cartData.data.cartCreate.userErrors.map(e => e.message).join(', ')}`);
+      }
+
+      const cart = cartData.data.cartCreate.cart;
+      
+      if (!cart?.checkoutUrl) {
+        throw new Error('No checkout URL returned');
+      }
+
+      const url = new URL(cart.checkoutUrl);
+      url.searchParams.set('channel', 'online_store');
+      window.open(url.toString(), '_blank');
+    } catch (error) {
+      console.error('Express checkout failed:', error);
+      toast.error('Checkout failed', {
+        description: 'Please try again or use the regular checkout.',
+        position: 'top-center'
+      });
+    }
   };
 
   if (isLoading) {
@@ -213,23 +259,14 @@ const ProductDetail = () => {
               </div>
 
               {/* Klarna Messaging */}
-              <div className="bg-secondary/50 border border-border p-4 rounded-lg">
+              <div className="bg-[#FFB3C7]/20 border border-[#FFB3C7] p-4 rounded-lg">
                 <div className="flex items-center gap-3">
-                  <svg width="70" height="24" viewBox="0 0 70 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="70" height="24" rx="4" fill="#FFB3C7"/>
-                    <path d="M10.5 7.5H12.5V16.5H10.5V7.5Z" fill="#0A0B09"/>
-                    <path d="M17.5 7.5H15.5V16.5H17.5V7.5Z" fill="#0A0B09"/>
-                    <path d="M22 7.5H20V16.5H22V11L26 16.5H28.5L24 10.5L28 7.5H25.5L22 10.5V7.5Z" fill="#0A0B09"/>
-                    <path d="M33.5 7.5H31.5V16.5H33.5V11C33.5 9.5 34.5 8.5 36 8.5C36.5 8.5 37 8.6 37.5 8.8L38 7.5C37.5 7.3 36.8 7.2 36.2 7.2C35 7.2 34 7.8 33.5 8.7V7.5Z" fill="#0A0B09"/>
-                    <path d="M42.5 7.2C40 7.2 38 9.2 38 12C38 14.8 40 16.8 42.5 16.8C43.8 16.8 44.8 16.3 45.5 15.5V16.5H47.5V7.5H45.5V8.5C44.8 7.7 43.8 7.2 42.5 7.2ZM42.8 15C41.2 15 40 13.7 40 12C40 10.3 41.2 9 42.8 9C44.4 9 45.6 10.3 45.6 12C45.6 13.7 44.4 15 42.8 15Z" fill="#0A0B09"/>
-                    <path d="M52 10.5C52 9.6 52.7 9 53.6 9C54.5 9 55 9.5 55 10.5V16.5H57V10.2C57 8.3 55.8 7.2 54 7.2C52.8 7.2 51.9 7.8 51.5 8.5C51.1 7.7 50 7.2 48.8 7.2C47.7 7.2 46.8 7.7 46.5 8.5V7.5H44.5V16.5H46.5V10.5C46.5 9.6 47.2 9 48.1 9C49 9 49.5 9.5 49.5 10.5V16.5H51.5V10.5C51.5 9.6 51.2 9 52 9Z" fill="#0A0B09"/>
-                    <circle cx="62" cy="14.5" r="2" fill="#0A0B09"/>
-                  </svg>
+                  <img src={klarnaLogo} alt="Klarna" className="h-8 w-auto rounded" />
                   <div className="flex-1">
                     <p className="text-sm text-foreground">
-                      Pay in 3 interest-free instalments of <span className="font-bold">{selectedVariant?.price.currencyCode || 'EUR'} {(parseFloat(selectedVariant?.price.amount || '0') / 3).toFixed(2)}</span>
+                      3 interest-free payments of <span className="font-bold">{selectedVariant?.price.currencyCode || 'EUR'} {(parseFloat(selectedVariant?.price.amount || '0') / 3).toFixed(2)}</span>
                     </p>
-                    <p className="text-xs text-muted-foreground">No fees. No interest. No surprises.</p>
+                    <p className="text-xs text-muted-foreground">18+, T&C apply, Credit subject to status. <a href="https://www.klarna.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Learn more</a></p>
                   </div>
                 </div>
               </div>
@@ -242,7 +279,8 @@ const ProductDetail = () => {
                   <Button
                     variant="outline"
                     className="h-12 bg-black hover:bg-black/90 border-black text-white flex items-center justify-center gap-2"
-                    onClick={handleAddToCart}
+                    onClick={handleExpressCheckout}
+                    disabled={!selectedVariant?.availableForSale}
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
@@ -253,7 +291,8 @@ const ProductDetail = () => {
                   <Button
                     variant="outline"
                     className="h-12 bg-white hover:bg-gray-50 border-border text-foreground flex items-center justify-center gap-2"
-                    onClick={handleAddToCart}
+                    onClick={handleExpressCheckout}
+                    disabled={!selectedVariant?.availableForSale}
                   >
                     <svg width="40" height="16" viewBox="0 0 40 16" fill="none">
                       <path d="M18.9 7.8V12H17.5V2H21.1C22.1 2 22.9 2.3 23.5 2.9C24.2 3.5 24.5 4.3 24.5 5.2C24.5 6.2 24.2 6.9 23.5 7.5C22.9 8.1 22.1 8.4 21.1 8.4L18.9 8.4V7.8ZM18.9 3.3V7H21.2C21.7 7 22.2 6.8 22.5 6.5C22.9 6.2 23.1 5.7 23.1 5.2C23.1 4.7 22.9 4.2 22.5 3.9C22.2 3.5 21.7 3.3 21.2 3.3H18.9Z" fill="#5F6368"/>
