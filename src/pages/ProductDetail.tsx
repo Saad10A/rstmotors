@@ -271,41 +271,6 @@ const ProductDetail = () => {
                 </div>
               </div>
 
-              {/* Express Checkout Buttons */}
-              <div className="space-y-3">
-                <p className="text-xs text-muted-foreground text-center uppercase tracking-wider">Express Checkout</p>
-                <div className="grid grid-cols-2 gap-3">
-                  {/* Apple Pay Button */}
-                  <Button
-                    variant="outline"
-                    className="h-12 bg-black hover:bg-black/90 border-black text-white flex items-center justify-center gap-2"
-                    onClick={handleExpressCheckout}
-                    disabled={!selectedVariant?.availableForSale}
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-                    </svg>
-                    <span className="font-medium">Pay</span>
-                  </Button>
-                  {/* Google Pay Button */}
-                  <Button
-                    variant="outline"
-                    className="h-12 bg-white hover:bg-gray-50 border-border text-foreground flex items-center justify-center gap-2"
-                    onClick={handleExpressCheckout}
-                    disabled={!selectedVariant?.availableForSale}
-                  >
-                    <svg width="40" height="16" viewBox="0 0 40 16" fill="none">
-                      <path d="M18.9 7.8V12H17.5V2H21.1C22.1 2 22.9 2.3 23.5 2.9C24.2 3.5 24.5 4.3 24.5 5.2C24.5 6.2 24.2 6.9 23.5 7.5C22.9 8.1 22.1 8.4 21.1 8.4L18.9 8.4V7.8ZM18.9 3.3V7H21.2C21.7 7 22.2 6.8 22.5 6.5C22.9 6.2 23.1 5.7 23.1 5.2C23.1 4.7 22.9 4.2 22.5 3.9C22.2 3.5 21.7 3.3 21.2 3.3H18.9Z" fill="#5F6368"/>
-                      <path d="M28.3 5.5C29.3 5.5 30.1 5.8 30.7 6.3C31.3 6.8 31.6 7.6 31.6 8.5V12H30.3V11.1H30.2C29.6 11.9 28.9 12.2 28 12.2C27.2 12.2 26.6 12 26.1 11.5C25.6 11 25.3 10.5 25.3 9.8C25.3 9.1 25.6 8.5 26.1 8.1C26.7 7.7 27.4 7.5 28.3 7.5C29.1 7.5 29.7 7.6 30.2 7.9V7.6C30.2 7.1 30 6.7 29.7 6.4C29.3 6.1 28.9 5.9 28.4 5.9C27.6 5.9 27 6.3 26.6 6.9L25.4 6.2C26 5.3 27 5.5 28.3 5.5ZM26.8 9.8C26.8 10.1 26.9 10.4 27.2 10.6C27.5 10.8 27.8 10.9 28.2 10.9C28.7 10.9 29.2 10.7 29.6 10.3C30 9.9 30.2 9.5 30.2 9C29.8 8.7 29.2 8.5 28.5 8.5C27.9 8.5 27.5 8.6 27.1 8.9C26.9 9.2 26.8 9.5 26.8 9.8Z" fill="#5F6368"/>
-                      <path d="M37.4 5.7L33.6 14.5H32.2L33.6 11.5L31 5.7H32.5L34.3 10L36.1 5.7H37.4Z" fill="#5F6368"/>
-                      <path d="M13.1 7.1C13.1 6.7 13.1 6.3 13 5.9H6.7V8.2H10.3C10.1 9.1 9.6 9.8 8.9 10.3V12H11.1C12.4 10.8 13.1 9.1 13.1 7.1Z" fill="#4285F4"/>
-                      <path d="M6.7 13.9C8.4 13.9 9.8 13.4 10.8 12.5L8.6 10.8C8 11.2 7.4 11.4 6.7 11.4C5 11.4 3.6 10.2 3.1 8.6H0.9V10.4C2 12.5 4.2 13.9 6.7 13.9Z" fill="#34A853"/>
-                      <path d="M3.1 8.6C2.9 8 2.8 7.5 2.8 7C2.8 6.5 2.9 6 3.1 5.4V3.6H0.9C0.3 4.8 0 6.1 0 7.5C0 8.9 0.3 10.2 0.9 11.4L3.1 9.6V8.6Z" fill="#FBBC05"/>
-                      <path d="M6.7 2.6C7.6 2.6 8.4 2.9 9 3.5L10.8 1.7C9.7 0.6 8.3 0 6.7 0C4.2 0 2 1.4 0.9 3.5L3.1 5.3C3.6 3.8 5 2.6 6.7 2.6Z" fill="#EA4335"/>
-                    </svg>
-                  </Button>
-                </div>
-              </div>
 
               {/* Options */}
               {product.options.filter(opt => opt.name !== "Title" || opt.values[0] !== "Default Title").map((option) => (
