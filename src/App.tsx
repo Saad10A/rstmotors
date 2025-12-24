@@ -21,6 +21,9 @@ import Auth from "./pages/Auth";
 import Account from "./pages/Account";
 import AccountProfile from "./pages/AccountProfile";
 import AccountOrders from "./pages/AccountOrders";
+import AccountAddresses from "./pages/AccountAddresses";
+import AccountPayment from "./pages/AccountPayment";
+import AccountSettings from "./pages/AccountSettings";
 import Cars from "./pages/Cars";
 import CarDetail from "./pages/CarDetail";
 import Admin from "./pages/Admin";
@@ -56,6 +59,9 @@ const App = () => (
             <Route path="/account" element={<Account />} />
             <Route path="/account/profile" element={<AccountProfile />} />
             <Route path="/account/orders" element={<AccountOrders />} />
+            <Route path="/account/addresses" element={<AccountAddresses />} />
+            <Route path="/account/payment" element={<AccountPayment />} />
+            <Route path="/account/settings" element={<AccountSettings />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/cars/:id" element={<CarDetail />} />
             <Route path="/admin" element={<Admin />} />

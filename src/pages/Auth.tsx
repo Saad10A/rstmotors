@@ -81,7 +81,7 @@ const Auth = () => {
           {/* Logo */}
           <div className="flex justify-center mb-8">
             <Link to="/">
-              <img src={logo} alt="RST" className="h-16" />
+              <img src={logo} alt="RST" className="h-10" />
             </Link>
           </div>
 
