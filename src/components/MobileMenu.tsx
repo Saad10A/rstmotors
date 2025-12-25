@@ -31,6 +31,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
     { title: t.menu.headlights, image: headlightsImage, link: "/shop" },
     { title: t.menu.exhaust, image: exhaustImage, link: "/shop" },
     { title: t.menu.steeringWheel, image: steeringwheelImage, link: "/shop" },
+    { title: t.homepage.tabModels, image: rs7Image, link: "/models" },
     { title: t.menu.aboutUs, image: rs7Image, link: "/" },
     { title: t.menu.configurator, image: rs7Image, link: "/configurator" },
   ];
