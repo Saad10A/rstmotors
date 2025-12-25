@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
-import rst7Image from "@/assets/rst7.jpg";
+import rs7HeroImage from "@/assets/rs7-hero.jpg";
 import carplayInteriorImage from "@/assets/carplay-interior.png";
 import customHeadlightsImage from "@/assets/custom-headlights.jpg";
 
@@ -17,7 +17,7 @@ const HeroSection = () => {
       id: 1,
       title: t.hero.slide1Title,
       subtitle: t.hero.slide1Subtitle,
-      image: rst7Image,
+      image: rs7HeroImage,
       buttonText: t.hero.slide1Button,
       buttonLink: "/configurator",
     },
