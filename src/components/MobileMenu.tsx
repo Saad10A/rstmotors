@@ -25,13 +25,13 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const [isSearching, setIsSearching] = useState(false);
 
   const menuItems = [
-    { title: t.menu.shop, image: rs7Image, link: "/shop" },
-    { title: t.menu.vehiclesForSale, image: rs7Image, link: "/shop" },
-    { title: t.menu.wheels, image: wheelsImage, link: "/shop" },
-    { title: t.menu.carplay, image: carplayImage, link: "/shop" },
-    { title: t.menu.headlights, image: headlightsImage, link: "/shop" },
-    { title: t.menu.exhaust, image: exhaustImage, link: "/shop" },
-    { title: t.menu.steeringWheel, image: steeringwheelImage, link: "/shop" },
+    { title: t.menu.collections, image: rs7Image, link: "/collections" },
+    { title: t.menu.vehiclesForSale, image: rs7Image, link: "/collections" },
+    { title: t.menu.wheels, image: wheelsImage, link: "/collections?collection=wheels" },
+    { title: t.menu.carplay, image: carplayImage, link: "/collections?collection=carplay" },
+    { title: t.menu.headlights, image: headlightsImage, link: "/collections?collection=headlights" },
+    { title: t.menu.exhaust, image: exhaustImage, link: "/collections?collection=exhaust" },
+    { title: t.menu.steeringWheel, image: steeringwheelImage, link: "/collections?collection=steering" },
     { title: t.homepage.tabModels, image: rs7Image, link: "/models" },
     { title: t.menu.aboutUs, image: rs7Image, link: "/" },
   ];
@@ -213,11 +213,11 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           }}
         >
           <Link
-            to="/shop"
+            to="/collections"
             onClick={onClose}
             className="block w-full py-4 px-4 text-sm font-bold text-primary-foreground bg-primary hover:bg-primary/90 transition-colors text-center tracking-widest"
           >
-            {t.menu.shop}
+            {t.menu.viewAll}
           </Link>
         </div>
 
