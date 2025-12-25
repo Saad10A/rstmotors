@@ -152,6 +152,8 @@ export const translations = {
       termsOfService: "Terms of Service",
       imprint: "Imprint",
       copyright: "© 2024 RST Performance Tuning. All rights reserved.",
+      newsletterTitle: "What will you discover?",
+      openNow: "Open Now",
     },
     configuratorPage: {
       back: "BACK",
@@ -676,6 +678,8 @@ export const translations = {
       termsOfService: "Termini di Servizio",
       imprint: "Impronta",
       copyright: "© 2024 RST Performance Tuning. Tutti i diritti riservati.",
+      newsletterTitle: "Cosa scoprirai?",
+      openNow: "Aperto Ora",
     },
     configuratorPage: {
       back: "INDIETRO",
