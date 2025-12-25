@@ -25,6 +25,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const [isSearching, setIsSearching] = useState(false);
 
   const menuItems = [
+    { title: t.menu.shop, image: rs7Image, link: "/shop" },
     { title: t.menu.vehiclesForSale, image: rs7Image, link: "/shop" },
     { title: t.menu.wheels, image: wheelsImage, link: "/shop" },
     { title: t.menu.carplay, image: carplayImage, link: "/shop" },
@@ -33,7 +34,6 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
     { title: t.menu.steeringWheel, image: steeringwheelImage, link: "/shop" },
     { title: t.homepage.tabModels, image: rs7Image, link: "/models" },
     { title: t.menu.aboutUs, image: rs7Image, link: "/" },
-    { title: t.menu.configurator, image: rs7Image, link: "/configurator" },
   ];
 
   useEffect(() => {
