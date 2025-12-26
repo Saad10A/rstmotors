@@ -1,4 +1,8 @@
 import { useLanguage } from "@/i18n/LanguageContext";
+import exhaustImage from "@/assets/exhaust-system.jpg";
+import interiorImage from "@/assets/interior-tuning.jpg";
+import wheelsImage from "@/assets/wheels.png";
+import headlightsImage from "@/assets/headlights.png";
 
 const ProductsSection = () => {
   const { t } = useLanguage();
@@ -7,22 +11,22 @@ const ProductsSection = () => {
     {
       id: 1,
       title: t.homepage.productsPower,
-      image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80",
+      image: exhaustImage,
     },
     {
       id: 2,
       title: t.homepage.productsWheels,
-      image: "https://images.unsplash.com/photo-1611566026373-c6c8da0ea861?w=800&q=80",
+      image: wheelsImage,
     },
     {
       id: 3,
       title: t.homepage.productsInterior,
-      image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80",
+      image: interiorImage,
     },
     {
       id: 4,
       title: t.homepage.productsAero,
-      image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80",
+      image: headlightsImage,
     },
   ];
 
