@@ -133,6 +133,8 @@ export const useCartStore = create<CartStore>()(
 
           const url = new URL(cart.checkoutUrl);
           url.searchParams.set('channel', 'online_store');
+          // Replace Shopify domain with custom domain
+          url.hostname = 'rstmotors.it';
           const checkoutUrl = url.toString();
           
           setCartId(cart.id);
