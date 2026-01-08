@@ -9,13 +9,18 @@ import Configurator from "./pages/Configurator";
 import ConfiguratorUrus from "./pages/ConfiguratorUrus";
 import ConfiguratorM8 from "./pages/ConfiguratorM8";
 import Models from "./pages/Models";
+import Shop from "./pages/Shop";
+import ProductDetail from "./pages/ProductDetail";
 import About from "./pages/About";
+import Collections from "./pages/Collections";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
+import Wishlist from "./pages/Wishlist";
 import Auth from "./pages/Auth";
 import Account from "./pages/Account";
 import AccountProfile from "./pages/AccountProfile";
+import AccountOrders from "./pages/AccountOrders";
 import AccountAddresses from "./pages/AccountAddresses";
 import AccountPayment from "./pages/AccountPayment";
 import AccountSettings from "./pages/AccountSettings";
@@ -24,6 +29,7 @@ import CarDetail from "./pages/CarDetail";
 import Admin from "./pages/Admin";
 import AdminCarForm from "./pages/AdminCarForm";
 import NotFound from "./pages/NotFound";
+import ShopifyChat from "./components/ShopifyChat";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +39,7 @@ const App = () => (
       <AuthProvider>
         <Toaster />
         <Sonner />
+        <ShopifyChat />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
@@ -40,13 +47,18 @@ const App = () => (
             <Route path="/configurator/urus" element={<ConfiguratorUrus />} />
             <Route path="/configurator/m8" element={<ConfiguratorM8 />} />
             <Route path="/models" element={<Models />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/product/:handle" element={<ProductDetail />} />
             <Route path="/about" element={<About />} />
+            <Route path="/collections" element={<Collections />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogPost />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/account" element={<Account />} />
             <Route path="/account/profile" element={<AccountProfile />} />
+            <Route path="/account/orders" element={<AccountOrders />} />
             <Route path="/account/addresses" element={<AccountAddresses />} />
             <Route path="/account/payment" element={<AccountPayment />} />
             <Route path="/account/settings" element={<AccountSettings />} />
