@@ -9,6 +9,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 
 interface Car {
   id: string;
@@ -116,6 +117,12 @@ const Cars = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO 
+        title="Vehicles for Sale"
+        description="Browse premium performance vehicles for sale at RST Motors. Find your perfect tuned car from our curated selection of high-performance automobiles."
+        keywords="cars for sale, performance vehicles, tuned cars, luxury cars, RST Motors vehicles"
+        url="/cars"
+      />
       <Header />
       
       {/* Hero Section */}
