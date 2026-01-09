@@ -33,6 +33,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import SEO from "@/components/SEO";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -88,6 +89,12 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO 
+        title="Contact Us"
+        description="Get in touch with RST Motors for automotive tuning consultations, service inquiries, and performance upgrades. Expert advice for your vehicle."
+        keywords="contact RST Motors, car tuning consultation, automotive service inquiry, performance upgrade quote"
+        url="/contact"
+      />
       <Header />
 
       {/* Hero Section */}

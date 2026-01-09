@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductGrid from "@/components/ProductGrid";
 import { useLanguage } from "@/i18n/LanguageContext";
+import SEO from "@/components/SEO";
 import urusHeroImage from "@/assets/urus-back.jpg";
 import urusFrontImage from "@/assets/urus-front.jpg";
 import m8Image from "@/assets/m8-rst.jpg";
@@ -36,6 +37,12 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO 
+        title="Shop"
+        description="Shop premium performance parts, wheels, exhaust systems, and tuning accessories at RST Motors. Quality automotive upgrades for your vehicle."
+        keywords="car parts shop, performance wheels, exhaust systems, tuning parts, automotive accessories, RST Motors shop"
+        url="/shop"
+      />
       <Header />
 
       {/* Hero Section */}

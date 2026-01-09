@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Calendar, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import SEO from "@/components/SEO";
 
 const Blog = () => {
   const scrollRef = useScrollAnimation();
@@ -76,6 +77,12 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background" ref={scrollRef}>
+      <SEO 
+        title="Blog"
+        description="Read the latest news, guides, and insights about automotive tuning, performance upgrades, and car customization from RST Motors experts."
+        keywords="car tuning blog, automotive news, performance guides, car customization tips, RST Motors blog"
+        url="/blog"
+      />
       <Header />
       
       <main className="pt-24 pb-20">

@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useLanguage } from "@/i18n/LanguageContext";
+import SEO from "@/components/SEO";
 
 const About = () => {
   const scrollRef = useScrollAnimation();
@@ -21,6 +22,12 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-background" ref={scrollRef}>
+      <SEO 
+        title="About Us"
+        description="Learn about RST Motors - our story, values, and the passionate team behind premium automotive tuning and customization services."
+        keywords="about RST Motors, car tuning experts, automotive customization team, performance specialists"
+        url="/about"
+      />
       <Header />
       
       <main className="pt-24 pb-20">
