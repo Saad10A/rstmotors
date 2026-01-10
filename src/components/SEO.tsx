@@ -22,14 +22,14 @@ interface SEOProps {
 }
 
 const SITE_NAME = 'RST Motors';
-const DEFAULT_DESCRIPTION = 'RST Motors - Installazione Autoradio Carplay, Tuning e Fanali Custom Professionali. Performance upgrades, sports suspension, interior, rims and more for your vehicle.';
+const DEFAULT_DESCRIPTION = 'RST Motors - Installazione Autoradio Carplay, Tuning e Fanali Custom Professionali. Upgrade performance, sospensioni sportive, interni, cerchi e altro per la tua auto.';
 const DEFAULT_IMAGE = 'https://nhpqirkpxvsgzufakvds.supabase.co/storage/v1/object/public/assets/og-image.jpg';
-const SITE_URL = 'https://rstmotors.com';
+const SITE_URL = 'https://rst-tuning.com';
 
 export const SEO = ({
   title,
   description = DEFAULT_DESCRIPTION,
-  keywords = 'car tuning, performance upgrade, vehicle customization, sport wheels, aerodynamics, carplay installation, custom headlights, exhaust systems, RST Motors',
+  keywords = 'tuning auto, upgrade performance, personalizzazione veicoli, cerchi sportivi, aerodinamica, installazione carplay, fanali custom, impianti scarico, RST Motors, tuning Italia',
   image = DEFAULT_IMAGE,
   url,
   type = 'website',
@@ -61,7 +61,7 @@ export const SEO = ({
       <meta property="og:image" content={imageUrl} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="it_IT" />
-      <meta property="og:locale:alternate" content="en_US" />
+      <meta property="og:locale:alternate" content="en_GB" />
       
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />

@@ -17,11 +17,11 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 const detectLanguageFromBrowser = (): Language => {
-  const browserLang = navigator.language || (navigator as any).userLanguage || "en";
-  if (browserLang.toLowerCase().startsWith("it")) {
-    return "it";
+  const browserLang = navigator.language || (navigator as any).userLanguage || "it";
+  if (browserLang.toLowerCase().startsWith("en")) {
+    return "en";
   }
-  return "en";
+  return "it"; // Default to Italian
 };
 
 // Deep merge function to merge translations with fallback to English
@@ -91,16 +91,16 @@ export const useLanguage = () => {
   const context = useContext(LanguageContext);
 
   // In rare cases (e.g. hot-reload/module duplication), the context can be undefined.
-  // Instead of hard-crashing the whole app, fall back to English and log an error.
+  // Instead of hard-crashing the whole app, fall back to Italian and log an error.
   if (!context) {
     console.error("useLanguage called without LanguageProvider", {
       href: typeof window !== "undefined" ? window.location.href : "unknown",
     });
 
     return {
-      language: "en" as Language,
+      language: "it" as Language,
       setLanguage: () => {},
-      t: translations.en as unknown as TranslationType,
+      t: translations.it as unknown as TranslationType,
     };
   }
 
