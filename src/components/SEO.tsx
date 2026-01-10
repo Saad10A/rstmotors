@@ -24,7 +24,7 @@ interface SEOProps {
 const SITE_NAME = 'RST Motors';
 const DEFAULT_DESCRIPTION = 'RST Motors - Installazione Autoradio Carplay, Tuning e Fanali Custom Professionali. Upgrade performance, sospensioni sportive, interni, cerchi e altro per la tua auto.';
 const DEFAULT_IMAGE = 'https://nhpqirkpxvsgzufakvds.supabase.co/storage/v1/object/public/assets/og-image.jpg';
-const SITE_URL = 'https://rst-tuning.com';
+const SITE_URL = 'https://rstmotors.it';
 
 export const SEO = ({
   title,
