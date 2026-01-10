@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://rst-tuning.com/sitemap.xml
+Sitemap: https://rstmotors.it/sitemap.xml
