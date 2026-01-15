@@ -11,9 +11,9 @@ const Shop = () => {
   const { t } = useLanguage();
 
   const categories = [
-    { key: "performance", title: "Performance", query: "product_type:Performance" },
-    { key: "interior", title: "Interior", query: "product_type:Interior" },
-    { key: "exterior", title: "Exterior", query: "product_type:Exterior" },
+    { key: "carplay", title: "CarPlay", query: "title:carplay OR tag:carplay" },
+    { key: "alloy-wheels", title: "Cerchi in Lega", query: "title:cerchi OR title:wheels OR tag:wheels" },
+    { key: "led-lights", title: "Luci LED", query: "title:LED OR tag:LED OR tag:lights" },
   ];
 
   return (
