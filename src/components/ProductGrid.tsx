@@ -6,9 +6,10 @@ import ProductCard from "./ProductCard";
 interface ProductGridProps {
   query?: string;
   limit?: number;
+  columns?: 3 | 4;
 }
 
-export const ProductGrid = ({ query, limit = 20 }: ProductGridProps) => {
+export const ProductGrid = ({ query, limit = 20, columns = 4 }: ProductGridProps) => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +34,7 @@ export const ProductGrid = ({ query, limit = 20 }: ProductGridProps) => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center py-20">
+      <div className="flex items-center justify-center py-12">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
@@ -41,7 +42,7 @@ export const ProductGrid = ({ query, limit = 20 }: ProductGridProps) => {
 
   if (error) {
     return (
-      <div className="text-center py-20">
+      <div className="text-center py-12">
         <p className="text-destructive">{error}</p>
       </div>
     );
@@ -49,18 +50,22 @@ export const ProductGrid = ({ query, limit = 20 }: ProductGridProps) => {
 
   if (products.length === 0) {
     return (
-      <div className="text-center py-20">
-        <Package className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-        <h3 className="font-heading text-2xl font-bold text-foreground mb-2">No products found</h3>
-        <p className="text-muted-foreground max-w-md mx-auto">
-          We're currently adding new products to our store. Check back soon or contact us for custom orders.
+      <div className="text-center py-12">
+        <Package className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+        <h3 className="font-heading text-xl font-bold text-foreground mb-2">Nessun prodotto</h3>
+        <p className="text-muted-foreground max-w-md mx-auto text-sm">
+          Stiamo aggiungendo nuovi prodotti. Torna presto!
         </p>
       </div>
     );
   }
 
+  const gridCols = columns === 3 
+    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" 
+    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div className={`grid ${gridCols} gap-6`}>
       {products.map((product) => (
         <ProductCard key={product.node.id} product={product} />
       ))}
