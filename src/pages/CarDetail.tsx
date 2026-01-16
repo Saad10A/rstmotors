@@ -1,19 +1,19 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Share2, Heart, Phone, MapPin, Grid, ChevronRight, ChevronLeft, User, Key, FileText, Check, Car, Fuel, Calendar, Settings, DoorOpen, Users, Palette, Gauge, Shield, X } from "lucide-react";
+import { ArrowLeft, Share2, Heart, Phone, MapPin, Grid, ChevronRight, ChevronLeft, User, Key, FileText, Check, Car, Fuel, Calendar, Settings, DoorOpen, Users, Palette, Gauge, Shield, X, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-
-interface CarData {
+// Public car data (from cars_public view - excludes sensitive PII)
+interface CarPublicData {
   id: string;
   title: string;
   subtitle: string | null;
   price: number;
   mileage: number | null;
   registration_year: number | null;
-  registration_plate: string | null;
   fuel_type: string | null;
   body_type: string | null;
   engine: string | null;
@@ -26,13 +26,18 @@ interface CarData {
   acceleration: string | null;
   description: string | null;
   images: string[];
-  seller_name: string | null;
   seller_location: string | null;
-  seller_phone: string | null;
   owners: number | null;
   keys: number | null;
   service_history: string | null;
   mot_valid_until: string | null;
+}
+
+// Sensitive seller data (only available to authenticated users)
+interface SellerData {
+  seller_name: string | null;
+  seller_phone: string | null;
+  registration_plate: string | null;
 }
 
 const historyChecks = [
@@ -45,7 +50,9 @@ const historyChecks = [
 
 const CarDetail = () => {
   const { id } = useParams();
-  const [car, setCar] = useState<CarData | null>(null);
+  const { user } = useAuth();
+  const [car, setCar] = useState<CarPublicData | null>(null);
+  const [sellerData, setSellerData] = useState<SellerData | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
@@ -55,10 +62,20 @@ const CarDetail = () => {
     if (id) fetchCar();
   }, [id]);
 
+  // Fetch sensitive seller data when user is authenticated
+  useEffect(() => {
+    if (id && user) {
+      fetchSellerData();
+    } else {
+      setSellerData(null);
+    }
+  }, [id, user]);
+
   const fetchCar = async () => {
     try {
+      // Use public view that excludes sensitive PII
       const { data, error } = await supabase
-        .from("cars")
+        .from("cars_public")
         .select("*")
         .eq("id", id)
         .maybeSingle();
@@ -69,6 +86,22 @@ const CarDetail = () => {
       console.error("Error fetching car:", error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Fetch sensitive seller info only for authenticated users
+  const fetchSellerData = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("cars")
+        .select("seller_name, seller_phone, registration_plate")
+        .eq("id", id)
+        .maybeSingle();
+
+      if (error) throw error;
+      setSellerData(data);
+    } catch (error) {
+      console.error("Error fetching seller data:", error);
     }
   };
 
@@ -197,7 +230,7 @@ const CarDetail = () => {
             <div className="bg-card border border-border p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-muted-foreground text-sm">From {car.seller_name || "RST Performance"}</p>
+                  <p className="text-muted-foreground text-sm">From {sellerData?.seller_name || "Seller"}</p>
                   <p className="text-muted-foreground text-sm">{car.seller_location || "Manchester"}</p>
                 </div>
                 <Button variant="ghost" className="gap-2 text-muted-foreground hover:text-foreground">
@@ -245,7 +278,10 @@ const CarDetail = () => {
                   <Calendar className="w-5 h-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">Registration</p>
-                    <p className="font-medium text-foreground">{car.registration_year} ({car.registration_plate})</p>
+                    <p className="font-medium text-foreground">
+                      {car.registration_year}
+                      {sellerData?.registration_plate ? ` (${sellerData.registration_plate})` : ""}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -418,7 +454,7 @@ const CarDetail = () => {
             <div className="bg-card border border-border p-6 space-y-4">
               <h2 className="font-heading text-xl font-bold text-foreground">Meet the seller</h2>
               <div>
-                <p className="font-bold text-foreground text-lg">{car.seller_name || "RST Performance"}</p>
+                <p className="font-bold text-foreground text-lg">{sellerData?.seller_name || "Seller"}</p>
                 <p className="text-muted-foreground">{car.seller_location || "Manchester"}</p>
               </div>
             </div>
@@ -432,10 +468,22 @@ const CarDetail = () => {
                 <MapPin className="w-4 h-4" />
                 {car.seller_location || "Manchester"}
               </p>
-              <Button className="w-full gap-2" size="lg">
-                <Phone className="w-4 h-4" />
-                <span>{car.seller_phone || "+44 161 555 0123"}</span>
-              </Button>
+              
+              {/* Show phone number only to authenticated users */}
+              {user && sellerData?.seller_phone ? (
+                <Button className="w-full gap-2" size="lg">
+                  <Phone className="w-4 h-4" />
+                  <span>{sellerData.seller_phone}</span>
+                </Button>
+              ) : (
+                <Button className="w-full gap-2" size="lg" asChild>
+                  <Link to="/auth">
+                    <Lock className="w-4 h-4" />
+                    <span>Sign in to see phone</span>
+                  </Link>
+                </Button>
+              )}
+              
               <Button variant="outline" className="w-full" size="lg">
                 Request a callback
               </Button>
