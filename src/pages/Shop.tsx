@@ -34,8 +34,9 @@ const Shop = () => {
   useEffect(() => {
     const fetchCars = async () => {
       setIsLoadingCars(true);
+      // Use cars_public view which excludes sensitive PII for public display
       const { data, error } = await supabase
-        .from("cars")
+        .from("cars_public")
         .select("id, title, subtitle, price, images, mileage, registration_year, fuel_type")
         .eq("is_sold", false)
         .limit(4);

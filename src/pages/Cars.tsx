@@ -18,7 +18,6 @@ interface Car {
   price: number;
   mileage: number | null;
   registration_year: number | null;
-  registration_plate: string | null;
   fuel_type: string | null;
   body_type: string | null;
   engine: string | null;
@@ -28,6 +27,7 @@ interface Car {
   seller_location: string | null;
   is_featured: boolean | null;
   is_sold: boolean | null;
+  // Note: seller_phone, seller_name, registration_plate are excluded from cars_public view for privacy
 }
 
 const bodyTypes = ["All", "Coupe", "Hatchback", "SUV", "Sedan", "Convertible", "Estate"];
@@ -59,8 +59,9 @@ const Cars = () => {
 
   const fetchCars = async () => {
     try {
+      // Use cars_public view which excludes sensitive PII (seller_phone, seller_name, registration_plate)
       const { data, error } = await supabase
-        .from("cars")
+        .from("cars_public")
         .select("*")
         .eq("is_sold", false)
         .order("is_featured", { ascending: false });
