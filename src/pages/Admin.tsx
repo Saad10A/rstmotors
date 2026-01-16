@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useAdmin } from '@/hooks/useAdmin';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { sanitizeCarError } from '@/lib/errorHandler';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -67,7 +68,8 @@ const Admin = () => {
       toast.success('Car deleted successfully');
       refetch();
     } catch (error: any) {
-      toast.error(error.message || 'Failed to delete car');
+      // Use sanitized error message to prevent information disclosure
+      toast.error(sanitizeCarError(error, 'delete'));
     }
   };
 
