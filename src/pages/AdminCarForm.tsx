@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useAdmin } from '@/hooks/useAdmin';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { sanitizeCarError } from '@/lib/errorHandler';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -195,7 +196,8 @@ const AdminCarForm = () => {
 
       navigate('/admin');
     } catch (error: any) {
-      toast.error(error.message || 'Failed to save car');
+      // Use sanitized error message to prevent information disclosure
+      toast.error(sanitizeCarError(error, isEditing ? 'update' : 'create'));
     } finally {
       setIsSubmitting(false);
     }
