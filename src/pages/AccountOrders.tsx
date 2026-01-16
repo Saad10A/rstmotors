@@ -101,16 +101,16 @@ const AccountOrders = () => {
   }, [user, loading, navigate]);
 
   const fetchOrders = useCallback(async (showRefreshToast = false) => {
-    if (!user?.email) return;
+    if (!user) return;
     
     if (showRefreshToast) {
       setIsRefreshing(true);
     }
 
     try {
-      const { data, error } = await supabase.functions.invoke('get-shopify-orders', {
-        body: { email: user.email }
-      });
+      // Edge function now uses the authenticated user's email from the JWT
+      // No need to pass email in the body - this prevents unauthorized access to other users' orders
+      const { data, error } = await supabase.functions.invoke('get-shopify-orders');
 
       if (error) {
         console.error('Error fetching orders:', error);
@@ -128,24 +128,24 @@ const AccountOrders = () => {
       setIsLoading(false);
       setIsRefreshing(false);
     }
-  }, [user?.email, t.orders.fetchError, t.orders.refreshed]);
+  }, [user, t.orders.fetchError, t.orders.refreshed]);
 
   useEffect(() => {
-    if (user?.email) {
+    if (user) {
       fetchOrders();
     }
-  }, [user?.email, fetchOrders]);
+  }, [user, fetchOrders]);
 
   // Auto-refresh every 30 seconds for real-time tracking
   useEffect(() => {
-    if (!autoRefresh || !user?.email) return;
+    if (!autoRefresh || !user) return;
 
     const interval = setInterval(() => {
       fetchOrders(false);
     }, 30000);
 
     return () => clearInterval(interval);
-  }, [autoRefresh, user?.email, fetchOrders]);
+  }, [autoRefresh, user, fetchOrders]);
 
   const getStatusColor = (status: string) => {
     switch (status?.toLowerCase()) {

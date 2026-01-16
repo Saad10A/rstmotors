@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
 
 const SHOPIFY_STORE_DOMAIN = 'rstmotors-s5wwz.myshopify.com';
 const SHOPIFY_ACCESS_TOKEN = Deno.env.get('SHOPIFY_ACCESS_TOKEN');
@@ -7,10 +8,6 @@ const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
-
-interface OrderRequest {
-  email: string;
-}
 
 interface TrackingInfo {
   company: string | null;
@@ -37,15 +34,54 @@ serve(async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { email }: OrderRequest = await req.json();
-    console.log(`Fetching orders for email: ${email}`);
-
-    if (!email) {
+    // ============================================
+    // AUTHENTICATION CHECK - REQUIRED
+    // ============================================
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      console.error("Missing or invalid authorization header");
       return new Response(
-        JSON.stringify({ error: "Email is required" }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+        JSON.stringify({ error: "Unauthorized: Missing authentication" }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
+
+    // Create Supabase client with auth header
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } }
+    });
+
+    // Verify the JWT and get user
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    
+    if (authError || !user) {
+      console.error("Authentication failed:", authError?.message);
+      return new Response(
+        JSON.stringify({ error: "Unauthorized: Invalid token" }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Get the authenticated user's email
+    const userEmail = user.email;
+    if (!userEmail) {
+      console.error("No email in user profile");
+      return new Response(
+        JSON.stringify({ error: "Unauthorized: No email associated with account" }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    console.log(`Authenticated user requesting orders for: ${userEmail}`);
+    // ============================================
+    // END AUTHENTICATION CHECK
+    // ============================================
+
+    // Use the authenticated user's email - don't accept email from request body
+    // This ensures users can ONLY query their own orders
+    const email = userEmail;
 
     if (!SHOPIFY_ACCESS_TOKEN) {
       console.error("SHOPIFY_ACCESS_TOKEN not configured");
@@ -202,8 +238,9 @@ serve(async (req: Request): Promise<Response> => {
 
   } catch (error: any) {
     console.error("Error in get-shopify-orders:", error);
+    // Return sanitized error message
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: "An error occurred while fetching orders. Please try again." }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
