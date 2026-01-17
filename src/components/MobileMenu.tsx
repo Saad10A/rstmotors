@@ -39,11 +39,17 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => setIsAnimating(true), 50);
-      return () => clearTimeout(timer);
+      // Prevent body scroll when menu is open
+      document.body.style.overflow = 'hidden';
+      return () => {
+        clearTimeout(timer);
+        document.body.style.overflow = '';
+      };
     } else {
       setIsAnimating(false);
       setSearchQuery("");
       setSearchResults([]);
+      document.body.style.overflow = '';
     }
   }, [isOpen]);
 
@@ -86,9 +92,9 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         style={{ opacity: isAnimating ? 1 : 0 }}
       />
       
-      {/* Menu panel - Dark theme */}
+      {/* Menu panel - Full screen on mobile, sidebar on desktop */}
       <div 
-        className={`fixed inset-0 md:inset-y-0 md:left-0 md:right-auto md:w-[420px] z-50 bg-background flex flex-col transition-transform duration-300 ease-out ${
+        className={`fixed inset-0 md:inset-y-0 md:left-0 md:right-auto md:w-[420px] z-50 bg-background flex flex-col transition-transform duration-300 ease-out overflow-hidden ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
