@@ -47,6 +47,10 @@ export const translations = {
       services: "Services",
       products: "Products",
       home: "Home",
+      cookieTitle: "We use cookies",
+      cookieDescription: "We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking 'Accept', you consent to our use of cookies.",
+      cookieAccept: "Accept",
+      cookieDecline: "Decline",
     },
     footer: {
       company: "Company",
@@ -573,6 +577,10 @@ export const translations = {
       services: "Servizi",
       products: "Prodotti",
       home: "Home",
+      cookieTitle: "Utilizziamo i cookie",
+      cookieDescription: "Utilizziamo i cookie per migliorare la tua esperienza di navigazione, offrire contenuti personalizzati e analizzare il traffico. Cliccando 'Accetta', acconsenti all'uso dei cookie.",
+      cookieAccept: "Accetta",
+      cookieDecline: "Rifiuta",
     },
     footer: {
       company: "Azienda",
