@@ -6,8 +6,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-import { Eye, EyeOff, ArrowLeft, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft, Loader2, Mail, Lock, User } from 'lucide-react';
 import logo from '@/assets/logo.png';
+import heroImage from '@/assets/rs7-hero.jpg';
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -66,78 +67,125 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
-      <header className="p-6">
-        <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
-          <ArrowLeft className="w-5 h-5" />
-          <span>{t.auth.backToHome}</span>
-        </Link>
-      </header>
-
-      {/* Main Content */}
-      <div className="flex-1 flex items-center justify-center px-4 pb-12">
-        <div className="w-full max-w-md">
-          {/* Logo */}
-          <div className="flex justify-center mb-8">
-            <Link to="/">
-              <img src={logo} alt="RST" className="h-10" />
-            </Link>
-          </div>
-
-          {/* Form Card */}
-          <div className="bg-card border border-border p-8">
-            <h1 className="text-2xl font-heading font-bold text-center mb-2">
-              {isLogin ? t.auth.signIn : t.auth.createAccount}
-            </h1>
-            <p className="text-muted-foreground text-center mb-8">
-              {isLogin ? t.auth.signInSubtitle : t.auth.createAccountSubtitle}
+    <div className="min-h-screen bg-background flex">
+      {/* Left Side - Hero Image (hidden on mobile) */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-background/80 z-10" />
+        <img 
+          src={heroImage} 
+          alt="Luxury Car" 
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute bottom-0 left-0 right-0 p-12 z-20">
+          <div className="max-w-md">
+            <h2 className="text-4xl font-heading font-bold text-white mb-4">
+              {isLogin ? 'Welcome Back' : 'Join RST Motors'}
+            </h2>
+            <p className="text-white/80 text-lg">
+              {isLogin 
+                ? 'Access your account to manage your orders and preferences.' 
+                : 'Create an account to explore exclusive automotive excellence.'}
             </p>
+          </div>
+        </div>
+      </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Right Side - Auth Form */}
+      <div className="w-full lg:w-1/2 flex flex-col">
+        {/* Header */}
+        <header className="p-6 lg:p-8">
+          <Link 
+            to="/" 
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span className="text-sm font-medium">{t.auth.backToHome}</span>
+          </Link>
+        </header>
+
+        {/* Form Container */}
+        <div className="flex-1 flex items-center justify-center px-6 lg:px-12 pb-12">
+          <div className="w-full max-w-md">
+            {/* Logo */}
+            <div className="flex justify-center mb-10">
+              <Link to="/">
+                <img src={logo} alt="RST" className="h-12" />
+              </Link>
+            </div>
+
+            {/* Title */}
+            <div className="text-center mb-10">
+              <h1 className="text-3xl font-heading font-bold mb-3">
+                {isLogin ? t.auth.signIn : t.auth.createAccount}
+              </h1>
+              <p className="text-muted-foreground">
+                {isLogin ? t.auth.signInSubtitle : t.auth.createAccountSubtitle}
+              </p>
+            </div>
+
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="space-y-5">
               {!isLogin && (
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="firstName">{t.auth.firstName}</Label>
-                    <Input
-                      id="firstName"
-                      type="text"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      placeholder={t.auth.firstNamePlaceholder}
-                      className="bg-secondary border-border"
-                    />
+                    <Label htmlFor="firstName" className="text-sm font-medium">
+                      {t.auth.firstName}
+                    </Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input
+                        id="firstName"
+                        type="text"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        placeholder={t.auth.firstNamePlaceholder}
+                        className="pl-10 h-12 bg-secondary/50 border-border/50 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                      />
+                    </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="lastName">{t.auth.lastName}</Label>
-                    <Input
-                      id="lastName"
-                      type="text"
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      placeholder={t.auth.lastNamePlaceholder}
-                      className="bg-secondary border-border"
-                    />
+                    <Label htmlFor="lastName" className="text-sm font-medium">
+                      {t.auth.lastName}
+                    </Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input
+                        id="lastName"
+                        type="text"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        placeholder={t.auth.lastNamePlaceholder}
+                        className="pl-10 h-12 bg-secondary/50 border-border/50 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                      />
+                    </div>
                   </div>
                 </div>
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="email">{t.auth.email}</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={t.auth.emailPlaceholder}
-                  required
-                  className="bg-secondary border-border"
-                />
+                <Label htmlFor="email" className="text-sm font-medium">
+                  {t.auth.email}
+                </Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder={t.auth.emailPlaceholder}
+                    required
+                    className="pl-10 h-12 bg-secondary/50 border-border/50 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">{t.auth.password}</Label>
+                <Label htmlFor="password" className="text-sm font-medium">
+                  {t.auth.password}
+                </Label>
                 <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
@@ -146,12 +194,12 @@ const Auth = () => {
                     placeholder={t.auth.passwordPlaceholder}
                     required
                     minLength={6}
-                    className="bg-secondary border-border pr-10"
+                    className="pl-10 pr-12 h-12 bg-secondary/50 border-border/50 focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-1"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -160,7 +208,7 @@ const Auth = () => {
 
               <Button
                 type="submit"
-                className="w-full bg-primary hover:bg-primary/90"
+                className="w-full h-12 text-base font-semibold bg-primary hover:bg-primary/90 transition-all"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -174,18 +222,27 @@ const Auth = () => {
               </Button>
             </form>
 
-            <div className="mt-6 text-center">
-              <p className="text-muted-foreground">
-                {isLogin ? t.auth.noAccount : t.auth.hasAccount}{' '}
-                <button
-                  type="button"
-                  onClick={() => setIsLogin(!isLogin)}
-                  className="text-primary hover:underline font-medium"
-                >
-                  {isLogin ? t.auth.signUp : t.auth.signIn}
-                </button>
-              </p>
+            {/* Divider */}
+            <div className="relative my-8">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-border/50" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-4 text-muted-foreground">
+                  {isLogin ? "Don't have an account?" : "Already have an account?"}
+                </span>
+              </div>
             </div>
+
+            {/* Toggle Auth Mode */}
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setIsLogin(!isLogin)}
+              className="w-full h-12 text-base font-medium border-border/50 hover:bg-secondary/50 transition-all"
+            >
+              {isLogin ? t.auth.signUp : t.auth.signIn}
+            </Button>
           </div>
         </div>
       </div>
