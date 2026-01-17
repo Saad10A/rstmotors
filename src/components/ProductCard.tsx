@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingCart, Plus, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,17 +14,22 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
+  const [isHovered, setIsHovered] = useState(false);
   const addItem = useCartStore(state => state.addItem);
   const { addItem: addToWishlist, removeItem: removeFromWishlist, isInWishlist } = useWishlistStore();
   const { t } = useLanguage();
   const { node } = product;
   
   const firstImage = node.images.edges[0]?.node;
+  const secondImage = node.images.edges[1]?.node;
   const firstVariant = node.variants.edges[0]?.node;
   const price = node.priceRange.minVariantPrice;
   const compareAtPrice = firstVariant?.compareAtPrice;
   const isOnSale = compareAtPrice && parseFloat(compareAtPrice.amount) > parseFloat(price.amount);
   const isWishlisted = isInWishlist(node.id);
+
+  // Show second image on hover if available, otherwise show first
+  const displayImage = isHovered && secondImage ? secondImage : firstImage;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -72,15 +78,17 @@ export const ProductCard = ({ product }: ProductCardProps) => {
     <Link 
       to={`/product/${node.handle}`}
       className="group block"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <div className="bg-card border border-border rounded-lg overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
         {/* Image */}
         <div className="aspect-square bg-muted/10 overflow-hidden relative">
-          {firstImage ? (
+          {displayImage ? (
             <img
-              src={firstImage.url}
-              alt={firstImage.altText || node.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              src={displayImage.url}
+              alt={displayImage.altText || node.title}
+              className="w-full h-full object-cover transition-opacity duration-300"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-muted-foreground">

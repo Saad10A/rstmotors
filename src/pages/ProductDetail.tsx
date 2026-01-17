@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart, Shield, Truck, Award, Tag, Package, Barcode, CheckCircle, Heart, Wrench, Car, Box, Ruler } from "lucide-react";
+import { ArrowLeft, Loader2, Minus, Plus, ShoppingCart, Shield, Truck, Award, Tag, Package, Barcode, CheckCircle, Heart, Wrench, Car, Box, Ruler, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { useLanguage } from "@/i18n/LanguageContext";
 import ProductCard from "@/components/ProductCard";
 import klarnaLogo from "@/assets/klarna-logo.png";
+import useEmblaCarousel from "embla-carousel-react";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -28,6 +29,9 @@ const ProductDetail = () => {
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  
+  // Embla carousel for image gallery
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   
   const addItem = useCartStore(state => state.addItem);
   const { addItem: addToWishlist, removeItem: removeFromWishlist, isInWishlist } = useWishlistStore();
@@ -65,6 +69,35 @@ const ProductDetail = () => {
 
     loadProduct();
   }, [handle]);
+
+  // Sync embla carousel with selected image index
+  useEffect(() => {
+    if (emblaApi) {
+      emblaApi.scrollTo(selectedImageIndex);
+    }
+  }, [emblaApi, selectedImageIndex]);
+
+  // Update selected index when carousel scrolls
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedImageIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    emblaApi.on('select', onSelect);
+    return () => {
+      emblaApi.off('select', onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
 
   const handleOptionChange = (optionName: string, value: string) => {
     const newOptions = { ...selectedOptions, [optionName]: value };
@@ -181,7 +214,7 @@ const ProductDetail = () => {
   }
 
   const images = product.images.edges;
-  const currentImage = images[selectedImageIndex]?.node;
+  
 
   return (
     <div className="min-h-screen bg-background">
@@ -201,17 +234,54 @@ const ProductDetail = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Images */}
             <div className="space-y-4">
-              {/* Main Image */}
-              <div className="aspect-square bg-card border border-border rounded-lg overflow-hidden">
-                {currentImage ? (
-                  <img
-                    src={currentImage.url}
-                    alt={currentImage.altText || product.title}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                    <ShoppingCart className="w-20 h-20" />
+              {/* Main Image Carousel */}
+              <div className="relative aspect-square bg-card border border-border rounded-lg overflow-hidden">
+                <div className="overflow-hidden h-full" ref={emblaRef}>
+                  <div className="flex h-full">
+                    {images.length > 0 ? (
+                      images.map((img, index) => (
+                        <div key={index} className="flex-[0_0_100%] min-w-0 h-full">
+                          <img
+                            src={img.node.url}
+                            alt={img.node.altText || `${product.title} ${index + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      ))
+                    ) : (
+                      <div className="flex-[0_0_100%] min-w-0 h-full flex items-center justify-center text-muted-foreground">
+                        <ShoppingCart className="w-20 h-20" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Navigation Arrows */}
+                {images.length > 1 && (
+                  <>
+                    <Button
+                      onClick={scrollPrev}
+                      size="icon"
+                      variant="ghost"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background shadow-lg"
+                    >
+                      <ChevronLeft className="w-6 h-6" />
+                    </Button>
+                    <Button
+                      onClick={scrollNext}
+                      size="icon"
+                      variant="ghost"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background shadow-lg"
+                    >
+                      <ChevronRight className="w-6 h-6" />
+                    </Button>
+                  </>
+                )}
+
+                {/* Image Counter */}
+                {images.length > 1 && (
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-background/80 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-foreground">
+                    {selectedImageIndex + 1} / {images.length}
                   </div>
                 )}
               </div>
