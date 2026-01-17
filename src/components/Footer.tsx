@@ -122,7 +122,7 @@ const Footer = () => {
                 {t.footerSection.legal}
               </h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-white/60 text-sm hover:text-white transition-colors">{t.footerSection.privacyPolicy}</a></li>
+                <li><a href="/privacy-policy" className="text-white/60 text-sm hover:text-white transition-colors">{t.footerSection.privacyPolicy}</a></li>
                 <li><a href="#" className="text-white/60 text-sm hover:text-white transition-colors">{t.footerSection.termsOfService}</a></li>
                 <li><a href="#" className="text-white/60 text-sm hover:text-white transition-colors">{t.footerSection.imprint}</a></li>
               </ul>

@@ -32,6 +32,7 @@ import CarDetail from "./pages/CarDetail";
 import Admin from "./pages/Admin";
 import AdminCarForm from "./pages/AdminCarForm";
 import NotFound from "./pages/NotFound";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 const queryClient = new QueryClient();
 
@@ -70,6 +71,7 @@ const App = () => (
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/cars/new" element={<AdminCarForm />} />
             <Route path="/admin/cars/:id/edit" element={<AdminCarForm />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
