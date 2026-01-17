@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const COOKIE_CONSENT_KEY = "cookie-consent";
 
@@ -39,7 +40,14 @@ export const CookieBanner = () => {
               {t.common.cookieTitle}
             </h3>
             <p className="text-sm text-muted-foreground">
-              {t.common.cookieDescription}
+              {t.common.cookieDescription}{" "}
+              <Link 
+                to="/privacy-policy" 
+                className="text-primary hover:underline"
+                onClick={handleDecline}
+              >
+                {t.privacy.learnMore}
+              </Link>
             </p>
           </div>
           <div className="flex items-center gap-3 w-full md:w-auto">
